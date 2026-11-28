@@ -98,6 +98,9 @@ footer a{color:var(--sub)}
 .dlg[hidden]{display:none}
 .dlg .box{background:var(--card);border-radius:14px;padding:22px;max-width:380px}
 .dlg .box p{margin:0 0 6px}
+.imgbox{max-width:min(720px,100%)!important}
+.imgbox img{display:block;width:100%;height:auto;border-radius:8px;margin:8px 0}
+.hint{font-size:13px;color:var(--sub)}
 @media(prefers-reduced-motion:reduce){.meter i,.toast{transition:none}}
 </style>
 </head>
@@ -192,6 +195,7 @@ footer a{color:var(--sub)}
 <div class="stext" id="stext"></div>
 <div class="row">
 <a class="btn buy" id="xlink" href="https://x.com/intent/post" target="_blank" rel="noopener">Xに投稿する</a>
+<button class="btn buy" id="mkimg" type="button">結果を画像にする</button>
 <button class="btn" id="copy" type="button">文章をコピー</button>
 <button class="btn" id="reset" type="button">この金額を最初から</button>
 </div>
@@ -215,6 +219,15 @@ footer a{color:var(--sub)}
 <p id="dlgT"><b>この金額を最初からやり直しますか？</b></p>
 <p>この金額で買ったものはすべて消えます。ほかの金額の進み具合は残ります。</p>
 <div class="row"><button class="btn buy" id="dlgYes" type="button">やり直す</button><button class="btn" id="dlgNo" type="button">やめる</button></div>
+</div>
+</div>
+
+<div class="dlg" id="imgdlg" hidden>
+<div class="box imgbox" role="dialog" aria-modal="true" aria-labelledby="imgT">
+<p id="imgT"><b>結果の画像</b></p>
+<img id="imgout" alt="買い物結果の画像">
+<p class="hint">スマホは画像を長押しで保存できます。保存した画像を、Xの投稿に添えてください。</p>
+<div class="row"><button class="btn buy" id="imgShare" type="button" hidden>画像を共有</button><a class="btn" id="imgSave" download="tsukaikire.png">画像を保存</a><button class="btn" id="imgClose" type="button">閉じる</button></div>
 </div>
 </div>
 
@@ -243,6 +256,11 @@ const SRC = {
   nisa: S('金融庁「NISAの抜本的拡充・恒久化のイメージ」（非課税保有限度額1,800万円）','https://www.fsa.go.jp/policy/nisa2/about/nisa2024/summary.pdf'),
   payoff: S('金融庁「預金保険制度」（1金融機関ごとに預金者1人当たり元本1,000万円まで保護）','https://www.fsa.go.jp/policy/payoff/03.pdf'),
   jinko: S('総務省統計局「人口推計」2026年10月1日現在（概算値）1億2,269万人','https://www.stat.go.jp/info/mail/pdf/20261020_no1909.pdf'),
+  n700s: S('ニュースイッチ「新型新幹線N700S、営業開始へ投じる2400億円の中身」（40編成で約2,400億円）','https://newswitch.jp/p/16263'),
+  baystars: S('GameBusiness.jp「横浜DeNAベイスターズ誕生へ」(2011年。買収65億円と保証金等30億円で計95億円)','https://www.gamebusiness.jp/article/2011/11/04/4675.html'),
+  dome: S('ロイター「三井不動産が1200億円で東京ドーム買収」(2020年11月。1,205億円)','https://www.sbbit.jp/article/refers/48043'),
+  spacejet: S('J-CASTニュース「三菱重工、国産ジェット旅客機開発が頓挫」(開発に累計1兆円)','https://www.j-cast.com/kaisha/2023/03/05456677.html?p=all'),
+  kyushoku: S('時事通信「自治体の4割が給食無償化」(文科省試算 全体で年間約5,100億円)','https://sp.m.jiji.com/english/show/33553'),
   budget: S('秋田魁新報「過去最大122兆円予算成立」(2026年4月)。122兆3,092億円を365日で割った額','https://www.sakigake.jp/news/article/20260407CO0102/')
 };
 // [id, 名前, 価格, 単位, 絵, 色, 出典キー]
@@ -266,6 +284,11 @@ const ITEMS = [
  ['rougo','老後に足りないと言われた2,000万円',20000000,'人分','coins','#d9a520'],
  ['allotoshi','全国民に1万円ずつお年玉',10000*122690000,'回','envelope','#e05a8a','jinko'],
  ['furusatoall','日本中のふるさと納税（2025年度の1年分）',1331430000000,'年分','gift','#c8161d','furusato'],
+ ['n700s','新幹線N700Sを1編成（16両）',6000000000,'編成','train2','#1f5fae','n700s'],
+ ['baystars','プロ野球の球団（2011年の横浜の買収額）',9500000000,'球団','stadium','#1f5fae','baystars'],
+ ['dome','東京ドーム（2021年の買収額）',120500000000,'個','stadium','#c8161d','dome'],
+ ['kyushoku','全国の小中学生の給食1年分',510000000000,'年分','bowl','#f5f0e6','kyushoku'],
+ ['spacejet','国産ジェット旅客機の開発（スペースジェットに投じた額）',1000000000000,'機種','jet','#c8161d','spacejet'],
  ['h3','H3ロケットの打ち上げ',5000000000,'回','rocket','#1f5fae','h3'],
  ['penthouse','麻布台ヒルズ最上階の住戸（推定）',20000000000,'戸','tower','#3a4a5e','azabu'],
  ['escon','北海道の開閉式屋根のボールパーク',60000000000,'球場','stadium','#c8161d','escon'],
@@ -413,6 +436,69 @@ $('#dlgYes').addEventListener('click', () => {
   update(); window.scrollTo({top:0}); toast('最初の金額に戻しました');
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') dlg.hidden = true; });
+
+const pageUrl = () => /github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
+const iconImg = it => new Promise(res => {
+  const sym = document.getElementById(it.icon); if (!sym) return res(null);
+  const body = sym.innerHTML.split('var(--c)').join(it.c).split('var(--gold)').join('#d9a520');
+  const img = new Image(); img.onload = () => res(img); img.onerror = () => res(null);
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute('viewBox')}" width="96" height="96">${body}</svg>`);
+});
+const fit = (ctx, s, w) => { if (ctx.measureText(s).width <= w) return s; while (s.length > 1 && ctx.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; };
+const makeImage = async () => {
+  try { await Promise.all([document.fonts.load('40px "Dela Gothic One"'), document.fonts.load('700 28px "Zen Kaku Gothic New"')]); } catch(e) {}
+  const W = 1200, H = 675, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), o = owned(), T = TOTAL(), s = spent(), rem = T - s, p = s/T*100;
+  const D = '"Dela Gothic One","Hiragino Sans",sans-serif', B = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+  c.fillStyle = '#c8161d'; c.fillRect(0, 0, W, H);
+  c.lineCap = 'round'; c.lineWidth = 8;
+  [['#d9a520',0],['#ffffff',18],['#d9a520',36]].forEach(([col,d]) => { c.strokeStyle = col; c.globalAlpha = col==='#ffffff' ? .8 : 1; c.beginPath(); c.moveTo(760, 70+d); c.bezierCurveTo(880, 70+d, 930, -10+d, 1020, 20+d); c.bezierCurveTo(1100, 45+d, 1150, 110+d, 1220, 90+d); c.stroke(); });
+  c.globalAlpha = 1; c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
+  c.font = `30px ${D}`; c.fillText('そのお金、使い切れますか？', 60, 78);
+  c.fillStyle = '#ffd9d2'; c.font = `700 24px ${B}`;
+  c.fillText(fit(c, (state.pre==='custom' ? '自分で決めた金額 ' : pre().label + 'の資産 ') + yen(T), 680), 60, 118);
+  c.fillStyle = '#fff'; c.font = `68px ${D}`;
+  c.fillText(rem === 0 ? '完全に使い切りました' : `使えたのは ${pctText(p)}`, 60, 200);
+  c.fillStyle = '#ffe3dd'; c.font = `700 26px ${B}`;
+  c.fillText(fit(c, rem === 0 ? `${yen(T)}を1円残らず使いました` : `残り ${yen(rem)}`, 1080), 60, 246);
+  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(40, 280, W-80, 300, 20); c.fill();
+  c.fillStyle = '#6b5753'; c.font = `700 22px ${B}`; c.fillText('私の買い物', 72, 320);
+  const top = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price).slice(0,3);
+  const imgs = await Promise.all(top.map(iconImg));
+  top.forEach((it, i) => {
+    const y = 344 + i*76;
+    c.fillStyle = '#fbf1ee'; c.beginPath(); c.roundRect(72, y, 64, 64, 12); c.fill();
+    if (imgs[i]) c.drawImage(imgs[i], 78, y+6, 52, 52);
+    c.fillStyle = '#1e1414'; c.font = `700 28px ${B}`; c.fillText(fit(c, it.name, 560), 158, y+42);
+    c.fillStyle = '#a50f16'; c.font = `30px ${D}`; c.textAlign = 'right'; c.fillText(fit(c, `${big(o[it.id])}${it.unit}`, 360), W-72, y+44); c.textAlign = 'left';
+  });
+  if (!top.length) { c.fillStyle = '#6b5753'; c.font = `700 28px ${B}`; c.fillText('まだ何も買っていません', 72, 450); }
+  c.fillStyle = '#fff'; c.font = `30px ${D}`; c.fillText('あなたなら何を買う？', 60, 632);
+  const u = pageUrl().replace(/^https?:\/\//, '');
+  if (u) { c.font = `700 22px ${B}`; c.fillStyle = '#ffd9d2'; c.textAlign = 'right'; c.fillText(fit(c, u, 560), W-60, 630); c.textAlign = 'left'; }
+  return cv;
+};
+const imgdlg = $('#imgdlg'); let imgBlob = null, imgUrl = null;
+$('#mkimg').addEventListener('click', async () => {
+  const b = $('#mkimg'); b.disabled = true;
+  try {
+    const cv = await makeImage();
+    imgBlob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    if (imgUrl) URL.revokeObjectURL(imgUrl);
+    imgUrl = URL.createObjectURL(imgBlob);
+    $('#imgout').src = imgUrl; $('#imgSave').href = imgUrl;
+    const f = new File([imgBlob], 'tsukaikire.png', {type:'image/png'});
+    $('#imgShare').hidden = !(navigator.canShare && navigator.canShare({files:[f]}));
+    imgdlg.hidden = false; $('#imgClose').focus();
+  } catch(e) { toast('画像を作れませんでした'); }
+  b.disabled = false;
+});
+$('#imgShare').addEventListener('click', async () => {
+  try { await navigator.share({files:[new File([imgBlob], 'tsukaikire.png', {type:'image/png'})], text: shareText() + (pageUrl() ? ' ' + pageUrl() : '')}); }
+  catch(e) { if (e && e.name !== 'AbortError') toast('共有できませんでした。画像を保存してください'); }
+});
+$('#imgClose').addEventListener('click', () => { imgdlg.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') imgdlg.hidden = true; });
 
 const start = data => {
   let d = data && data.games ? data : null;
