@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>そのお金、使い切れ</title>
+<title>そのお金、使い切れ｜日本一・世界一のお金持ちの資産を使い切る買い物ゲーム</title>
+<meta name="description" content="もしも日本一のお金持ちの資産12兆7,000億円をもらったら、何に使う？牛丼やハンバーガーから高級車、プロ野球の球団、ドーム球場、半導体工場、リニアまで、好きなものを買って使い切る無料の買い物ゲーム。結果はレシート画像でXにシェアして友だちと比べられる。登録不要、スマホで遊べる。">
+<meta name="google-site-verification" content="ITxa_inRuPYXshXMjW5c9h8XO8YNBbA4dsuDdqyTWBI" />
+<meta property="og:type" content="website">
+<meta property="og:title" content="そのお金、使い切れ｜お金持ちの資産を使い切る買い物ゲーム">
+<meta property="og:description" content="もしも日本一のお金持ちの資産12兆7,000億円をもらったら、何に使う？牛丼やハンバーガーから高級車、プロ野球の球団、ドーム球場、半導体工場、リニアまで、好きなものを買って使い切る無料の買い物ゲーム。結果はレシート画像でXにシェアして友だちと比べられる。登録不要、スマホで遊べる。">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
@@ -23,6 +30,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","
 button,input{font:inherit;color:inherit}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
+.about{padding-top:8px;padding-bottom:32px;color:var(--ink);font-size:15px;line-height:1.8}
+.about h2{font-size:20px;margin:0 0 8px}
+.about h3{font-size:16px;margin:20px 0 4px}
+.about p,.about dl{margin:0;max-width:46em}
+.about dt{font-weight:700;margin-top:10px}
+.about dd{margin:0;color:var(--sub)}
 .disp{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;letter-spacing:-.01em}
 header{background:var(--band);color:var(--onband);padding-top:26px;padding-bottom:16px;position:relative;overflow:hidden}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,28vw,330px);gap:8px 28px;align-items:center;position:relative}
@@ -362,6 +375,21 @@ h2{font-size:22px}
 </div>
 </main>
 
+<div class="band"><section class="wrap about" aria-labelledby="aboutH">
+<h2 id="aboutH">このゲームについて</h2>
+<p>「そのお金、使い切れ」は、日本一のお金持ちの資産（12兆7,000億円）か、世界一のお金持ちの資産（132兆6,000億円）をまるごともらったつもりで、好きなものを買っていく無料のブラウザゲームです。牛丼や駄菓子のような身近なものから、国産の最高級セダン、ハワイの豪邸、プロ野球の球団、東京のドーム球場、半導体工場、リニア中央新幹線まで、50の商品が並んでいます。</p>
+<h3>遊び方</h3>
+<p>商品の「買う」を押すと残高が減り、「戻す」を押すと全額戻ります。個数は入力欄で変えられ、「最大」を押すと買えるだけの数が入ります。買った物はページ下のレシートにまとまり、画像にしてXに投稿できます。日本と世界の金額は、買った物を残したまま切り替えられます。</p>
+<h3>こんな場面におすすめ</h3>
+<p>友だちや家族と「自分ならどう使うか」を比べる話のネタに。授業や研修で、兆や億という金額の大きさを実感する教材にも使えます。届いたレシートのリンクを開くと、相手と同じ金額で、相手の買い物と比べながら遊べます。</p>
+<h3>よくある質問</h3>
+<dl>
+<dt>お金はかかりますか？</dt><dd>無料です。会員登録もいりません。</dd>
+<dt>買った物は保存されますか？</dt><dd>使っているブラウザに自動で保存されます。サーバーには何も送りません。</dd>
+<dt>価格は本当の金額ですか？</dt><dd>「出典」と付いた商品は、報道や公的資料にある金額です。それ以外は制作者の見積もりです。</dd>
+</dl>
+</section></div>
+
 <footer class="band">
 <div class="wrap">
 <p>金額の出典：日本の長者番付1位は、フォーブス「日本長者番付2026」（2026年6月発表）首位の孫正義氏の資産額。世界の長者番付1位は、フォーブス「世界長者番付2026」（2026年3月1日時点）首位のイーロン・マスク氏の資産額。資産額は株価で毎日変わります。</p>
@@ -595,7 +623,7 @@ const update = () => {
   const o = owned(), T = TOTAL(), s = spent(), rem = T - s, p = s/T*100;
   document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.pre===state.pre)));
   $('#title').innerHTML = `<span class="nw">${yen(T)}、</span><span class="nw">使い切れ</span>`;
-  document.title = `${yen(T)}、使い切れ`;
+  document.title = `${yen(T)}、使い切れ｜お金持ちの資産を使い切る買い物ゲーム`;
   $('#lead').textContent = pre().lead;
   $('#rem').textContent = yen(rem);
   $('#used').textContent = yen(s);
