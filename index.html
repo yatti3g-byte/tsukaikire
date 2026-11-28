@@ -11,10 +11,10 @@
 /* VOICE occasion: 年末の祝儀袋のような、にぎやかで品のある買い物ゲーム
    IDEA 紅白の祝儀袋と金の水引。残高は熨斗に書いた大きな墨文字
    PICTURE 商品の棚そのもの。100円ショップから国家予算まで、自作SVGの絵が並ぶ
-   COLOUR 漆のような焦げ茶 #251a0b の帯に金 #ffd23f の文字（金屏風）、白い紙と焦げ茶のボタン。夜は炭色の紙に金のボタン
+   COLOUR 深緑 #153F35 の帯にシャンパンゴールド #D9B86C、アイボリーの地に白いカード、購入はエメラルド #23765D。金は残高・進捗・強調だけ
    TYPE Dela Gothic One（数字・見出し）+ Zen Kaku Gothic New（本文）
    LAYOUT 紅の帯に題と金額の選択、固定の残高バー、商品の棚、買い物メモ。スマホは1〜2列 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13120f);--ink:light-dark(#22190a,#f5f0e4);--sub:light-dark(#6b5a3a,#b9ae95);--card:light-dark(#ffffff,#1e1c17);--line:light-dark(#efe4c8,#38321f);--band:#251a0b;--onband:#fff3cf;--onband2:#d9c48f;--bandgold:#ffd23f;--redd:light-dark(#8a5a00,#ffd257);--btn:light-dark(#2b1d00,#ffd23f);--btnink:light-dark(#ffd75e,#2b1d00);--bar:light-dark(#2b1d00,#ffd23f);--gold:#c98f00;--tint:light-dark(#fff6d8,#2a2617);--left:light-dark(#e6dcc4,#4a4433)}
+:root{color-scheme:light dark;--bg:light-dark(#F4F1E8,#101B18);--ink:light-dark(#26332D,#F0F0E8);--sub:light-dark(#6e6a5e,#a9b5ab);--card:light-dark(#ffffff,#1B2B25);--line:light-dark(#e2dccb,#34483D);--band:#153F35;--onband:#F4F1E8;--onband2:#c9c3ac;--bandgold:#D9B86C;--redd:light-dark(#153F35,#bfe3cf);--btn:#23765D;--btnink:#ffffff;--bar:light-dark(#c9a24f,#D9B86C);--gold:#c9a24f;--tint:light-dark(#edf3ee,#1f3229);--left:light-dark(#e2dccb,#34483D)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -38,13 +38,15 @@ header p{margin:8px 0 14px;max-width:44em;position:relative;color:var(--onband)}
 .presrc{margin:8px 0 0!important;font-size:13px;color:var(--onband2)!important;position:relative}
 .presrc a{color:var(--onband)}
 .nw{white-space:nowrap;display:inline-block}
-.pre{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid rgba(255,210,63,.55);background:transparent;color:var(--onband);cursor:pointer;text-align:left;line-height:1.25}
+.pre{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid rgba(217,184,108,.55);background:transparent;color:var(--onband);cursor:pointer;text-align:left;line-height:1.25}
 .pre small{display:block;font-size:13px;color:var(--onband2)}
-.pre[aria-pressed=true]{background:var(--bandgold);color:#2b1d00;border-color:var(--bandgold)}
+.pre[aria-pressed=true]{background:var(--bandgold);color:#153F35;border-color:var(--bandgold)}
 .pre[aria-pressed=true] small{color:#5c4300}
 .pre:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.bar{position:sticky;top:0;z-index:5;background:var(--band);color:var(--onband);padding-top:10px;padding-bottom:12px;box-shadow:0 2px 0 rgba(255,210,63,.55)}
-.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:end}
+.bar{position:sticky;top:0;z-index:5;background:var(--band);color:var(--onband);padding-top:10px;padding-bottom:12px;box-shadow:0 2px 0 rgba(217,184,108,.55)}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 20px;align-items:end}
+.btn.barclear{grid-row:1;grid-column:3;align-self:center;height:36px;min-width:0;padding:0 12px;font-size:13px;background:transparent;color:var(--bandgold);border:1.5px solid rgba(217,184,108,.6)}
+.btn.barclear:disabled{display:none}
 .rem small{display:block;font-size:13px;color:var(--onband2)}
 .rem .num{font-size:clamp(24px,5.4vw,48px);line-height:1.05;overflow-wrap:anywhere;color:var(--bandgold)}
 .used{text-align:right;font-size:14px;color:var(--onband2);white-space:nowrap}
@@ -53,9 +55,11 @@ header p{margin:8px 0 14px;max-width:44em;position:relative;color:var(--onband)}
 .meter i{display:block;height:100%;width:0;background:var(--bandgold);border-radius:5px;transition:width .5s ease}
 .say{grid-column:1/-1;font-size:14px;color:var(--onband);display:flex;flex-wrap:wrap;gap:2px 16px}
 .say>span:last-child{color:var(--onband2)}
-.say .titlebadge{color:#3a2400}
+.say .titlebadge{color:#153F35}
 
 main{padding-top:28px;padding-bottom:40px}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:14px;color:var(--sub)}
+.btn.clear{height:40px;font-size:14px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}
 .item.has{border-color:color-mix(in srgb,var(--gold) 70%,var(--line))}
@@ -75,7 +79,7 @@ main{padding-top:28px;padding-bottom:40px}
 .item .own,.item .cap{align-self:stretch}
 .own:empty{display:none}
 .rules{margin:0 0 14px;font-size:14px;color:var(--onband);background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;max-width:44em;position:relative}
-.titlebadge{display:inline-block;white-space:nowrap;background:var(--gold);color:#3a2400;font-weight:700;border-radius:8px;padding:0 10px;margin-right:8px}
+.titlebadge{display:inline-block;white-space:nowrap;background:var(--gold);color:#153F35;font-weight:700;border-radius:8px;padding:0 10px;margin-right:8px}
 .ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center}
 .btn.mx{min-width:0;padding:0 10px;font-size:14px;color:var(--redd)}
 .ctl .btn{min-width:46px;padding:0 10px}
@@ -101,16 +105,33 @@ h2{font-size:26px;line-height:1.1;margin:0 0 14px}
 .note .legend li{display:flex;align-items:center;gap:6px;line-height:1.5}
 .legend .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
 .legend b{font-variant-numeric:tabular-nums}
-.cat{display:inline-block;font-size:12.5px;line-height:1.5;padding:0 7px;border-radius:6px;margin-right:6px;color:#3a2400;background:#ffd75e;font-weight:700;text-decoration:none}
+.cat{display:inline-block;font-size:12.5px;line-height:1.5;padding:0 7px;border-radius:6px;margin-right:6px;color:#153F35;background:#D9B86C;font-weight:700;text-decoration:none}
 .note li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;line-height:32px}
 .note li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .note .tot{border-top:2px solid var(--ink);margin-top:6px;font-weight:700}
 .empty{color:var(--sub)}
+.note #memo{background:#fff;color:#26332D;border-radius:6px;padding:14px 18px 20px;box-shadow:0 1px 0 var(--line);margin:0}
+.note #memo li{line-height:1.45;padding:8px 0;align-items:start}
+.note #memo li.ri{display:block}
+.note #memo .ri b{display:block}
+.note #memo .ln{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}
+.note #memo .ln span{margin-left:auto}
+.note #memo li:not(.ri) span:first-child{white-space:nowrap}
+.note #memo .ln span{color:#153F35;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note #memo small{font-weight:400;color:#6e6a5e;font-size:13px}
+.note #memo li span:last-child{color:#153F35}
+.note #memo .rhead{font-size:13px;color:#6e6a5e;border-bottom:2px dashed #cfc8b6;padding-top:0}
+.note #memo .rhead span{font-weight:400!important;color:#6e6a5e!important}
+.note #memo .tot{border-top:2px dashed #cfc8b6;border-color:#cfc8b6}
+.note #memo .empty{color:#6e6a5e}
+.imgscroll{max-height:62vh;overflow:auto;border-radius:8px;margin:8px 0;background:#153F35}
+.imgscroll img{margin:0!important}
 .share p{margin:0 0 12px}
 .share .done{font-size:22px;color:var(--redd)}
 .stext{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
+a.btn:not(.buy){color:var(--ink)}
 footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:40px;color:var(--sub);font-size:14px}
 footer p{margin:0 0 8px;max-width:62em}
 footer h3{font-size:15px;color:var(--ink);margin:18px 0 6px}
@@ -126,10 +147,12 @@ footer a{color:var(--sub)}
 .imgbox{max-width:min(720px,100%)!important}
 .imgbox img{display:block;width:100%;height:auto;border-radius:8px;margin:8px 0}
 .hint{font-size:13px;color:var(--sub)}
+.xhint{margin:10px 0 0!important;line-height:1.6}
+.xhint .link{font-size:13px;padding:0 0 0 6px;min-height:0}
 .confetti{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
 .fin[hidden]{display:none}
 .finbox{position:relative;text-align:center;color:#fff;max-width:560px}
-.fint{font-size:clamp(56px,14vw,120px);line-height:1;margin:0 0 12px;color:#ffd75e;text-shadow:0 4px 0 #7a0a10}
+.fint{font-size:clamp(56px,14vw,120px);line-height:1;margin:0 0 12px;color:#D9B86C;text-shadow:0 4px 0 #0b2620}
 .finbox p{font-size:18px}
 .finbox .btn:not(.buy){color:#1e1414;background:#fff}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
@@ -145,8 +168,8 @@ header p{font-size:14px;line-height:1.55;margin:6px 0 10px}
 .presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pre{padding:5px 10px;font-size:14px;min-height:44px}
 .bar{padding-top:8px;padding-bottom:8px}
-.bar .wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'rem rem' 'meter meter' 'say used';gap:4px 10px;align-items:center}
-.rem{grid-area:rem}.meter{grid-area:meter}.say{grid-area:say}.used{grid-area:used}
+.bar .wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'rem clr' 'meter meter' 'say used';gap:4px 10px;align-items:center}
+.rem{grid-area:rem}.meter{grid-area:meter}.say{grid-area:say}.used{grid-area:used}.btn.barclear{grid-area:clr;height:32px}
 .used br{display:none}
 .ulab{display:none}
 .used #pct::before{content:'使った割合 '}
@@ -242,12 +265,12 @@ h2{font-size:22px}
 <div class="wrap">
 <div class="hero"><div class="htext">
 <h1 class="disp" id="title"><span class="nw">12兆7,000億円、</span><span class="nw">使い切れ</span></h1>
-<p id="lead">日本一のお金持ちの資産を、まるごともらった。100円ショップからリニア中央新幹線まで、何を買ってもいい。1円残らず使い切れ。</p>
+<p id="lead">日本一のお金持ちの資産を、まるごともらった。牛丼から半導体工場まで、何を買ってもいい。1円残らず使い切れ。</p>
 </div>
 <svg class="goose" id="goose" viewBox="0 0 320 280" role="img" aria-label="金の卵を抱えたガチョウ">
 <defs>
 <radialGradient id="gEgg" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#f0a818"/><stop offset="1" stop-color="#9a5a00"/></radialGradient>
-<radialGradient id="gHalo"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset=".65" stop-color="#ffd23f" stop-opacity=".12"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+<radialGradient id="gHalo"><stop offset="0" stop-color="#e6c77f" stop-opacity=".32"/><stop offset=".65" stop-color="#e6c77f" stop-opacity=".12"/><stop offset="1" stop-color="#e6c77f" stop-opacity="0"/></radialGradient>
 <radialGradient id="gBody" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#faf6f0"/><stop offset="1" stop-color="#e6dccd"/></radialGradient>
 </defs>
 <circle cx="160" cy="150" r="128" fill="url(#gHalo)"/>
@@ -268,7 +291,7 @@ h2{font-size:22px}
 <ellipse cx="149" cy="190" rx="8" ry="13" fill="#fff" opacity=".55"/>
 <path d="M88 196 Q90 166 120 162 Q140 172 138 210 Q120 218 102 214 Z" fill="#f3ece2" stroke="#e2d6c6" stroke-width="2"/>
 <path d="M232 196 Q230 166 200 162 Q180 172 182 210 Q200 218 218 214 Z" fill="#f3ece2" stroke="#e2d6c6" stroke-width="2"/>
-<g fill="#ffd23f" class="spark"><path d="M50 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M280 84 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M226 140 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
+<g fill="#e6c77f" class="spark"><path d="M50 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M280 84 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M226 140 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
 </svg>
 </div>
 <p class="rules"><b>ルール</b>　何をいくつ買ってもいい（商品ごとに上限はある）。売れば全額戻るので、何度でも考え直せる。使い残しも、あなたの使い方のうち。</p>
@@ -282,17 +305,19 @@ h2{font-size:22px}
 <div class="rem"><small>残り</small><div class="num disp" id="rem" aria-live="polite"></div></div>
 <div class="used"><span class="ulab">使った額 <b id="used">0円</b></span><br><span id="pct">0%</span></div>
 <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+<button class="btn barclear" id="clearBar" type="button">やり直す</button>
 <div class="say"><span id="say"></span><span id="scale"></span></div>
 </div>
 </div>
 
 <main class="band">
 <div class="wrap">
+<div class="tools"><span id="owncount">まだ何も買っていない</span><button class="btn clear" id="clearTop" type="button">全部やり直す</button></div>
 <div class="shelf" id="shelf"></div>
 
 <section class="memo">
 <div class="note">
-<h2 class="disp">私ならこう使う</h2>
+<h2 class="disp">レシート</h2>
 <div class="mix" id="mix"></div>
 <ul class="legend" id="legend"></ul>
 <ul id="memo"></ul>
@@ -302,11 +327,12 @@ h2{font-size:22px}
 <p class="done" id="done" hidden>完全に使い切りました</p>
 <div class="stext" id="stext"></div>
 <div class="row">
-<a class="btn buy" id="xlink" href="https://x.com/intent/post" target="_blank" rel="noopener">Xに投稿する</a>
-<button class="btn buy" id="mkimg" type="button">結果を画像にする</button>
+<button class="btn buy" id="xpost" type="button">画像つきでXに投稿</button>
+<button class="btn" id="mkimg" type="button">レシート画像を見る</button>
 <button class="btn" id="copy" type="button">文章をコピー</button>
-<button class="btn" id="reset" type="button">この金額を最初から</button>
+<button class="btn" id="reset" type="button">全部やり直す</button>
 </div>
+<p class="hint xhint">スマホは共有メニューでXを選ぶと、画像と文章が入った状態で開く。パソコンは画像をコピーしてXを開くので、投稿欄に貼り付け（Ctrl+V／⌘+V）。<a class="link" id="xlink" href="https://x.com/intent/post" target="_blank" rel="noopener">文章だけで投稿</a></p>
 </div>
 </section>
 </div>
@@ -324,16 +350,16 @@ h2{font-size:22px}
 
 <div class="dlg" id="dlg" hidden>
 <div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-<p id="dlgT"><b>この金額を最初からやり直す？</b></p>
-<p>この金額で買ったものはすべて消えます。ほかの金額の進み具合は残ります。</p>
-<div class="row"><button class="btn buy" id="dlgYes" type="button">やり直す</button><button class="btn" id="dlgNo" type="button">やめる</button></div>
+<p id="dlgT"><b>全部やり直す？</b></p>
+<p id="dlgMsg">買った物をすべて戻して、最初の金額に戻す。</p>
+<div class="row"><button class="btn buy" id="dlgYes" type="button">全部やり直す</button><button class="btn" id="dlgNo" type="button">やめる</button></div>
 </div>
 </div>
 
 <div class="dlg" id="imgdlg" hidden>
 <div class="box imgbox" role="dialog" aria-modal="true" aria-labelledby="imgT">
-<p id="imgT"><b>結果の画像</b></p>
-<img id="imgout" alt="買い物結果の画像">
+<p id="imgT"><b>レシートの画像</b></p>
+<div class="imgscroll"><img id="imgout" alt="買った物をすべて並べたレシートの画像"></div>
 <p class="hint">スマホは画像を長押しで保存できます。保存した画像を、Xの投稿に添えてください。</p>
 <div class="row"><button class="btn buy" id="imgShare" type="button" hidden>画像を共有</button><a class="btn" id="imgSave" download="tsukaikire.png">画像を保存</a><button class="btn" id="imgClose" type="button">閉じる</button></div>
 </div>
@@ -345,7 +371,7 @@ h2{font-size:22px}
 <script>
 {
 const PRESETS = [
-  {id:'jp', label:'日本の長者番付1位', total:12700000000000, lead:'日本一のお金持ちの資産を、まるごともらった。100円ショップからリニア中央新幹線まで、何を買ってもいい。1円残らず使い切れ。', share:'日本一のお金持ちの資産'},
+  {id:'jp', label:'日本の長者番付1位', total:12700000000000, lead:'日本一のお金持ちの資産を、まるごともらった。牛丼から半導体工場まで、何を買ってもいい。1円残らず使い切れ。', share:'日本一のお金持ちの資産'},
   {id:'world', label:'世界の長者番付1位', total:132600000000000, lead:'世界一のお金持ちの資産を、まるごともらった。日本の国家予算1年分さえ丸ごと買える。1円残らず使い切れ。', share:'世界一のお金持ちの資産'}
 ];
 const S = (t,u) => ({t,u});
@@ -383,16 +409,16 @@ const SRC = {
 // [id, 名前, 価格, 単位, 絵, 色, 出典キー, 上限, 上限の理由, 売り方, 今年の流行]
 // 出典キー: '' = 目安、'-' = 金額が決まっているので表示なし
 const ITEMS = [
- ['snack','駄菓子屋のコーンスナック',15,'本','snack','#e8a21c','',1000,'','eat',0],
+ ['snack','駄菓子屋のコーンスナック',15,'本','snack','#e8a21c','',365,'','eat',0],
  ['nenga','年賀はがき',85,'枚','card','#c8161d','',1000,'','eat',0],
  ['hyakkin','100円ショップの小物',100,'個','gift','#2c8a5a','',100,'','thing',0],
- ['movie','映画館のチケット',2000,'枚','film','#e0373d','',100,'','eat',0],
+ ['movie','映画館のチケット',2000,'枚','film','#e0373d','',365,'','eat',0],
  ['green','東京から博多まで新幹線のグリーン車',32000,'回','train','#1f5fae','',100,'','eat',0],
  ['ring','スマートリング',60000,'個','ring','#d9a520','',10,'','thing',0],
- ['hakone','箱根の老舗旅館に2人で1泊',150000,'泊','inn','#7a3b2e','',100,'','eat',0],
+ ['hakone','箱根の老舗旅館に2人で1泊',150000,'泊','inn','#7a3b2e','',365,'','eat',0],
  ['kei','軽自動車',1800000,'台','car','#f2c94c','',10,'','thing',0],
  ['watch','スイス製の高級腕時計',3000000,'本','watch','#d9a520','',10,'','thing',0],
- ['cruise','世界一周クルーズのスイート（2人）',10000000,'回','ship','#c8161d','',10,'','eat',0],
+ ['cruise','世界一周クルーズのスイート（2人）',10000000,'回','ship','#c8161d','',12,'','eat',0],
  ['ika','私立大学医学部の学費（6年分）',25000000,'人分','cap','#1d1d1f','',10,'','eat',0],
  ['cruiser','外洋クルーザー',300000000,'隻','yacht','#1f5fae','',10,'','thing',0],
  ['bizjet','長距離ビジネスジェット',10000000000,'機','jet','#c8161d','',10,'','thing',0],
@@ -404,13 +430,13 @@ const ITEMS = [
  ['kuji1','年末ジャンボ宝くじ',300,'枚','ticket','#c8161d','-',100,'','eat',0],
  ['charm','目印チャーム（カプセルトイ1回）',300,'個','charm','#e05a8a','',100,'','thing',1],
  ['sticker','ぷっくり立体シール',440,'シート','sticker','#e05a8a','',100,'','thing',1],
- ['gyudon','牛丼の並盛',500,'杯','bowl','#f5f0e6','',100,'','eat',0],
+ ['gyudon','牛丼の並盛',500,'杯','bowl','#f5f0e6','',365,'','eat',0],
  ['otoshidama','親戚の子どもへのお年玉',5000,'人分','envelope','#e05a8a','',30,'親戚の子どもは30人まで','eat',0],
  ['pickle','ピックルボールの入門セット',10000,'セット','paddle','#2c8a5a','',100,'','thing',1],
  ['toydigi','トイデジ（小型デジカメ）',10000,'台','camera','#7d6bd6','',100,'','thing',1],
  ['furusato1','ふるさと納税（1万円の寄付）',10000,'口','gift','#c8161d','',1000,'','eat',0],
  ['shugi','結婚式のご祝儀',30000,'回','envelope','#c8161d','',30,'呼ばれる結婚式は30回まで','eat',0],
- ['sushi','銀座の回らない寿司のおまかせ',40000,'人前','sushi','#e0574d','',100,'','eat',0],
+ ['sushi','銀座の回らない寿司のおまかせ',40000,'人前','sushi','#e0574d','',365,'','eat',0],
  ['aiglass','AIスマートグラス',100000,'台','glasses','#1f5fae','',10,'','thing',0],
  ['fold','折りたたみスマホの最上位モデル',300000,'台','fold','#7d6bd6','',10,'','thing',0],
  ['rougo','老後の生活費（足りないと言われた2,000万円）',20000000,'人分','coins','#d9a520','',1,'あなたの老後は1回','eat',0],
@@ -480,7 +506,7 @@ $('#shelf').innerHTML = ITEMS.map(it => `
 
 const getQ = id => { const v = Math.floor(Number($('#q-'+id).value)); return Number.isFinite(v) && v > 0 ? v : 0; };
 const toastEl = $('#toast'); let tt;
-const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>toastEl.classList.remove('on'), 2800); };
+const toast = (msg, ms = 2800) => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>toastEl.classList.remove('on'), ms); };
 
 const pctText = p => p >= 100 ? '100%' : p === 0 ? '0%' : p < 0.0001 ? '0.0001%未満' : p < 1 ? p.toPrecision(2).replace(/0+$/,'') + '%' : (Math.floor(p*10)/10) + '%';
 let lastRem = null;
@@ -494,12 +520,12 @@ const LEFT = {color:'#cbbcb6'};
 
 const shareText = () => {
   const o = owned(), T = TOTAL();
-  const top = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price).slice(0,3);
+  const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
   const head = `${pre().share}${yen(T)}をもらったら`;
-  if (!top.length) return `${head}、あなたならどう使う？ #そのお金使い切れ`;
-  const list = top.map(it=>`${it.name.replace(/（.*?）/g,'')}を${big(o[it.id])}${it.unit}`).join('、');
+  if (!rows.length) return `${head}、あなたならどう使う？ #そのお金使い切れ`;
+  const t1 = rows[0], top = `${t1.name.replace(/（.*?）/g,'')}を${big(o[t1.id])}${t1.unit}`;
   const left = T - spent(), tail = left === 0 ? '1円残らず使い切った。' : `使い残しは${pctOf(left, T)}。`;
-  return `${head}、私ならこう使う。${list}。${tail}あなたならどう使う？ #そのお金使い切れ`;
+  return `${head}、私ならこう使う。全${rows.length}品、いちばん大きい買い物は${top}。${tail}あなたならどう使う？ #そのお金使い切れ`;
 };
 
 const update = () => {
@@ -516,9 +542,12 @@ const update = () => {
   if (lastRem !== null && lastRem !== 0 && rem === 0) celebrate();
   lastRem = rem;
   renderMix();
+  const kinds = ITEMS.filter(it=>o[it.id]).length;
+  $('#owncount').textContent = kinds ? `買った物 ${kinds}種類・${yen(s)}` : 'まだ何も買っていない';
+  $('#clearTop').disabled = $('#reset').disabled = $('#clearBar').disabled = kinds === 0;
   const kuji = rem / 1e9;
   $('#scale').textContent = rem >= 500
-    ? `残りで牛丼が${big(Math.floor(rem/500))}杯（でも1回100杯まで）。` + (kuji >= 1 ? `宝くじ1等・前後賞なら${big(Math.floor(kuji))}回分。` : '')
+    ? `残りで牛丼が${big(Math.floor(rem/500))}杯（でも365杯まで）。` + (kuji >= 1 ? `宝くじ1等・前後賞なら${big(Math.floor(kuji))}回分。` : '')
     : '';
   for (const it of ITEMS) {
     const n = o[it.id]||0, q = getQ(it.id), card = $('#it-'+it.id);
@@ -530,7 +559,7 @@ const update = () => {
   }
   const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
   $('#memo').innerHTML = rows.length
-    ? rows.map(it=>`<li><span>${it.name} × ${big(o[it.id])}${it.unit}</span><span>${yen(o[it.id]*it.price)}</span></li>`).join('') +
+    ? `<li class="rhead"><span>全${rows.length}品</span><span>金額</span></li>` + rows.map(it=>`<li class="ri"><b>${it.name}</b><span class="ln"><small>${big(o[it.id])}${it.unit} × ${yen(it.price)}</small><span>${yen(o[it.id]*it.price)}</span></span></li>`).join('') +
       `<li class="tot"><span>合計</span><span>${yen(s)}</span></li><li><span>使い残し</span><span>${yen(rem)}</span></li>`
     : '<li class="empty">まだ何も買っていません。</li>';
   $('#done').hidden = rem !== 0;
@@ -538,6 +567,7 @@ const update = () => {
   $('#stext').textContent = t;
   const pageUrl = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
   $('#xlink').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t) + (pageUrl ? '&url=' + encodeURIComponent(pageUrl) : '');
+  clearTimeout(preTimer); preTimer = setTimeout(() => { getBlob().catch(()=>{}); }, 700);
   save();
 };
 
@@ -559,19 +589,22 @@ $('#copy').addEventListener('click', async () => {
   catch(e) { toast('コピーできませんでした。文章を選んでコピーしてください'); }
 });
 const dlg = $('#dlg');
-$('#reset').addEventListener('click', () => { dlg.hidden = false; $('#dlgNo').focus(); });
+const openClear = () => { $('#dlgMsg').textContent = `買った物をすべて戻して、${yen(TOTAL())}に戻す。`; dlg.hidden = false; $('#dlgNo').focus(); };
+$('#reset').addEventListener('click', openClear);
+$('#clearTop').addEventListener('click', openClear);
+$('#clearBar').addEventListener('click', openClear);
 $('#dlgNo').addEventListener('click', () => { dlg.hidden = true; });
 $('#dlgYes').addEventListener('click', () => {
   state.games[gkey()] = {o:{}}; lastRem = null; dlg.hidden = true;
   for (const it of ITEMS) $('#q-'+it.id).value = 1;
-  update(); window.scrollTo({top:0}); toast('最初の金額に戻しました');
+  update(); window.scrollTo({top:0}); toast('全部やり直した');
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') dlg.hidden = true; });
 
 const celebrate = () => {
   const box = $('#confetti'); box.innerHTML = '';
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const cols = ['#c98f00','#ffffff','#ffd23f','#2b1d00'];
+    const cols = ['#D9B86C','#ffffff','#23765D','#f4f1e8'];
     for (let i = 0; i < 50; i++) {
       const p = document.createElement('i');
       p.style.left = Math.random()*100 + '%'; p.style.background = cols[i%4];
@@ -582,7 +615,59 @@ const celebrate = () => {
   }
   toast('1円残らず使い切った！');
 };
-const pageUrl = () => /github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
+const QR = (() => {
+  const ECC = [10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26], BLK = [1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16];
+  const raw = v => { let r = (16*v+128)*v+64; if (v >= 2) { const n = Math.floor(v/7)+2; r -= (25*n-10)*n-55; if (v >= 7) r -= 36; } return r; };
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z<<1) ^ ((z>>>7)*0x11D); z ^= ((y>>>i)&1)*x; } return z & 255; };
+  const divisor = d => { const r = new Array(d).fill(0); r[d-1] = 1; let root = 1; for (let i = 0; i < d; i++) { for (let j = 0; j < d; j++) { r[j] = mul(r[j], root); if (j+1 < d) r[j] ^= r[j+1]; } root = mul(root, 2); } return r; };
+  const rem = (data, dv) => { const r = new Array(dv.length).fill(0); for (const b of data) { const f = b ^ r.shift(); r.push(0); dv.forEach((c, i) => r[i] ^= mul(c, f)); } return r; };
+  return text => {
+    const bytes = [...new TextEncoder().encode(text)];
+    let v = 1; for (; v <= 20; v++) { const cap = Math.floor(raw(v)/8) - ECC[v-1]*BLK[v-1]; if (4 + (v < 10 ? 8 : 16) + bytes.length*8 <= cap*8) break; }
+    if (v > 20) return null;
+    const size = v*4+17, cap = Math.floor(raw(v)/8) - ECC[v-1]*BLK[v-1];
+    const bits = []; const put = (val, n) => { for (let i = n-1; i >= 0; i--) bits.push((val>>>i)&1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+    put(0, Math.min(4, cap*8 - bits.length)); while (bits.length % 8) bits.push(0);
+    for (let p = 0xEC; bits.length < cap*8; p ^= 0xEC ^ 0x11) put(p, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i+8).join(''), 2));
+    const nb = BLK[v-1], el = ECC[v-1], rc = Math.floor(raw(v)/8), ns = nb - rc % nb, sl = Math.floor(rc/nb), dv = divisor(el), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const d = data.slice(k, k + sl - el + (i < ns ? 0 : 1)); k += d.length; const e = rem(d, dv); if (i < ns) d.push(0); blocks.push(d.concat(e)); }
+    const cw = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== sl - el || j >= ns) cw.push(b[i]); });
+    const m = [...Array(size)].map(() => new Array(size).fill(false)), fn = [...Array(size)].map(() => new Array(size).fill(false));
+    const set = (x, y, d) => { m[y][x] = d; fn[y][x] = true; };
+    for (let i = 0; i < size; i++) { set(6, i, i%2 === 0); set(i, 6, i%2 === 0); }
+    for (const [cx, cy] of [[3,3],[size-4,3],[3,size-4]]) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx+dx, y = cy+dy, dd = Math.max(Math.abs(dx), Math.abs(dy)); if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, dd !== 2 && dd !== 4); }
+    if (v > 1) { const n = Math.floor(v/7)+2, step = Math.ceil((v*4+4)/(n*2-2))*2, pos = [6]; for (let p = size-7; pos.length < n; p -= step) pos.splice(1, 0, p);
+      pos.forEach((a, i) => pos.forEach((b, j) => { if ((i === 0 && j === 0) || (i === 0 && j === n-1) || (i === n-1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(a+dx, b+dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); })); }
+    const fmt = mask => { const d = (0<<3)|mask; let r = d; for (let i = 0; i < 10; i++) r = (r<<1) ^ ((r>>>9)*0x537); const b = ((d<<10)|r) ^ 0x5412, g = i => ((b>>>i)&1) === 1;
+      for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14-i, 8, g(i));
+      for (let i = 0; i < 8; i++) set(size-1-i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, size-15+i, g(i)); set(8, size-8, true); };
+    fmt(0);
+    if (v >= 7) { let r = v; for (let i = 0; i < 12; i++) r = (r<<1) ^ ((r>>>11)*0x1F25); const b = (v<<12)|r; for (let i = 0; i < 18; i++) { const bt = ((b>>>i)&1) === 1, a = size-11+i%3, c = Math.floor(i/3); set(a, c, bt); set(c, a, bt); } }
+    let i = 0;
+    for (let right = size-1; right >= 1; right -= 2) { if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) { const x = right-j, up = ((right+1)&2) === 0, y = up ? size-1-vert : vert;
+        if (!fn[y][x] && i < cw.length*8) { m[y][x] = ((cw[i>>>3]>>>(7-(i&7)))&1) === 1; i++; } } }
+    const MS = [(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply = k => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && MS[k](x, y)) m[y][x] = !m[y][x]; };
+    const score = () => { let s = 0, dark = 0;
+      for (let a = 0; a < size; a++) { let rx = 1, ry = 1; for (let b = 1; b < size; b++) { if (m[a][b] === m[a][b-1]) rx++; else { if (rx >= 5) s += rx-2; rx = 1; } if (m[b][a] === m[b-1][a]) ry++; else { if (ry >= 5) s += ry-2; ry = 1; } } if (rx >= 5) s += rx-2; if (ry >= 5) s += ry-2; }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { if (m[y][x]) dark++; if (x && y && m[y][x] === m[y-1][x] && m[y][x] === m[y][x-1] && m[y][x] === m[y-1][x-1]) s += 3; }
+      return s + Math.floor(Math.abs(dark*20 - size*size*10) / (size*size)) * 10; };
+    let best = 0, bs = Infinity; for (let k = 0; k < 8; k++) { apply(k); fmt(k); const sc = score(); if (sc < bs) { bs = sc; best = k; } apply(k); }
+    apply(best); fmt(best);
+    return m;
+  };
+})();
+let preBlob = null, preKey = '', preTimer;
+const getBlob = async () => {
+  const k = JSON.stringify([state.pre, owned(), pageUrl()]);
+  if (preBlob && preKey === k) return preBlob;
+  const cv = await makeImage(), b = await new Promise((ok, ng) => cv.toBlob(x => x ? ok(x) : ng(new Error('blob')), 'image/png'));
+  preBlob = b; preKey = k; return b;
+};
+const pageUrl = () => window.__pageUrl || (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : '');
 const iconImg = it => new Promise(res => {
   const sym = document.getElementById(it.icon); if (!sym) return res(null);
   const body = sym.innerHTML.split('var(--c)').join(it.c).split('var(--gold)').join('#d9a520');
@@ -590,62 +675,117 @@ const iconImg = it => new Promise(res => {
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute('viewBox')}" width="96" height="96">${body}</svg>`);
 });
 const fit = (ctx, s, w) => { if (ctx.measureText(s).width <= w) return s; while (s.length > 1 && ctx.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; };
+const wrapLines = (ctx, s, w, max) => {
+  const out = []; let line = '';
+  for (const ch of s) {
+    if (ctx.measureText(line + ch).width > w && line) { out.push(line); line = ch; } else line += ch;
+  }
+  if (line) out.push(line);
+  if (out.length > max) { out.length = max; out[max-1] = fit(ctx, out[max-1] + '……', w); }
+  return out;
+};
 const makeImage = async () => {
   try { await Promise.all([document.fonts.load('40px "Dela Gothic One"'), document.fonts.load('700 28px "Zen Kaku Gothic New"')]); } catch(e) {}
-  const W = 1200, H = 675, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const c = cv.getContext('2d'), o = owned(), T = TOTAL(), s = spent(), rem = T - s, p = s/T*100;
+  const o = owned(), T = TOTAL(), sp = spent(), left = T - sp;
   const D = '"Dela Gothic One","Hiragino Sans",sans-serif', B = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
-  c.fillStyle = '#251a0b'; c.fillRect(0, 0, W, H);
-  c.lineCap = 'round'; c.lineWidth = 8;
+  const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
+  const W = 1080, PX = 70, PW = W - PX*2, IX = PX + 56, IW = PW - 112;
+  const meas = document.createElement('canvas').getContext('2d');
+  meas.font = `700 31px ${B}`;
+  meas.font = `30px ${D}`;
+  const aw = it => Math.min(meas.measureText(yen(o[it.id]*it.price)).width, 420);
+  const lay = rows.map(it => { const a = aw(it); meas.font = `700 31px ${B}`; const r = {it, lines: wrapLines(meas, it.name, IW - a - 36, 3)}; meas.font = `30px ${D}`; return r; });
+  const HEAD = 424, rowH = l => 30 + l.lines.length*42 + 36, body = rows.length ? lay.reduce((a,l)=>a+rowH(l),0) : 120;
+  const url = pageUrl(), qm = url ? QR(url) : null, QS = 230;
+  const QB = qm ? 220 : 0, FOOT = qm ? 300 : 330, H = HEAD + body + FOOT + 120 + QB;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'); c.textBaseline = 'alphabetic';
+  c.fillStyle = '#153F35'; c.fillRect(0, 0, W, H);
+  // paper with zigzag bottom
+  const top = 60, bot = H - 60 - QB;
+  c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(PX, top); c.lineTo(PX+PW, top); c.lineTo(PX+PW, bot);
+  for (let x = PX+PW, k = 0; x > PX; x -= 18, k++) c.lineTo(Math.max(PX, x-9), bot + (k%2 ? 0 : 14)), c.lineTo(Math.max(PX, x-18), bot);
+  c.closePath(); c.fill();
   try {
     const g = document.getElementById('goose').cloneNode(true); g.setAttribute('xmlns','http://www.w3.org/2000/svg'); g.setAttribute('width','320'); g.setAttribute('height','260');
-    g.querySelectorAll('.spark path').forEach(p => p.setAttribute('opacity','.9'));
     const gi = await new Promise((ok, ng) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ng; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(g)); });
-    c.drawImage(gi, 950, 6, 210, 184);
+    c.drawImage(gi, W - PX - 230, top + 14, 200, 162);
   } catch(e) {}
-  c.globalAlpha = 1; c.fillStyle = '#fff3cf'; c.textBaseline = 'alphabetic';
-  c.font = `28px ${D}`; c.fillText('そのお金、使い切れ', 60, 70);
-  c.fillStyle = '#d9c48f'; c.font = `700 24px ${B}`;
-  c.fillText(fit(c, `${pre().label}の資産 ${yen(T)}をもらったら`, 820), 60, 112);
-  c.fillStyle = '#ffd23f'; c.font = `62px ${D}`; c.fillText('私ならこう使う', 60, 188);
-  const sp = spent(), left = T - sp, bx = 60, bw = W-120, by = 214, bh = 30;
-  c.save(); c.beginPath(); c.roundRect(bx, by, bw, bh, 8); c.clip();
-  c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(bx, by, bw, bh);
-  c.fillStyle = '#ffd23f'; c.fillRect(bx, by, sp > 0 ? Math.max(sp/T*bw, 4) : 0, bh);
-  c.restore();
-  c.font = `700 21px ${B}`; c.fillStyle = '#fff3cf';
-  c.fillText(`使った ${pctOf(sp,T)}　使い残し ${pctOf(left,T)}`, bx, by+62);
-  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(40, 300, W-80, 278, 20); c.fill();
-  c.fillStyle = '#6b5a3a'; c.font = `700 22px ${B}`; c.fillText('私の買い物', 72, 338);
-  const top = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price).slice(0,3);
-  const imgs = await Promise.all(top.map(iconImg));
-  top.forEach((it, i) => {
-    const y = 356 + i*72;
-    c.fillStyle = '#fff6d8'; c.beginPath(); c.roundRect(72, y, 60, 60, 12); c.fill();
-    if (imgs[i]) c.drawImage(imgs[i], 78, y+6, 48, 48);
-    c.fillStyle = '#22190a'; c.font = `700 27px ${B}`; c.fillText(fit(c, it.name, 600), 152, y+40);
-    c.fillStyle = '#8a5a00'; c.font = `28px ${D}`; c.textAlign = 'right'; c.fillText(fit(c, `${big(o[it.id])}${it.unit}`, 330), W-72, y+42); c.textAlign = 'left';
-  });
-  if (!top.length) { c.fillStyle = '#6b5a3a'; c.font = `700 28px ${B}`; c.fillText('まだ何も買っていない', 72, 450); }
-  c.fillStyle = '#ffd23f'; c.font = `30px ${D}`; c.fillText('あなたならどう使う？', 60, 634);
-  const u = pageUrl().replace(/^https?:\/\//, '');
-  if (u) { c.font = `700 22px ${B}`; c.fillStyle = '#d9c48f'; c.textAlign = 'right'; c.fillText(fit(c, u, 560), W-60, 630); c.textAlign = 'left'; }
+  const R = (txt, x, y) => { c.textAlign = 'right'; c.fillText(txt, x, y); c.textAlign = 'left'; };
+  const dash = y => { c.save(); c.strokeStyle = '#b9b3a2'; c.lineWidth = 3; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(IX, y); c.lineTo(IX+IW, y); c.stroke(); c.restore(); };
+  c.fillStyle = '#6e6a5e'; c.font = `26px ${D}`; c.fillText('そのお金、使い切れ', IX, top + 78);
+  c.fillStyle = '#153F35'; c.font = `66px ${D}`; c.fillText('私ならこう使う', IX, top + 172);
+  c.fillStyle = '#26332D'; c.font = `700 28px ${B}`;
+  c.fillText(fit(c, `${pre().label}の資産`, IW), IX, top + 236);
+  c.fillText(fit(c, `${yen(T)}をもらったら`, IW), IX, top + 276);
+  c.fillStyle = '#6e6a5e'; c.font = `700 24px ${B}`;
+  c.fillText(`全${rows.length}品`, IX, top + 330); R('金額', IX+IW, top + 330);
+  dash(top + 356);
+  let y = HEAD;
+  if (!rows.length) { c.fillStyle = '#6e6a5e'; c.font = `700 30px ${B}`; c.fillText('まだ何も買っていない', IX, y + 60); y += 120; }
+  for (const l of lay) {
+    const it = l.it, n = o[it.id];
+    y += 30;
+    c.fillStyle = '#26332D'; c.font = `700 31px ${B}`;
+    l.lines.forEach((ln, i) => c.fillText(ln, IX, y + 30 + i*42));
+    c.fillStyle = '#153F35'; c.font = `30px ${D}`; R(fit(c, yen(n*it.price), 420), IX+IW, y + 32);
+    c.fillStyle = '#6e6a5e'; c.font = `700 24px ${B}`;
+    c.fillText(`${big(n)}${it.unit} × ${yen(it.price)}`, IX, y + 30 + (l.lines.length-1)*42 + 38);
+    y += l.lines.length*42 + 36;
+  }
+  dash(y + 6);
+  y += 64;
+  c.fillStyle = '#26332D'; c.font = `34px ${D}`; c.fillText('合計', IX, y); R(fit(c, yen(sp), IW-140), IX+IW, y);
+  y += 54; c.font = `700 28px ${B}`; c.fillStyle = '#6e6a5e'; c.fillText('使い残し', IX, y); R(fit(c, yen(left), IW-160), IX+IW, y);
+  y += 34;
+  c.save(); c.beginPath(); c.roundRect(IX, y, IW, 22, 6); c.clip();
+  c.fillStyle = '#e2dccb'; c.fillRect(IX, y, IW, 22);
+  c.fillStyle = '#c9a24f'; c.fillRect(IX, y, sp > 0 ? Math.max(sp/T*IW, 4) : 0, 22); c.restore();
+  y += 56; c.fillStyle = '#6e6a5e'; c.font = `700 24px ${B}`;
+  c.fillText(`使った ${pctOf(sp,T)}　使い残し ${pctOf(left,T)}`, IX, y);
+  dash(y + 30);
+  y += 100; c.fillStyle = '#153F35'; c.font = `40px ${D}`; c.fillText('あなたならどう使う？', IX, y);
+  if (!qm) { y += 48; c.fillStyle = '#6e6a5e'; c.font = `700 24px ${B}`; c.fillText('#そのお金使い切れ', IX, y); }
+  else {
+    const QT = 170, qx = PX, qy = bot + 50, n = qm.length, pad = 12, cell = (QT - pad*2) / n;
+    c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(qx, qy, QT, QT, 14); c.fill();
+    c.fillStyle = '#153F35';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qm[r][k]) c.fillRect(Math.floor(qx + pad + k*cell), Math.floor(qy + pad + r*cell), Math.ceil(cell), Math.ceil(cell));
+    const tx = qx + QT + 36, tw = PX + PW - tx;
+    c.fillStyle = '#D9B86C'; c.font = `34px ${D}`; c.fillText(fit(c, url.replace(/^https?:\/\//, '').replace(/\/$/, ''), tw), tx, qy + 78);
+    c.fillStyle = '#c9c3ac'; c.font = `700 24px ${B}`; c.fillText('#そのお金使い切れ', tx, qy + 124);
+  }
   return cv;
 };
 const imgdlg = $('#imgdlg'); let imgBlob = null, imgUrl = null;
+const openImgDlg = blob => {
+  imgBlob = blob;
+  if (imgUrl) URL.revokeObjectURL(imgUrl);
+  imgUrl = URL.createObjectURL(blob);
+  $('#imgout').src = imgUrl; $('#imgSave').href = imgUrl;
+  const f = new File([blob], 'tsukaikire.png', {type:'image/png'});
+  $('#imgShare').hidden = !(navigator.canShare && navigator.canShare({files:[f]}));
+  imgdlg.hidden = false; $('#imgClose').focus();
+};
 $('#mkimg').addEventListener('click', async () => {
   const b = $('#mkimg'); b.disabled = true;
-  try {
-    const cv = await makeImage();
-    imgBlob = await new Promise(r => cv.toBlob(r, 'image/png'));
-    if (imgUrl) URL.revokeObjectURL(imgUrl);
-    imgUrl = URL.createObjectURL(imgBlob);
-    $('#imgout').src = imgUrl; $('#imgSave').href = imgUrl;
-    const f = new File([imgBlob], 'tsukaikire.png', {type:'image/png'});
-    $('#imgShare').hidden = !(navigator.canShare && navigator.canShare({files:[f]}));
-    imgdlg.hidden = false; $('#imgClose').focus();
-  } catch(e) { toast('画像を作れませんでした'); }
+  try { openImgDlg(await getBlob()); } catch(e) { toast('画像を作れませんでした'); }
   b.disabled = false;
+});
+$('#xpost').addEventListener('click', async () => {
+  const text = shareText() + (pageUrl() ? ' ' + pageUrl() : '');
+  let blob; try { blob = await getBlob(); } catch(e) { toast('画像を作れませんでした'); return; }
+  const file = new File([blob], 'tsukaikire.png', {type:'image/png'});
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], text}); }
+    catch(e) { if (e && e.name !== 'AbortError') { openImgDlg(blob); toast('「画像を共有」を押してください'); } }
+    return;
+  }
+  try {
+    await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+    window.open($('#xlink').href, '_blank', 'noopener');
+    toast('画像をコピーした。Xの投稿欄に貼り付け（Ctrl+V／⌘+V）', 7000);
+  } catch(e) { openImgDlg(blob); toast('画像を保存して、Xの投稿に添えてください', 5000); }
 });
 $('#imgShare').addEventListener('click', async () => {
   try { await navigator.share({files:[new File([imgBlob], 'tsukaikire.png', {type:'image/png'})], text: shareText() + (pageUrl() ? ' ' + pageUrl() : '')}); }
