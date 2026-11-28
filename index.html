@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>そのお金、使い切れますか？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: 年末の祝儀袋のような、にぎやかで品のある買い物ゲーム
+   IDEA 紅白の祝儀袋と金の水引。残高は熨斗に書いた大きな墨文字
+   PICTURE 商品の棚そのもの。駄菓子から国家予算まで、自作SVGの絵が並ぶ
+   COLOUR 紅 #c8161d の帯、白い紙、金 #d9a520 の進み具合、夜は深い臙脂
+   TYPE Dela Gothic One（数字・見出し）+ Zen Kaku Gothic New（本文）
+   LAYOUT 紅の帯に題と金額の選択、固定の残高バー、商品の棚、買い物メモ。スマホは1〜2列 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0a);--ink:light-dark(#1e1414,#f6ece8);--sub:light-dark(#6b5753,#c4aea8);--card:light-dark(#ffffff,#24130f);--line:light-dark(#ecdcd7,#3d2621);--red:#c8161d;--redd:light-dark(#a50f16,#ef5a5f);--gold:#d9a520;--tint:light-dark(#fbf1ee,#2e1913)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;letter-spacing:-.01em}
+header{background:var(--red);color:#fff;padding-top:26px;padding-bottom:16px;position:relative;overflow:hidden}
+header svg.mizuhiki{position:absolute;right:-40px;top:-30px;width:340px;height:200px;opacity:.9;pointer-events:none}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0;text-wrap:balance;position:relative}
+header p{margin:8px 0 14px;max-width:44em;position:relative;color:#ffe9e4}
+.presets{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.pre{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;text-align:left;line-height:1.25}
+.pre small{display:block;font-size:13px;color:#ffd9d2}
+.pre[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.pre[aria-pressed=true] small{color:#8e0c12}
+.pre:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.custom{display:none;gap:8px;align-items:center;margin-top:10px;position:relative;flex-wrap:wrap}
+.custom.on{display:flex}
+.custom input{height:44px;width:12em;border-radius:10px;border:0;padding:0 12px;font-size:16px;color:#1e1414;background:#fff}
+.custom span{font-size:14px;color:#ffe3dd}
+.bar{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding-top:10px;padding-bottom:12px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:end}
+.rem small{display:block;font-size:13px;color:#ffd9d2}
+.rem .num{font-size:clamp(24px,5.4vw,48px);line-height:1.05;overflow-wrap:anywhere}
+.used{text-align:right;font-size:14px;color:#ffe3dd;white-space:nowrap}
+.used b{font-size:18px;color:#fff}
+.meter{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(255,255,255,.22);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--gold);border-radius:5px;transition:width .5s ease}
+.say{grid-column:1/-1;font-size:14px;color:#fff;display:flex;flex-wrap:wrap;gap:2px 16px}
+.say span:last-child{color:#ffd9d2}
+@media(max-width:600px){.bar .wrap{grid-template-columns:minmax(0,1fr)}.used{text-align:left}header svg.mizuhiki{display:none}}
+main{padding-top:28px;padding-bottom:40px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}
+.item.has{border-color:color-mix(in srgb,var(--gold) 70%,var(--line))}
+.item.big{background:linear-gradient(var(--card),color-mix(in srgb,var(--gold) 9%,var(--card)))}
+.top{display:flex;gap:12px;align-items:center}
+.ico{flex:none;width:64px;height:64px;border-radius:12px;background:var(--tint);display:grid;place-items:center}
+.ico svg{width:52px;height:52px}
+.nm{font-weight:700;line-height:1.35}
+.pr{font-family:"Dela Gothic One",sans-serif;font-size:19px;color:var(--redd);line-height:1.25;overflow-wrap:anywhere}
+.tag{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;color:var(--sub);margin-right:4px}
+.tag a{color:var(--sub)}
+.own{font-size:13px;color:var(--sub);align-self:end}
+.own b{color:var(--ink)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.ctl input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.btn{height:44px;min-width:56px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.btn.buy{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn:not(:disabled):hover{filter:brightness(1.08)}
+.btn:focus-visible,.ctl input:focus-visible,.link:focus-visible,.custom input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.max{grid-column:1/-1;justify-self:end;font-size:13px}
+.link{background:none;border:0;padding:6px 2px;color:var(--redd);text-decoration:underline;cursor:pointer;min-height:32px}
+.memo{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.memo{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--tint);border-radius:14px;padding:20px 22px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 54px}
+h2{font-size:26px;line-height:1.1;margin:0 0 14px}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;line-height:32px}
+.note li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note .tot{border-top:2px solid var(--ink);margin-top:6px;font-weight:700}
+.empty{color:var(--sub)}
+.share p{margin:0 0 12px}
+.share .done{font-size:22px;color:var(--redd)}
+.stext{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:40px;color:var(--sub);font-size:14px}
+footer p{margin:0 0 8px;max-width:62em}
+footer h3{font-size:15px;color:var(--ink);margin:18px 0 6px}
+footer ol{margin:0;padding-left:1.4em}
+footer li{margin-bottom:4px}
+footer a{color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;max-width:calc(100vw - 32px);z-index:20;transition:.3s;pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.dlg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlg .box{background:var(--card);border-radius:14px;padding:22px;max-width:380px}
+.dlg .box p{margin:0 0 6px}
+@media(prefers-reduced-motion:reduce){.meter i,.toast{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#c9ced6"/><circle cx="24" cy="24" r="13" fill="none" stroke="#e9edf2" stroke-width="2"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#7c8592">1</text></symbol>
+<symbol id="snack" viewBox="0 0 48 48"><g transform="rotate(-30 24 24)"><rect x="6" y="18" width="36" height="12" rx="6" fill="var(--c)"/><path d="M14 18v12M22 18v12M30 18v12" stroke="#fff" stroke-width="2" opacity=".6"/></g></symbol>
+<symbol id="card" viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="2" fill="#fff" stroke="#d9c7c2"/><rect x="28" y="10" width="8" height="10" fill="var(--c)"/><path d="M13 26h22M13 32h22M13 38h14" stroke="#d9c7c2" stroke-width="2"/></symbol>
+<symbol id="onigiri" viewBox="0 0 48 48"><path d="M24 7c4 0 18 22 18 28 0 5-6 6-18 6S6 40 6 35C6 29 20 7 24 7z" fill="#fff" stroke="#e5dcd2" stroke-width="1.5"/><rect x="16" y="29" width="16" height="12" fill="#24302a"/></symbol>
+<symbol id="ticket" viewBox="0 0 48 48"><path d="M6 14h36v7a3 3 0 0 0 0 6v7H6v-7a3 3 0 0 0 0-6z" fill="var(--c)"/><path d="M14 18v12" stroke="#fff" stroke-dasharray="2 2"/><path d="M20 21h16M20 27h10" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="bowl" viewBox="0 0 48 48"><ellipse cx="24" cy="22" rx="16" ry="6" fill="var(--c)"/><path d="M6 24h36c0 10-8 16-18 16S6 34 6 24z" fill="#9b2b1e"/><path d="M6 24h36" stroke="#6e1d14" stroke-width="2"/><path d="M18 42h12" stroke="#6e1d14" stroke-width="3"/></symbol>
+<symbol id="ramen" viewBox="0 0 48 48"><path d="M30 4l-6 18M36 6l-8 16" stroke="#b0805a" stroke-width="2.5" stroke-linecap="round"/><path d="M6 24h36c0 10-8 16-18 16S6 34 6 24z" fill="var(--c)"/><path d="M12 24c3-3 5 3 8 0s5 3 8 0 5 3 8 0" stroke="#f3d48a" stroke-width="2.5" fill="none"/><path d="M18 42h12" stroke="#333" stroke-width="3"/></symbol>
+<symbol id="film" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="3" fill="#2a2a2e"/><rect x="14" y="14" width="20" height="20" fill="var(--c)"/><g fill="#fff"><rect x="9" y="11" width="3" height="3"/><rect x="9" y="19" width="3" height="3"/><rect x="9" y="27" width="3" height="3"/><rect x="9" y="35" width="3" height="3"/><rect x="36" y="11" width="3" height="3"/><rect x="36" y="19" width="3" height="3"/><rect x="36" y="27" width="3" height="3"/><rect x="36" y="35" width="3" height="3"/></g></symbol>
+<symbol id="grill" viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="#3a3a3e"/><path d="M12 20h24M10 26h28M12 32h24" stroke="#777" stroke-width="2"/><rect x="15" y="17" width="10" height="7" rx="2" fill="var(--c)"/><rect x="25" y="27" width="10" height="7" rx="2" fill="var(--c)"/></symbol>
+<symbol id="bag" viewBox="0 0 48 48"><path d="M16 14c-6 6-10 14-10 20 0 6 8 8 18 8s18-2 18-8c0-6-4-14-10-20z" fill="var(--c)"/><path d="M14 12l10 3 10-3-4 5H18z" fill="var(--gold)"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">福</text></symbol>
+<symbol id="sushi" viewBox="0 0 48 48"><ellipse cx="24" cy="32" rx="16" ry="7" fill="#fff" stroke="#e5dcd2"/><path d="M8 28c4-8 28-8 32 0-6 4-26 4-32 0z" fill="var(--c)"/><path d="M14 24l4 4M22 22l3 5M30 23l3 4" stroke="#fff" opacity=".6" stroke-width="2"/></symbol>
+<symbol id="jubako" viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="10" rx="2" fill="#1d1d1f"/><rect x="8" y="20" width="32" height="10" fill="var(--c)"/><rect x="8" y="30" width="32" height="10" rx="2" fill="#1d1d1f"/><path d="M8 20h32M8 30h32" stroke="var(--gold)" stroke-width="1.5"/></symbol>
+<symbol id="train" viewBox="0 0 48 48"><path d="M4 34h34c4 0 6-2 6-4 0-4-10-12-22-12H4z" fill="#f4f4f2" stroke="#cfd3d6"/><path d="M4 27h38" stroke="var(--c)" stroke-width="3"/><path d="M26 20c6 0 11 3 13 6H26z" fill="#1d2a3a"/><path d="M2 38h44" stroke="#888" stroke-width="2"/></symbol>
+<symbol id="envelope" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="2" fill="var(--c)"/><path d="M12 14l12 7 12-7" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/><circle cx="24" cy="30" r="5" fill="var(--gold)"/></symbol>
+<symbol id="pad" viewBox="0 0 48 48"><path d="M10 16h28c5 0 8 6 8 14 0 6-4 8-7 5l-5-5H14l-5 5c-3 3-7 1-7-5 0-8 3-14 8-14z" fill="var(--c)"/><path d="M12 24h8M16 20v8" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="22" r="2.2" fill="#fff"/><circle cx="36" cy="26" r="2.2" fill="#fff"/></symbol>
+<symbol id="fire" viewBox="0 0 48 48"><g stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6"/></g><circle cx="24" cy="24" r="5" fill="var(--gold)"/></symbol>
+<symbol id="inn" viewBox="0 0 48 48"><path d="M2 22L24 8l22 14z" fill="#3b2a22"/><rect x="8" y="22" width="32" height="18" fill="#f2e6d6"/><rect x="20" y="28" width="8" height="12" fill="var(--c)"/><path d="M10 26h8M30 26h8" stroke="#3b2a22" stroke-width="2"/></symbol>
+<symbol id="bike" viewBox="0 0 48 48"><circle cx="12" cy="32" r="8" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="36" cy="32" r="8" fill="none" stroke="#333" stroke-width="2.5"/><path d="M12 32l8-14h12l4 14M20 18l6 14 6-14" fill="none" stroke="var(--c)" stroke-width="3"/><rect x="20" y="20" width="6" height="8" rx="1" fill="#333"/></symbol>
+<symbol id="laptop" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="20" rx="2" fill="#3a3d44"/><rect x="13" y="13" width="22" height="14" fill="var(--c)"/><path d="M4 34h40l-3 4H7z" fill="#a6abb3"/></symbol>
+<symbol id="phone" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="#26282c"/><rect x="16" y="8" width="16" height="30" rx="1" fill="var(--c)"/><circle cx="24" cy="41" r="1.4" fill="#777"/></symbol>
+<symbol id="washer" viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3" fill="#eef0f2" stroke="#c8cdd2"/><circle cx="24" cy="26" r="10" fill="var(--c)" stroke="#9aa2ab" stroke-width="3"/><circle cx="14" cy="11" r="1.6" fill="#9aa2ab"/></symbol>
+<symbol id="chair" viewBox="0 0 48 48"><path d="M12 8c0-2 2-4 5-4s5 2 5 4v20h12c3 0 4 2 4 4v4H12z" fill="var(--c)"/><rect x="8" y="36" width="34" height="6" rx="2" fill="#333"/></symbol>
+<symbol id="watch" viewBox="0 0 48 48"><rect x="17" y="2" width="14" height="44" rx="4" fill="#5a4636"/><circle cx="24" cy="24" r="12" fill="var(--gold)"/><circle cx="24" cy="24" r="9" fill="#fff"/><path d="M24 24V18M24 24l4 3" stroke="#222" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="car" viewBox="0 0 48 48"><path d="M4 32v-6l6-2 6-8h16l8 8 4 2v6z" fill="var(--c)"/><path d="M18 18h6v6h-10zM27 18h4l6 6H27z" fill="#cfe3f2"/><circle cx="13" cy="33" r="5" fill="#222"/><circle cx="35" cy="33" r="5" fill="#222"/><circle cx="13" cy="33" r="2" fill="#aaa"/><circle cx="35" cy="33" r="2" fill="#aaa"/></symbol>
+<symbol id="piano" viewBox="0 0 48 48"><path d="M6 20h22c4-10 16-10 16 0v6H6z" fill="#18181a"/><rect x="6" y="26" width="38" height="5" fill="#fff" stroke="#18181a"/><path d="M10 26v3M14 26v3M18 26v3M22 26v3M26 26v3M30 26v3M34 26v3M38 26v3" stroke="#18181a"/><path d="M10 31v12M40 31v12" stroke="#18181a" stroke-width="2.5"/></symbol>
+<symbol id="ring" viewBox="0 0 48 48"><circle cx="24" cy="30" r="12" fill="none" stroke="var(--gold)" stroke-width="4"/><path d="M18 14l6-8 6 8-6 6z" fill="#cfefff" stroke="#8fc6e0"/></symbol>
+<symbol id="ship" viewBox="0 0 48 48"><path d="M2 30h44l-6 10H8z" fill="#fff" stroke="#c8cdd2"/><rect x="8" y="22" width="32" height="8" fill="#f4f4f2" stroke="#c8cdd2"/><rect x="14" y="16" width="20" height="6" fill="#f4f4f2" stroke="#c8cdd2"/><rect x="28" y="9" width="5" height="7" fill="var(--c)"/><path d="M2 44c6-3 10 3 16 0s10 3 16 0 8 2 12 0" stroke="#5aa9d6" stroke-width="2" fill="none"/></symbol>
+<symbol id="cap" viewBox="0 0 48 48"><path d="M2 18l22-10 22 10-22 10z" fill="#1d1d1f"/><path d="M12 23v10c0 4 24 4 24 0V23l-12 5z" fill="#33333a"/><path d="M40 20v12" stroke="var(--gold)" stroke-width="2"/><circle cx="40" cy="34" r="2.5" fill="var(--gold)"/></symbol>
+<symbol id="coins" viewBox="0 0 48 48"><g fill="var(--gold)" stroke="#a87a10"><ellipse cx="18" cy="38" rx="12" ry="4"/><ellipse cx="18" cy="33" rx="12" ry="4"/><ellipse cx="18" cy="28" rx="12" ry="4"/><ellipse cx="32" cy="38" rx="12" ry="4"/><ellipse cx="32" cy="33" rx="12" ry="4"/><ellipse cx="32" cy="28" rx="12" ry="4"/><ellipse cx="32" cy="23" rx="12" ry="4"/><ellipse cx="32" cy="18" rx="12" ry="4"/></g></symbol>
+<symbol id="bar" viewBox="0 0 48 48"><path d="M10 34l6-16h16l6 16z" fill="var(--gold)"/><path d="M16 18h16l-3 6H19z" fill="#f7d778"/><path d="M10 34h28" stroke="#a87a10" stroke-width="2"/></symbol>
+<symbol id="shoe" viewBox="0 0 48 48"><path d="M12 8c-6 10-6 24 4 32h4c-8-8-8-20-2-28zM36 8c6 10 6 24-4 32h-4c8-8 8-20 2-28z" fill="#8a8f96"/><path d="M16 40h16" stroke="#8a8f96" stroke-width="4"/><circle cx="14" cy="22" r="1.5" fill="#fff"/><circle cx="34" cy="22" r="1.5" fill="#fff"/></symbol>
+<symbol id="house" viewBox="0 0 48 48"><path d="M4 24L24 8l20 16z" fill="var(--c)"/><rect x="9" y="24" width="30" height="18" fill="#f3ede4"/><rect x="20" y="30" width="8" height="12" fill="#6b4a33"/><rect x="12" y="28" width="6" height="6" fill="#bcd9ec"/><rect x="30" y="28" width="6" height="6" fill="#bcd9ec"/></symbol>
+<symbol id="island" viewBox="0 0 48 48"><path d="M0 40c6-4 12 0 18-2s14 2 30 0v8H0z" fill="#5aa9d6"/><ellipse cx="24" cy="38" rx="18" ry="5" fill="#ecd69a"/><path d="M26 36c0-10-2-16-6-22" stroke="#7a5233" stroke-width="3" fill="none"/><path d="M20 14c-6-4-12-2-14 2 4-2 9-1 14-2zm0 0c2-6 8-8 12-6-4 1-8 3-12 6zm0 0c6-2 12 0 14 4-4-2-9-3-14-4z" fill="var(--c)"/></symbol>
+<symbol id="rocket" viewBox="0 0 48 48"><path d="M24 2c8 6 10 16 8 28H16C14 18 16 8 24 2z" fill="#f4f4f2" stroke="#c8cdd2"/><circle cx="24" cy="16" r="4" fill="#5aa9d6"/><path d="M16 22l-6 10h6zM32 22l6 10h-6z" fill="var(--c)"/><path d="M19 30c0 6 2 10 5 14 3-4 5-8 5-14z" fill="var(--gold)"/></symbol>
+<symbol id="yacht" viewBox="0 0 48 48"><path d="M4 32h40l-8 8H10z" fill="#fff" stroke="#c8cdd2"/><path d="M14 32V20h18l6 12z" fill="#f4f4f2" stroke="#c8cdd2"/><path d="M18 24h4M26 24h4" stroke="#1d2a3a" stroke-width="3"/><path d="M4 32h40" stroke="var(--c)" stroke-width="2"/><path d="M2 44c6-3 10 3 16 0s10 3 16 0 8 2 12 0" stroke="#5aa9d6" stroke-width="2" fill="none"/></symbol>
+<symbol id="mansion" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="38" fill="var(--c)"/><g fill="#d8ecf8"><rect x="16" y="10" width="5" height="4"/><rect x="27" y="10" width="5" height="4"/><rect x="16" y="18" width="5" height="4"/><rect x="27" y="18" width="5" height="4"/><rect x="16" y="26" width="5" height="4"/><rect x="27" y="26" width="5" height="4"/></g><rect x="21" y="34" width="6" height="10" fill="#333"/></symbol>
+<symbol id="jet" viewBox="0 0 48 48"><path d="M4 26c0-3 4-4 10-4h22c5 0 8 2 8 4s-3 4-8 4H14c-6 0-10-1-10-4z" fill="#f4f4f2" stroke="#c8cdd2"/><path d="M22 22l-6-12h4l10 12zM22 30l-4 8h4l8-8z" fill="var(--c)"/><path d="M6 22l-2-8h4l4 8z" fill="var(--c)"/><circle cx="38" cy="25" r="1.5" fill="#1d2a3a"/><circle cx="33" cy="25" r="1.5" fill="#1d2a3a"/></symbol>
+<symbol id="tower" viewBox="0 0 48 48"><rect x="16" y="6" width="16" height="40" fill="var(--c)"/><path d="M16 6l8-4 8 4z" fill="var(--gold)"/><rect x="18" y="8" width="12" height="4" fill="var(--gold)"/><path d="M18 16h12M18 21h12M18 26h12M18 31h12M18 36h12" stroke="#d8ecf8" stroke-width="2"/><rect x="4" y="30" width="10" height="16" fill="#b7bcc4"/><rect x="34" y="24" width="10" height="22" fill="#b7bcc4"/></symbol>
+<symbol id="dc" viewBox="0 0 48 48"><rect x="4" y="10" width="12" height="32" rx="1.5" fill="#26282c"/><rect x="18" y="10" width="12" height="32" rx="1.5" fill="#26282c"/><rect x="32" y="10" width="12" height="32" rx="1.5" fill="#26282c"/><g fill="var(--c)"><rect x="6" y="14" width="8" height="2"/><rect x="6" y="20" width="8" height="2"/><rect x="6" y="26" width="8" height="2"/><rect x="20" y="14" width="8" height="2"/><rect x="20" y="20" width="8" height="2"/><rect x="20" y="26" width="8" height="2"/><rect x="34" y="14" width="8" height="2"/><rect x="34" y="20" width="8" height="2"/><rect x="34" y="26" width="8" height="2"/></g><path d="M2 6c8-4 14 2 22-1s14-3 22 1" stroke="#9fd0ea" stroke-width="2" fill="none"/></symbol>
+<symbol id="fab" viewBox="0 0 48 48"><path d="M2 42V22l10 6v-6l10 6v-6l10 6V10h8v32z" fill="#dfe3e8" stroke="#9aa2ab"/><rect x="34" y="4" width="4" height="8" fill="#9aa2ab"/><rect x="12" y="32" width="14" height="10" fill="var(--c)"/><path d="M14 35h10M14 38h10M17 32v10M21 32v10" stroke="#fff" stroke-width="1"/></symbol>
+<symbol id="expo" viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="21" ry="10" fill="none" stroke="#a46a3a" stroke-width="5"/><ellipse cx="24" cy="30" rx="21" ry="10" fill="none" stroke="#d9a06a" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="18" cy="26" r="3" fill="var(--c)"/><circle cx="26" cy="24" r="2.4" fill="#1f5fae"/><circle cx="31" cy="28" r="2" fill="var(--c)"/></symbol>
+<symbol id="stadium" viewBox="0 0 48 48"><path d="M4 36c0-12 9-22 20-22s20 10 20 22z" fill="#2c8a5a"/><path d="M24 36l-10-10 10-8 10 8z" fill="#c9a06a"/><path d="M2 38h44" stroke="#555" stroke-width="3"/><path d="M6 18C10 10 17 6 24 6s14 4 18 12" stroke="var(--c)" stroke-width="3" fill="none"/></symbol>
+<symbol id="diet" viewBox="0 0 48 48"><rect x="4" y="28" width="40" height="14" fill="#e9e3d8" stroke="#b5ab9b"/><rect x="18" y="14" width="12" height="14" fill="#e9e3d8" stroke="#b5ab9b"/><path d="M18 14l6-8 6 8z" fill="#b5ab9b"/><g fill="#8f8577"><rect x="8" y="32" width="3" height="7"/><rect x="14" y="32" width="3" height="7"/><rect x="31" y="32" width="3" height="7"/><rect x="37" y="32" width="3" height="7"/><rect x="22" y="18" width="4" height="7"/></g><path d="M2 44h44" stroke="var(--c)" stroke-width="2"/></symbol>
+<symbol id="skytree" viewBox="0 0 48 48"><path d="M24 2l2 10h-4zM21 12h6l3 34H18z" fill="#cfd8e3" stroke="#8fa2b8"/><rect x="19" y="18" width="10" height="3" fill="var(--c)"/><rect x="18" y="28" width="12" height="3" fill="var(--c)"/><path d="M18 46l-8 0M30 46l8 0" stroke="#8fa2b8" stroke-width="2"/></symbol>
+<symbol id="resort" viewBox="0 0 48 48"><rect x="6" y="14" width="14" height="28" fill="var(--c)"/><rect x="28" y="8" width="14" height="34" fill="var(--c)" opacity=".75"/><path d="M20 30h8v12h-8z" fill="#d9a520"/><path d="M0 44c6-3 10 3 16 0s10 3 16 0 10 3 16 0" stroke="#5aa9d6" stroke-width="2" fill="none"/><g fill="#fff" opacity=".7"><rect x="9" y="18" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="9" y="24" width="3" height="3"/><rect x="14" y="24" width="3" height="3"/><rect x="31" y="12" width="3" height="3"/><rect x="36" y="12" width="3" height="3"/><rect x="31" y="18" width="3" height="3"/><rect x="36" y="18" width="3" height="3"/></g></symbol>
+<symbol id="linear" viewBox="0 0 48 48"><path d="M2 32h30c8 0 14-4 14-6s-8-8-20-8H2z" fill="#f4f4f2" stroke="#cfd3d6"/><path d="M2 26h42" stroke="var(--c)" stroke-width="3"/><path d="M28 19c6 0 12 3 14 6H28z" fill="#1d2a3a"/><rect x="2" y="36" width="44" height="4" rx="1" fill="#9aa2ab"/></symbol>
+<symbol id="train2" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="22" rx="4" fill="#f4f4f2" stroke="#cfd3d6"/><path d="M4 26h40" stroke="var(--c)" stroke-width="3"/><g fill="#1d2a3a"><rect x="8" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/><rect x="26" y="16" width="6" height="6" rx="1"/><rect x="35" y="16" width="5" height="6" rx="1"/></g><circle cx="12" cy="37" r="3" fill="#555"/><circle cx="36" cy="37" r="3" fill="#555"/></symbol>
+<symbol id="gift" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="24" rx="2" fill="#f2e6d6" stroke="#c9b79c"/><rect x="4" y="12" width="40" height="8" rx="2" fill="var(--c)"/><path d="M24 12v30" stroke="#d9a520" stroke-width="4"/><path d="M24 12c-4-8-12-6-10-2 1 2 6 2 10 2zm0 0c4-8 12-6 10-2-1 2-6 2-10 2z" fill="#d9a520"/><text x="34" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="var(--c)">産</text></symbol>
+<symbol id="bills" viewBox="0 0 48 48"><g transform="rotate(-8 24 24)"><rect x="4" y="14" width="40" height="22" rx="2" fill="#c9b98a" stroke="#8f7d4d"/><rect x="4" y="18" width="40" height="22" rx="2" fill="#d8caa0" stroke="#8f7d4d"/><rect x="19" y="16" width="10" height="26" fill="#fff" stroke="#c9b79c"/><circle cx="12" cy="29" r="4" fill="none" stroke="#8f7d4d"/><text x="36" y="32" text-anchor="middle" font-size="8" font-weight="700" fill="#6b5a2e">万</text></g></symbol>
+<symbol id="bank" viewBox="0 0 48 48"><path d="M4 16L24 6l20 10z" fill="var(--c)"/><rect x="6" y="16" width="36" height="4" fill="#8f8577"/><g fill="#e9e3d8" stroke="#b5ab9b"><rect x="9" y="20" width="5" height="16"/><rect x="18" y="20" width="5" height="16"/><rect x="27" y="20" width="5" height="16"/><rect x="36" y="20" width="5" height="16"/></g><rect x="4" y="36" width="40" height="6" fill="#8f8577"/></symbol>
+<symbol id="nisa" viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="36" rx="3" fill="#fff" stroke="#c8cdd2"/><path d="M8 34l9-8 7 5 9-12 7-5" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 14h6v6" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 38h32" stroke="#c8cdd2"/></symbol>
+</defs>
+</svg>
+
+<header class="band">
+<svg class="mizuhiki" viewBox="0 0 340 200" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M0 120C80 120 120 40 200 60s90 90 140 70" stroke="#d9a520" stroke-width="6"/><path d="M0 134C80 134 126 56 204 76s88 86 136 66" stroke="#fff" stroke-width="6" opacity=".85"/><path d="M0 148C80 148 132 72 208 92s86 82 132 62" stroke="#d9a520" stroke-width="6"/></g></svg>
+<div class="wrap">
+<h1 class="disp" id="title">12兆7,000億円、使い切れますか？</h1>
+<p id="lead">日本でいちばんのお金持ちの資産を、まるごと預かったつもりで使ってみましょう。駄菓子から国家予算まで、買えるものは何でも買えます。</p>
+<div class="presets" id="presets" role="group" aria-label="遊ぶ金額"></div>
+<div class="custom" id="custom"><label for="customIn" class="disp" style="font-size:14px">金額（円）</label><input id="customIn" type="number" inputmode="numeric" min="1000" step="1" value="100000000"><span id="customFmt"></span></div>
+</div>
+</header>
+
+<div class="bar band">
+<div class="wrap">
+<div class="rem"><small>残り</small><div class="num disp" id="rem" aria-live="polite"></div></div>
+<div class="used">使った額 <b id="used">0円</b><br><span id="pct">0%</span></div>
+<div class="meter" aria-hidden="true"><i id="meter"></i></div>
+<div class="say"><span id="say"></span><span id="scale"></span></div>
+</div>
+</div>
+
+<main class="band">
+<div class="wrap">
+<div class="shelf" id="shelf"></div>
+
+<section class="memo">
+<div class="note">
+<h2 class="disp">買い物メモ</h2>
+<ul id="memo"></ul>
+</div>
+<div class="share">
+<h2 class="disp">結果をシェア</h2>
+<p class="done" id="done" hidden>完全に使い切りました</p>
+<div class="stext" id="stext"></div>
+<div class="row">
+<a class="btn buy" id="xlink" href="https://x.com/intent/post" target="_blank" rel="noopener">Xに投稿する</a>
+<button class="btn" id="copy" type="button">文章をコピー</button>
+<button class="btn" id="reset" type="button">この金額を最初から</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>金額の出典：日本の長者番付1位は、フォーブス「日本長者番付2026」（2026年6月発表）首位の孫正義氏の資産額。世界の長者番付1位は、フォーブス「世界長者番付2026」（2026年3月1日時点）首位のイーロン・マスク氏の資産額。資産額は株価で毎日変わります。</p>
+<p>「出典」と付いた商品は、報道や公的資料にある事業費・建設費です。「目安」の商品は制作者の見積もりで、公開前に調べ直します。</p>
+<p>このゲームは、名前の出てくる人物・企業・宝くじの発売元とは関係ありません。</p>
+<h3>商品の出典</h3>
+<ol id="srcs"></ol>
+</div>
+</footer>
+
+<div class="dlg" id="dlg" hidden>
+<div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+<p id="dlgT"><b>この金額を最初からやり直しますか？</b></p>
+<p>この金額で買ったものはすべて消えます。ほかの金額の進み具合は残ります。</p>
+<div class="row"><button class="btn buy" id="dlgYes" type="button">やり直す</button><button class="btn" id="dlgNo" type="button">やめる</button></div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PRESETS = [
+  {id:'jp', label:'日本の長者番付1位', total:12700000000000, lead:'日本でいちばんのお金持ちの資産を、まるごと預かったつもりで使ってみましょう。駄菓子から国家予算まで、買えるものは何でも買えます。', share:'日本一のお金持ちの資産'},
+  {id:'world', label:'世界の長者番付1位', total:132600000000000, lead:'世界でいちばんのお金持ちの資産です。日本の国家予算なら、およそ1年分にあたります。', share:'世界一のお金持ちの資産'},
+  {id:'kuji', label:'宝くじ1等・前後賞', total:1000000000, lead:'年末ジャンボの1等・前後賞と同じ10億円。お金持ちの資産と比べると、どこまで買えるでしょうか。', share:'宝くじ1等・前後賞の'},
+  {id:'custom', label:'自分で決める', total:100000000, lead:'好きな金額で遊べます。自分の貯金や生涯年収を入れてみてください。', share:''}
+];
+const S = (t,u) => ({t,u});
+const SRC = {
+  tomakomai: S('北海道新聞「苫小牧・苫東に大規模AI拠点が今春開業 総事業費は3500億円」','https://www.hokkaido-np.co.jp/article/1269144/'),
+  jasm: S('EE Times Japan「TSMC熊本工場で開所式 投資総額は86億米ドル」(2024年2月)','https://eetimes.itmedia.co.jp/ee/articles/2402/24/news082.html'),
+  rapidus: S('北海道新聞 ラピダス特集（10年間で5兆円の投資を見込む）。その10分の1','https://www.hokkaido-np.co.jp/tags/hokkaido_company/rapidus/19/'),
+  linear: S('Impress Watch「リニア中央新幹線、総工事費11兆円に」(2025年10月)。品川〜名古屋の約286kmで割った額','https://www.watch.impress.co.jp/docs/news/2059168.html'),
+  expo: S('大阪府「博覧会協会における会場建設費の精査結果について」','https://www.pref.osaka.lg.jp/documents/34238/shiryou_expo2025_1027cleaned.pdf'),
+  azabu: S('テレ東プラス「麻布台ヒルズの全貌 総事業費6400億円」(2023年11月)','https://www.tv-tokyo.co.jp/plus/business/entry/202311/14297.html'),
+  ir: S('大阪府「大阪IRの事業計画」','https://www.pref.osaka.lg.jp/documents/14690/osakair3.pdf'),
+  escon: S('スポーツ庁 事例資料（エスコンフィールドHOKKAIDO 整備費約600億円）','https://www.mext.go.jp/sports/content/20210916-spt_sposeisy-000014230_1.pdf'),
+  h3: S('内閣府 宇宙政策委員会資料（H3ロケット 約50億円を目指す）','https://www8.cao.go.jp/space/comittee/dai96/siryou2_1_2.pdf'),
+  furusato: S('共同通信「ふるさと納税、総額1兆3千億円 25年度、6年連続過去最高」(2026年7月)','https://kumanichi.com/articles/2020366'),
+  nisa: S('金融庁「NISAの抜本的拡充・恒久化のイメージ」（非課税保有限度額1,800万円）','https://www.fsa.go.jp/policy/nisa2/about/nisa2024/summary.pdf'),
+  payoff: S('金融庁「預金保険制度」（1金融機関ごとに預金者1人当たり元本1,000万円まで保護）','https://www.fsa.go.jp/policy/payoff/03.pdf'),
+  jinko: S('総務省統計局「人口推計」2026年10月1日現在（概算値）1億2,269万人','https://www.stat.go.jp/info/mail/pdf/20261020_no1909.pdf'),
+  budget: S('秋田魁新報「過去最大122兆円予算成立」(2026年4月)。122兆3,092億円を365日で割った額','https://www.sakigake.jp/news/article/20260407CO0102/')
+};
+// [id, 名前, 価格, 単位, 絵, 色, 出典キー]
+const ITEMS = [
+ ['saisen','お賽銭（1円玉）',1,'円分','coin','#c9ced6'],
+ ['dagashi','駄菓子屋のコーンスナック',15,'本','snack','#e8a21c'],
+ ['nenga','年賀はがき',85,'枚','card','#c8161d'],
+ ['kuji1','年末ジャンボ宝くじ',300,'枚','ticket','#c8161d','-'],
+ ['gyudon','牛丼の並盛',500,'杯','bowl','#f5f0e6'],
+ ['sushi','銀座の回らない寿司のおまかせ',40000,'人前','sushi','#e0574d'],
+ ['phone','最新スマホの最上位モデル',250000,'台','phone','#7d6bd6'],
+ ['space','宇宙旅行（数分間の無重力）',90000000,'人分','rocket','#c8161d'],
+ ['tokyo','東京23区の新築マンション',130000000,'戸','mansion','#8a9bb0'],
+ ['jackpot','宝くじ1等・前後賞のまとめ買い',1000000000,'回分','envelope','#e05a8a','-'],
+ ['otoshidama','親戚の子どもへのお年玉',5000,'人分','envelope','#e05a8a'],
+ ['shugi','結婚式のご祝儀',30000,'回','envelope','#c8161d'],
+ ['furusato1','ふるさと納税（1万円の寄付）',10000,'口','gift','#c8161d'],
+ ['obifuu','1万円札の帯封（100万円の束）',1000000,'束','bills','#8f7d4d','-'],
+ ['payoff','銀行の定期預金（ペイオフで守られる1,000万円）',10000000,'行分','bank','#1f5fae','payoff'],
+ ['nisa','NISAの生涯投資枠を満額で',18000000,'人分','nisa','#2c8a5a','nisa'],
+ ['rougo','老後に足りないと言われた2,000万円',20000000,'人分','coins','#d9a520'],
+ ['allotoshi','全国民に1万円ずつお年玉',10000*122690000,'回','envelope','#e05a8a','jinko'],
+ ['furusatoall','日本中のふるさと納税（2025年度の1年分）',1331430000000,'年分','gift','#c8161d','furusato'],
+ ['h3','H3ロケットの打ち上げ',5000000000,'回','rocket','#1f5fae','h3'],
+ ['penthouse','麻布台ヒルズ最上階の住戸（推定）',20000000000,'戸','tower','#3a4a5e','azabu'],
+ ['escon','北海道の開閉式屋根のボールパーク',60000000000,'球場','stadium','#c8161d','escon'],
+ ['expo','大阪・関西万博の会場まるごと',235000000000,'回','expo','#e0373d','expo'],
+ ['dc','苫小牧のAIデータセンター',350000000000,'棟','dc','#3fd0a0','tomakomai'],
+ ['azabudai','麻布台ヒルズまるごと',640000000000,'街','tower','#5a6a7e','azabu'],
+ ['jasm','熊本の半導体工場（第1工場）',1290000000000,'棟','fab','#1f5fae','jasm'],
+ ['rapidus','千歳の次世代半導体工場（1年分の投資）',500000000000,'年分','fab','#c8161d','rapidus'],
+ ['linear','リニア中央新幹線（品川〜名古屋の1km分）',Math.round(11e12/286),'km','linear','#1f5fae','linear'],
+ ['budget','日本の国家予算（2026年度一般会計の1日分）',Math.round(122309200000000/365),'日分','diet','#c8161d','budget']
+].map(([id,name,price,unit,icon,c,src])=>({id,name,price,unit,icon,c,src})).sort((a,b)=>a.price-b.price);
+
+const $ = s => document.querySelector(s);
+const big = n => {
+  const t = Math.floor(n/1e12), o = Math.floor(n%1e12/1e8), m = Math.floor(n%1e8/1e4), e = n%1e4;
+  let s = '';
+  if (t) s += t.toLocaleString('ja-JP') + '兆';
+  if (o) s += o.toLocaleString('ja-JP') + '億';
+  if (m) s += m.toLocaleString('ja-JP') + '万';
+  if (e || !s) s += e.toLocaleString('ja-JP');
+  return s;
+};
+const yen = n => big(n) + '円';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let state = {pre:'jp', custom:100000000, games:{}};
+const KEY = 'tsukaikire-v2';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
+const pre = () => PRESETS.find(p=>p.id===state.pre) || PRESETS[0];
+const TOTAL = () => state.pre === 'custom' ? state.custom : pre().total;
+const gkey = () => state.pre === 'custom' ? 'custom:' + state.custom : state.pre;
+const owned = () => (state.games[gkey()] ||= {});
+const spent = () => { const o = owned(); return ITEMS.reduce((a,it)=>a + (o[it.id]||0)*it.price, 0); };
+
+$('#presets').innerHTML = PRESETS.map(p=>`<button class="pre" type="button" data-pre="${p.id}" aria-pressed="false">${p.label}<small>${p.id==='custom'?'金額を入力':yen(p.total)}</small></button>`).join('');
+
+const used = new Set(ITEMS.map(it=>it.src).filter(Boolean));
+const srcKeys = Object.keys(SRC).filter(k=>used.has(k));
+$('#srcs').innerHTML = srcKeys.map(k=>`<li id="src-${k}"><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a></li>`).join('');
+
+$('#shelf').innerHTML = ITEMS.map(it => `
+<article class="item${it.price>=1e10?' big':''}" id="it-${it.id}">
+  <div class="top"><div class="ico" style="--c:${it.c}"><svg aria-hidden="true"><use href="#${it.icon}"/></svg></div>
+  <div><div class="nm">${it.name}</div><div class="pr"><span class="tag">${it.src==='-'?'':it.src?`<a href="#src-${it.src}">出典</a>`:'目安'}</span>${yen(it.price)}</div></div></div>
+  <div class="own" id="own-${it.id}"></div>
+  <div></div>
+  <div class="ctl">
+    <button class="btn" type="button" data-act="sell" data-id="${it.id}">売る</button>
+    <input type="number" inputmode="numeric" min="1" step="1" value="1" id="q-${it.id}" aria-label="${it.name}の個数">
+    <button class="btn buy" type="button" data-act="buy" data-id="${it.id}">買う</button>
+    <button class="link max" type="button" data-act="max" data-id="${it.id}">買えるだけの数にする</button>
+  </div>
+</article>`).join('');
+
+const getQ = id => { const v = Math.floor(Number($('#q-'+id).value)); return Number.isFinite(v) && v > 0 ? v : 0; };
+const toastEl = $('#toast'); let tt;
+const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>toastEl.classList.remove('on'), 2800); };
+
+const pctText = p => p >= 100 ? '100%' : p === 0 ? '0%' : p < 0.0001 ? '0.0001%未満' : p < 1 ? p.toPrecision(2).replace(/0+$/,'') + '%' : (Math.floor(p*10)/10) + '%';
+const MILES = [
+  [100,'完全に使い切りました。お見事です'],[99,'残り1%を切りました'],[90,'9割を使いました'],[50,'半分を使いました'],
+  [25,'4分の1を使いました'],[10,'1割を使いました'],[1,'やっと1%を使いました'],[0.000001,'まだ1%も使っていません'],[0,'好きなものから買ってみましょう']
+];
+let lastMile = null;
+
+const shareText = () => {
+  const o = owned(), s = spent(), T = TOTAL(), p = s/T*100;
+  const top = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price).slice(0,3);
+  const head = state.pre === 'custom' ? `${yen(T)}で` : `${pre().share}${yen(T)}で`;
+  if (!top.length) return `${head}何を買う？ #そのお金使い切れますか`;
+  const list = top.map(it=>`${it.name.replace(/（.*?）/g,'')}を${big(o[it.id])}${it.unit}`).join('、');
+  const tail = s >= T ? '完全に使い切りました。' : p < 50 ? `それでも使えたのは${pctText(p)}だけでした。` : `${pctText(p)}を使って、残りは${yen(T-s)}です。`;
+  return `${head}、${list}買いました。${tail} #そのお金使い切れますか`;
+};
+
+const update = () => {
+  const o = owned(), T = TOTAL(), s = spent(), rem = T - s, p = s/T*100;
+  document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.pre===state.pre)));
+  $('#custom').classList.toggle('on', state.pre==='custom');
+  $('#customFmt').textContent = '= ' + yen(state.custom);
+  $('#title').textContent = `${yen(T)}、使い切れますか？`;
+  document.title = `${yen(T)}、使い切れますか？`;
+  $('#lead').textContent = pre().lead;
+  $('#rem').textContent = yen(rem);
+  $('#used').textContent = yen(s);
+  $('#pct').textContent = pctText(p);
+  $('#meter').style.width = (s>0 ? Math.max(p, 0.8) : 0) + '%';
+  const mile = MILES.find(([t])=>p>=t);
+  $('#say').textContent = mile[1];
+  if (lastMile !== null && mile[0] !== lastMile && s>0 && mile[0] > 0.000001) toast(mile[1]);
+  lastMile = mile[0];
+  const kuji = rem / 1e9;
+  $('#scale').textContent = rem >= 15
+    ? `残りで駄菓子が${big(Math.floor(rem/15))}本。` + (kuji >= 1 ? `宝くじ1等・前後賞の${big(Math.floor(kuji))}回分です。` : '')
+    : '';
+  for (const it of ITEMS) {
+    const n = o[it.id]||0, q = getQ(it.id), card = $('#it-'+it.id);
+    $('#own-'+it.id).innerHTML = n ? `持っている数 <b>${big(n)}${it.unit}</b>（${yen(n*it.price)}）` : (it.price > T ? 'この金額では買えません' : 'まだ持っていません');
+    card.classList.toggle('has', n>0);
+    card.querySelector('[data-act=buy]').disabled = !q || q*it.price > rem;
+    card.querySelector('[data-act=sell]').disabled = !q || q > n;
+    card.querySelector('[data-act=max]').disabled = it.price > rem;
+  }
+  const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
+  $('#memo').innerHTML = rows.length
+    ? rows.map(it=>`<li><span>${it.name} × ${big(o[it.id])}${it.unit}</span><span>${yen(o[it.id]*it.price)}</span></li>`).join('') +
+      `<li class="tot"><span>合計</span><span>${yen(s)}</span></li><li><span>残り</span><span>${yen(rem)}</span></li>`
+    : '<li class="empty">まだ何も買っていません。</li>';
+  $('#done').hidden = rem !== 0;
+  const t = shareText();
+  $('#stext').textContent = t;
+  const pageUrl = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
+  $('#xlink').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t) + (pageUrl ? '&url=' + encodeURIComponent(pageUrl) : '');
+  save();
+};
+
+$('#presets').addEventListener('click', e => {
+  const b = e.target.closest('[data-pre]'); if (!b) return;
+  state.pre = b.dataset.pre; lastMile = null; update();
+});
+$('#customIn').addEventListener('change', e => {
+  const v = Math.floor(Number(e.target.value));
+  if (Number.isFinite(v) && v >= 1000 && v <= 1e15) { state.custom = v; lastMile = null; update(); }
+  else { e.target.value = state.custom; toast('1,000円から1,000兆円までの金額を入れてください'); }
+});
+$('#shelf').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const it = ITEMS.find(x=>x.id===b.dataset.id), o = owned(), q = getQ(it.id), n = o[it.id]||0;
+  if (b.dataset.act === 'buy') { if (q*it.price <= TOTAL() - spent()) o[it.id] = n + q; }
+  else if (b.dataset.act === 'sell') { if (q <= n) { o[it.id] = n - q; if (!o[it.id]) delete o[it.id]; } }
+  else { $('#q-'+it.id).value = Math.max(1, Math.floor((TOTAL() - spent())/it.price)); }
+  update();
+});
+$('#shelf').addEventListener('input', update);
+$('#copy').addEventListener('click', async () => {
+  try { const u = /github\.io$/.test(location.hostname) ? ' ' + location.origin + location.pathname : ''; await navigator.clipboard.writeText(shareText() + u); toast('コピーしました'); }
+  catch(e) { toast('コピーできませんでした。文章を選んでコピーしてください'); }
+});
+const dlg = $('#dlg');
+$('#reset').addEventListener('click', () => { dlg.hidden = false; $('#dlgNo').focus(); });
+$('#dlgNo').addEventListener('click', () => { dlg.hidden = true; });
+$('#dlgYes').addEventListener('click', () => {
+  state.games[gkey()] = {}; lastMile = null; dlg.hidden = true;
+  for (const it of ITEMS) $('#q-'+it.id).value = 1;
+  update(); window.scrollTo({top:0}); toast('最初の金額に戻しました');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') dlg.hidden = true; });
+
+const start = data => {
+  let d = data && data.games ? data : null;
+  if (!d) { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.games) d = v; } catch(e) {} }
+  if (d) state = {pre: PRESETS.some(p=>p.id===d.pre) ? d.pre : 'jp', custom: Number(d.custom) > 0 ? Number(d.custom) : 100000000, games: d.games || {}};
+  for (const g of Object.values(state.games)) for (const k of Object.keys(g)) if (!ITEMS.some(it=>it.id===k) || !(g[k] > 0)) delete g[k];
+  if (spent() > TOTAL()) state.games[gkey()] = {};
+  $('#customIn').value = state.custom;
+  update();
+};
+window.claude?.hot?.snapshot?.(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
