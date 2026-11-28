@@ -511,7 +511,12 @@ const KEY = 'tsukaikire-v6';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({...state, vs: friend})); } catch(e) {} };
 const pre = () => PRESETS.find(p=>p.id===state.pre) || PRESETS[0];
 const TOTAL = () => pre().total;
-const gkey = () => state.pre;
+const gkey = () => 'all';
+const switchPre = id => {
+  const P = PRESETS.find(p=>p.id===id); if (!P || id === state.pre) return;
+  if (spent() > P.total) { toast(`買った物が${yen(P.total)}を超えているので切り替えられない。いくつか戻してから。`, 5000); return; }
+  state.pre = id; lastRem = null; update();
+};
 const game = () => (state.games[gkey()] ||= {o:{}});
 const owned = () => game().o;
 const spent = () => { const o = owned(); return ITEMS.reduce((a,it)=>a + (o[it.id]||0)*it.price, 0); };
@@ -625,7 +630,7 @@ const update = () => {
 
 $('#presets').addEventListener('click', e => {
   const b = e.target.closest('[data-pre]'); if (!b) return;
-  state.pre = b.dataset.pre; update();
+  switchPre(b.dataset.pre);
 });
 $('#shelf').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
@@ -639,7 +644,7 @@ $('#shelf').addEventListener('input', update);
 $('#vs').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'vsEnd') { friend = null; update(); }
-  else if (b.id === 'vsSwitch') { state.pre = friend.pre; update(); }
+  else if (b.id === 'vsSwitch') { switchPre(friend.pre); }
   else if (b.id === 'vsShow') {
     try { const P = PRESETS.find(p=>p.id===friend.pre), cv = await makeImage(friend.own, P, null); openImgDlg(await new Promise(r => cv.toBlob(r, 'image/png'))); $('#imgT').innerHTML = '<b>届いたレシート</b>'; }
     catch(err) { toast('画像を作れませんでした'); }
@@ -891,6 +896,7 @@ const openImgDlg = blob => {
   $('#imgout').src = imgUrl; $('#imgSave').href = imgUrl;
   const f = new File([blob], 'tsukaikire.png', {type:'image/png'});
   $('#imgShare').hidden = !(navigator.canShare && navigator.canShare({files:[f]}));
+  if (imgdlg.hidden) { try { history.pushState({tsukaikireImg: 1}, ''); } catch(e) {} }
   imgdlg.hidden = false; $('#imgClose').focus();
 };
 $('#mkimg').addEventListener('click', async () => {
@@ -917,8 +923,10 @@ $('#imgShare').addEventListener('click', async () => {
   try { await navigator.share({files:[new File([imgBlob], 'tsukaikire.png', {type:'image/png'})], text: shareText() + (shareUrl() ? ' ' + shareUrl() : '')}); }
   catch(e) { if (e && e.name !== 'AbortError') toast('共有できませんでした。画像を保存してください'); }
 });
-$('#imgClose').addEventListener('click', () => { imgdlg.hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') imgdlg.hidden = true; });
+const closeImg = () => { if (imgdlg.hidden) return; if (history.state && history.state.tsukaikireImg) history.back(); else imgdlg.hidden = true; };
+window.addEventListener('popstate', () => { imgdlg.hidden = true; });
+$('#imgClose').addEventListener('click', closeImg);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeImg(); });
 
 const start = data => {
   let d = data && data.games ? data : null;
@@ -928,12 +936,14 @@ const start = data => {
     if (!g || typeof g.o !== 'object') { delete state.games[gk]; continue; }
     for (const k of Object.keys(g.o)) { const it = ITEMS.find(x=>x.id===k); if (!it || !(g.o[k] > 0)) delete g.o[k]; else g.o[k] = Math.min(Math.floor(g.o[k]), it.cap); }
   }
+  if (!state.games.all && state.games[state.pre]) state.games.all = state.games[state.pre];
+  for (const gk of Object.keys(state.games)) if (gk !== 'all') delete state.games[gk];
   if (d && d.vs) friend = decodeR(encodeR(d.vs.own || {}, d.vs.pre));
   try {
     const r = new URLSearchParams(location.search).get('r');
-    if (r) { const f = decodeR(r); if (f) { friend = f; state.pre = f.pre; } history.replaceState(null, '', location.pathname + location.hash); }
+    if (r) { const f = decodeR(r); if (f) { friend = f; const P = PRESETS.find(p=>p.id===f.pre); if (spent() <= P.total) state.pre = f.pre; } history.replaceState(null, '', location.pathname + location.hash); }
   } catch(e) {}
-  if (spent() > TOTAL()) state.games[gkey()] = {o:{}};
+  if (spent() > TOTAL()) { const P = PRESETS.find(p=>spent() <= p.total); if (P) state.pre = P.id; else state.games[gkey()] = {o:{}}; }
   update();
 };
 window.claude?.hot?.snapshot?.(() => state);
