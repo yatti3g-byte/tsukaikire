@@ -555,6 +555,7 @@ const renderMix = () => {
 };
 const LEFT = {color:'#cbbcb6'};
 
+const EXTRA_TAGS = ['#私ならこう使う', '#長者番付', '#お金の使い道', '#もしもお金持ちになったら', '#ブラウザゲーム'];
 const shareText = () => {
   const o = owned(), T = TOTAL();
   const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
@@ -563,7 +564,13 @@ const shareText = () => {
   const t1 = rows[0], top = `${t1.name.replace(/（.*?）/g,'')}を${big(o[t1.id])}${t1.unit}`;
   const left = T - spent(), tail = left === 0 ? '1円残らず使い切った。' : `使い残しは${pctOf(left, T)}。`;
   const vsT = vsOn() ? `届いたレシートの人は使い残し${pctOf(T - spentOf(friend.own), T)}。` : '';
-  return `${head}、私ならこう使う。全${rows.length}品、いちばん大きい買い物は${top}。${tail}${vsT}あなたならどう使う？ #そのお金使い切れ`;
+  const xw = s => [...s].reduce((n, ch) => { const c = ch.codePointAt(0); return n + ((c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247)) ? 1 : 2); }, 0);
+  const full = `${head}、私ならこう使う。全${rows.length}品、いちばん大きい買い物は${top}。${tail}${vsT}あなたならどう使う？ #そのお金使い切れ`;
+  // Xは日本語1文字を2、URLを23として280まで。URLと空白の24を引いた256に収める
+  let s = xw(full) <= 256 ? full : `${head}、私ならこう使う。全${rows.length}品。${tail}${vsT}あなたならどう使う？ #そのお金使い切れ`;
+  // 余った文字数に、入るだけハッシュタグを足す（優先順）
+  for (const tag of EXTRA_TAGS) if (xw(s + ' ' + tag) <= 256) s += ' ' + tag;
+  return s;
 };
 
 const vsOn = () => !!(friend && friend.pre === state.pre);
@@ -606,7 +613,12 @@ const update = () => {
     ? `残りで牛丼が${big(Math.floor(rem/500))}杯（でも365杯まで）。` + (kuji >= 1 ? `宝くじ1等・前後賞なら${big(Math.floor(kuji))}回分。` : '')
     : '';
   for (const it of ITEMS) {
-    const n = o[it.id]||0, q = getQ(it.id), card = $('#it-'+it.id);
+    const n = o[it.id]||0, card = $('#it-'+it.id), inp = $('#q-'+it.id);
+    const avail = Math.max(0, Math.min(it.cap - n, Math.floor(rem / it.price)));
+    const lim = Math.max(1, avail, n); // 買える数と戻せる数の大きい方
+    inp.max = lim;
+    if (getQ(it.id) > lim) inp.value = lim;
+    const q = getQ(it.id);
     const fv = vsOn() ? (friend.own[it.id]||0) : 0;
     $('#own-'+it.id).innerHTML = (n ? `持っている数 <b>${big(n)}${it.unit}</b>（${yen(n*it.price)}）${n>=it.cap?'　<b>上限</b>':''}` : (it.price > T ? 'この金額では買えない' : '')) + (fv ? `${n ? '　' : ''}<span class="vsmark">相手は${big(fv)}${it.unit}</span>` : '');
     card.classList.toggle('has', n>0);
@@ -768,6 +780,7 @@ const summary = (o, P) => {
   return {T, sp, left: T - sp, rows, top: rows[0]};
 };
 const makeImage = async (o = owned(), P = pre(), vs = friend) => {
+  if (vs && vs.pre !== P.id) vs = null; // 資産額が違う相手とは比べない
   try { await Promise.all([document.fonts.load('40px "Dela Gothic One"'), document.fonts.load('700 28px "Zen Kaku Gothic New"')]); } catch(e) {}
   const {T, sp, left, rows} = summary(o, P);
   const D = '"Dela Gothic One","Hiragino Sans",sans-serif', B = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
