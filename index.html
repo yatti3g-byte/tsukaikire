@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>そのお金、使い切れますか？</title>
+<title>そのお金、使い切れ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
@@ -25,19 +25,24 @@ button,input{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .disp{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;letter-spacing:-.01em}
 header{background:var(--red);color:#fff;padding-top:26px;padding-bottom:16px;position:relative;overflow:hidden}
-header svg.mizuhiki{position:absolute;right:-40px;top:-30px;width:340px;height:200px;opacity:.9;pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,28vw,330px);gap:8px 28px;align-items:center;position:relative}
+.goose{width:100%;height:auto;display:block;margin-bottom:-6px}
+.goose .spark path{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+.goose .spark path:nth-child(2){animation-delay:.8s}.goose .spark path:nth-child(3){animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+
+@media(prefers-reduced-motion:reduce){.goose .spark path{animation:none;opacity:.9}}
 h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0;text-wrap:balance;position:relative}
 header p{margin:8px 0 14px;max-width:44em;position:relative;color:#ffe9e4}
 .presets{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.presrc{margin:8px 0 0!important;font-size:13px;color:#ffd9d2!important;position:relative}
+.presrc a{color:#fff}
+.nw{white-space:nowrap;display:inline-block}
 .pre{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;text-align:left;line-height:1.25}
 .pre small{display:block;font-size:13px;color:#ffd9d2}
 .pre[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
 .pre[aria-pressed=true] small{color:#8e0c12}
 .pre:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.custom{display:none;gap:8px;align-items:center;margin-top:10px;position:relative;flex-wrap:wrap}
-.custom.on{display:flex}
-.custom input{height:44px;width:12em;border-radius:10px;border:0;padding:0 12px;font-size:16px;color:#1e1414;background:#fff}
-.custom span{font-size:14px;color:#ffe3dd}
 .bar{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding-top:10px;padding-bottom:12px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
 .bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:end}
 .rem small{display:block;font-size:13px;color:#ffd9d2}
@@ -49,9 +54,9 @@ header p{margin:8px 0 14px;max-width:44em;position:relative;color:#ffe9e4}
 .say{grid-column:1/-1;font-size:14px;color:#fff;display:flex;flex-wrap:wrap;gap:2px 16px}
 .say>span:last-child{color:#ffd9d2}
 .say .titlebadge{color:#3a2400}
-@media(max-width:600px){.bar .wrap{grid-template-columns:minmax(0,1fr)}.used{text-align:left}header svg.mizuhiki{display:none}}
+
 main{padding-top:28px;padding-bottom:40px}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}
 .item.has{border-color:color-mix(in srgb,var(--gold) 70%,var(--line))}
 .item.big{background:linear-gradient(var(--card),color-mix(in srgb,var(--gold) 9%,var(--card)))}
@@ -65,16 +70,22 @@ main{padding-top:28px;padding-bottom:40px}
 .own{font-size:13px;color:var(--sub);align-self:end}
 .own b{color:var(--ink)}
 .cap{font-size:13px;color:var(--sub);line-height:1.45;align-self:end}
-.item{grid-template-rows:auto auto auto 1fr auto!important}
+.item{display:flex!important;flex-direction:column}
+.item .ctl{margin-top:auto}
+.item .own,.item .cap{align-self:stretch}
+.own:empty{display:none}
 .rules{margin:0 0 14px;font-size:14px;color:#fff;background:rgba(0,0,0,.14);border-radius:10px;padding:8px 12px;max-width:44em;position:relative}
-.titlebadge{display:inline-block;background:var(--gold);color:#3a2400;font-weight:700;border-radius:8px;padding:0 10px;margin-right:8px}
-.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.titlebadge{display:inline-block;white-space:nowrap;background:var(--gold);color:#3a2400;font-weight:700;border-radius:8px;padding:0 10px;margin-right:8px}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center}
+.btn.mx{min-width:0;padding:0 10px;font-size:14px;color:var(--redd)}
+.ctl .btn{min-width:46px;padding:0 10px}
+.ctl input{min-width:64px}
 .ctl input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
 .btn{height:44px;min-width:56px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
 .btn.buy{background:var(--red);border-color:var(--red);color:#fff}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .btn:not(:disabled):hover{filter:brightness(1.08)}
-.btn:focus-visible,.ctl input:focus-visible,.link:focus-visible,.custom input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:focus-visible,.ctl input:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .max{grid-column:1/-1;justify-self:end;font-size:13px}
 .link{background:none;border:0;padding:6px 2px;color:var(--redd);text-decoration:underline;cursor:pointer;min-height:32px}
 .memo{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
@@ -82,6 +93,13 @@ main{padding-top:28px;padding-bottom:40px}
 .note{background:var(--tint);border-radius:14px;padding:20px 22px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 54px}
 h2{font-size:26px;line-height:1.1;margin:0 0 14px}
 .note ul{list-style:none;margin:0;padding:0}
+.mix{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#cbbcb6;margin:0 0 10px}
+.mix i{display:block;height:100%}
+.note .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px;font-size:14px}
+.note .legend li{display:flex;align-items:center;gap:6px;line-height:1.5}
+.legend .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend b{font-variant-numeric:tabular-nums}
+.cat{display:inline-block;font-size:12.5px;line-height:1.5;padding:0 7px;border-radius:6px;margin-right:6px;color:#3a2400;background:#ffd75e;font-weight:700;text-decoration:none}
 .note li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;line-height:32px}
 .note li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .note .tot{border-top:2px solid var(--ink);margin-top:6px;font-weight:700}
@@ -106,7 +124,7 @@ footer a{color:var(--sub)}
 .imgbox{max-width:min(720px,100%)!important}
 .imgbox img{display:block;width:100%;height:auto;border-radius:8px;margin:8px 0}
 .hint{font-size:13px;color:var(--sub)}
-.fin{position:fixed;inset:0;z-index:35;background:rgba(120,8,14,.88);display:grid;place-items:center;padding:16px;overflow:hidden}
+.confetti{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
 .fin[hidden]{display:none}
 .finbox{position:relative;text-align:center;color:#fff;max-width:560px}
 .fint{font-size:clamp(56px,14vw,120px);line-height:1;margin:0 0 12px;color:#ffd75e;text-shadow:0 4px 0 #7a0a10}
@@ -115,6 +133,42 @@ footer a{color:var(--sub)}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.meter i,.toast{transition:none}.confetti{display:none}}
+@media(max-width:600px){
+.hero{grid-template-columns:minmax(0,1fr) 88px;gap:4px 10px;align-items:start}
+.goose{width:88px;margin:2px 0 0}
+header{padding-top:16px;padding-bottom:12px}
+h1{font-size:25px;line-height:1.15}
+header p{font-size:14px;line-height:1.55;margin:6px 0 10px}
+.rules{font-size:13px;padding:6px 10px;margin-bottom:10px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pre{padding:5px 10px;font-size:14px;min-height:44px}
+.bar{padding-top:8px;padding-bottom:8px}
+.bar .wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'rem rem' 'meter meter' 'say used';gap:4px 10px;align-items:center}
+.rem{grid-area:rem}.meter{grid-area:meter}.say{grid-area:say}.used{grid-area:used}
+.used br{display:none}
+.ulab{display:none}
+.used #pct::before{content:'使った割合 '}
+.rem small{display:none}
+.rem .num{font-size:24px}
+.used{text-align:right;font-size:12.5px;line-height:1.3}
+.used b{font-size:14px}
+.meter{height:6px}
+.say{font-size:13px}
+#scale{display:none}
+main{padding-top:16px}
+.shelf{gap:10px}
+.item{padding:12px;gap:6px}
+.top{gap:10px}
+.ico{width:48px;height:48px;border-radius:10px}
+.ico svg{width:40px;height:40px}
+.nm{font-size:15px}
+.pr{font-size:17px}
+.own,.cap{font-size:13px;line-height:1.4}
+.ctl .btn{padding:0 10px;min-width:48px}
+.memo{margin-top:28px;gap:18px}
+.note{padding:16px}
+h2{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -171,24 +225,58 @@ footer a{color:var(--sub)}
 <symbol id="bills" viewBox="0 0 48 48"><g transform="rotate(-8 24 24)"><rect x="4" y="14" width="40" height="22" rx="2" fill="#c9b98a" stroke="#8f7d4d"/><rect x="4" y="18" width="40" height="22" rx="2" fill="#d8caa0" stroke="#8f7d4d"/><rect x="19" y="16" width="10" height="26" fill="#fff" stroke="#c9b79c"/><circle cx="12" cy="29" r="4" fill="none" stroke="#8f7d4d"/><text x="36" y="32" text-anchor="middle" font-size="8" font-weight="700" fill="#6b5a2e">万</text></g></symbol>
 <symbol id="bank" viewBox="0 0 48 48"><path d="M4 16L24 6l20 10z" fill="var(--c)"/><rect x="6" y="16" width="36" height="4" fill="#8f8577"/><g fill="#e9e3d8" stroke="#b5ab9b"><rect x="9" y="20" width="5" height="16"/><rect x="18" y="20" width="5" height="16"/><rect x="27" y="20" width="5" height="16"/><rect x="36" y="20" width="5" height="16"/></g><rect x="4" y="36" width="40" height="6" fill="#8f8577"/></symbol>
 <symbol id="nisa" viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="36" rx="3" fill="#fff" stroke="#c8cdd2"/><path d="M8 34l9-8 7 5 9-12 7-5" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 14h6v6" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 38h32" stroke="#c8cdd2"/></symbol>
+<symbol id="charm" viewBox="0 0 48 48"><circle cx="24" cy="10" r="5" fill="none" stroke="#9aa2ab" stroke-width="3"/><path d="M24 15v5" stroke="#9aa2ab" stroke-width="3"/><path d="M24 22c6-8 18-4 14 6-2 6-14 14-14 14S12 34 10 28c-4-10 8-14 14-6z" fill="var(--c)"/><circle cx="18" cy="27" r="3" fill="#fff" opacity=".7"/></symbol>
+<symbol id="sticker" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6" fill="#fff" stroke="#e5dcd2"/><circle cx="17" cy="18" r="7" fill="var(--c)"/><circle cx="31" cy="20" r="6" fill="#7dc4e8"/><circle cx="24" cy="32" r="7" fill="#f6c832"/><g fill="#fff" opacity=".8"><circle cx="15" cy="16" r="2"/><circle cx="29" cy="18" r="1.8"/><circle cx="22" cy="30" r="2"/></g></symbol>
+<symbol id="paddle" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="13" y="4" width="22" height="28" rx="10" fill="var(--c)"/><rect x="21" y="30" width="6" height="14" rx="2" fill="#3a3d44"/></g><circle cx="38" cy="36" r="6" fill="#f6e24a"/><g fill="#c9b020"><circle cx="36" cy="34" r="1"/><circle cx="40" cy="36" r="1"/><circle cx="37" cy="39" r="1"/></g></symbol>
+<symbol id="camera" viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="24" rx="5" fill="var(--c)"/><rect x="14" y="10" width="10" height="6" rx="2" fill="var(--c)"/><circle cx="24" cy="26" r="8" fill="#26282c"/><circle cx="24" cy="26" r="4" fill="#5aa9d6"/><circle cx="34" cy="19" r="2" fill="#fff"/></symbol>
+<symbol id="glasses" viewBox="0 0 48 48"><path d="M4 22h40" stroke="#26282c" stroke-width="3"/><rect x="6" y="18" width="15" height="12" rx="5" fill="#bfe3ee" stroke="#26282c" stroke-width="3"/><rect x="27" y="18" width="15" height="12" rx="5" fill="#bfe3ee" stroke="#26282c" stroke-width="3"/><path d="M21 22h6" stroke="#26282c" stroke-width="3"/><path d="M10 22l6 4" stroke="var(--c)" stroke-width="2"/></symbol>
+<symbol id="fold" viewBox="0 0 48 48"><rect x="6" y="8" width="18" height="32" rx="3" fill="#26282c"/><rect x="24" y="8" width="18" height="32" rx="3" fill="#33363c"/><rect x="8" y="11" width="15" height="26" fill="var(--c)"/><rect x="25" y="11" width="15" height="26" fill="var(--c)" opacity=".8"/><path d="M24 8v32" stroke="#888" stroke-width="1.5"/></symbol>
+<symbol id="patch" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="4" y="16" width="40" height="16" rx="8" fill="#f2d3b3" stroke="#d9a878"/><rect x="16" y="16" width="16" height="16" fill="var(--c)"/><g fill="#fff" opacity=".8"><circle cx="20" cy="21" r="1.2"/><circle cx="28" cy="21" r="1.2"/><circle cx="20" cy="27" r="1.2"/><circle cx="28" cy="27" r="1.2"/></g></g></symbol>
 </defs>
 </svg>
 
 <header class="band">
-<svg class="mizuhiki" viewBox="0 0 340 200" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M0 120C80 120 120 40 200 60s90 90 140 70" stroke="#d9a520" stroke-width="6"/><path d="M0 134C80 134 126 56 204 76s88 86 136 66" stroke="#fff" stroke-width="6" opacity=".85"/><path d="M0 148C80 148 132 72 208 92s86 82 132 62" stroke="#d9a520" stroke-width="6"/></g></svg>
+
 <div class="wrap">
-<h1 class="disp" id="title">12兆7,000億円、使い切れますか？</h1>
-<p id="lead">日本でいちばんのお金持ちの資産を、まるごと預かったつもりで使ってみましょう。100円ショップから国家予算まで、買えるものは何でも買えます。</p>
-<p class="rules"><b>ルール</b>　商品ごとに買える数の上限があります（売っても枠は戻りません）。食べた・使ったお金は戻らず、形が残る物は売っても8割しか戻りません。ぴったり0円で「完全制覇」。</p>
+<div class="hero"><div class="htext">
+<h1 class="disp" id="title"><span class="nw">12兆7,000億円、</span><span class="nw">使い切れ</span></h1>
+<p id="lead">日本一のお金持ちの資産を、まるごともらった。100円ショップからリニア中央新幹線まで、何を買ってもいい。1円残らず使い切れ。</p>
+</div>
+<svg class="goose" id="goose" viewBox="0 0 320 280" role="img" aria-label="金の卵を抱えたガチョウ">
+<defs>
+<radialGradient id="gEgg" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff7c9"/><stop offset=".45" stop-color="#f6c832"/><stop offset="1" stop-color="#b07a0c"/></radialGradient>
+<radialGradient id="gBody" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#faf6f0"/><stop offset="1" stop-color="#e6dccd"/></radialGradient>
+</defs>
+<ellipse cx="160" cy="264" rx="118" ry="11" fill="#5a0a0e" opacity=".3"/>
+<g fill="#f7a03a"><path d="M118 246 l-16 14 h14 l6 -6 6 6 h14 l-14 -14 z"/><path d="M190 246 l-16 14 h14 l6 -6 6 6 h14 l-14 -14 z"/></g>
+<path d="M238 176 Q276 160 280 132 Q296 160 270 196 Z" fill="#ede4d7"/>
+<path d="M134 170 Q128 126 136 96 L184 96 Q192 126 186 170 Z" fill="#f6f1ea"/>
+<ellipse cx="160" cy="196" rx="92" ry="62" fill="url(#gBody)"/>
+<circle cx="160" cy="84" r="46" fill="url(#gBody)"/>
+<path d="M156 40 Q160 28 172 30 Q164 34 166 42" stroke="#e6dccd" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="141" cy="80" rx="8" ry="10" fill="#2a1a1a"/><ellipse cx="179" cy="80" rx="8" ry="10" fill="#2a1a1a"/>
+<circle cx="144" cy="76" r="3.4" fill="#fff"/><circle cx="182" cy="76" r="3.4" fill="#fff"/>
+<ellipse cx="126" cy="100" rx="10" ry="6" fill="#ff9aa6" opacity=".65"/><ellipse cx="194" cy="100" rx="10" ry="6" fill="#ff9aa6" opacity=".65"/>
+<path d="M138 96 Q160 86 182 96 Q182 110 160 112 Q138 110 138 96 Z" fill="#f7a03a"/>
+<path d="M142 102 Q160 108 178 102" stroke="#d27716" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g stroke="#b07a0c" stroke-width="1.5"><ellipse cx="78" cy="238" rx="17" ry="21" fill="url(#gEgg)"/><ellipse cx="248" cy="240" rx="16" ry="20" fill="url(#gEgg)"/><ellipse cx="268" cy="250" rx="11" ry="14" fill="url(#gEgg)"/></g>
+<ellipse cx="160" cy="206" rx="32" ry="40" fill="url(#gEgg)" stroke="#b07a0c" stroke-width="1.5"/>
+<ellipse cx="149" cy="190" rx="8" ry="13" fill="#fff" opacity=".55"/>
+<path d="M88 196 Q90 166 120 162 Q140 172 138 210 Q120 218 102 214 Z" fill="#f3ece2" stroke="#e2d6c6" stroke-width="2"/>
+<path d="M232 196 Q230 166 200 162 Q180 172 182 210 Q200 218 218 214 Z" fill="#f3ece2" stroke="#e2d6c6" stroke-width="2"/>
+<g fill="#fff6c2" class="spark"><path d="M50 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M280 84 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M226 140 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
+</svg>
+</div>
+<p class="rules"><b>ルール</b>　何をいくつ買ってもいい（商品ごとに上限はある）。売れば全額戻るので、何度でも考え直せる。使い残しも、あなたの使い方のうち。</p>
 <div class="presets" id="presets" role="group" aria-label="遊ぶ金額"></div>
-<div class="custom" id="custom"><label for="customIn" class="disp" style="font-size:14px">金額（円）</label><input id="customIn" type="number" inputmode="numeric" min="10000" step="100" value="300000000"><span id="customFmt"></span></div>
+<p class="presrc">金額の出典：<a href="#src-forbesjp">日本の長者番付</a>・<a href="#src-forbesworld">世界の長者番付</a>（Forbes JAPAN、2026年）</p>
 </div>
 </header>
 
 <div class="bar band">
 <div class="wrap">
 <div class="rem"><small>残り</small><div class="num disp" id="rem" aria-live="polite"></div></div>
-<div class="used">使った額 <b id="used">0円</b><br><span id="pct">0%</span></div>
+<div class="used"><span class="ulab">使った額 <b id="used">0円</b></span><br><span id="pct">0%</span></div>
 <div class="meter" aria-hidden="true"><i id="meter"></i></div>
 <div class="say"><span id="say"></span><span id="scale"></span></div>
 </div>
@@ -200,7 +288,9 @@ footer a{color:var(--sub)}
 
 <section class="memo">
 <div class="note">
-<h2 class="disp">買い物メモ</h2>
+<h2 class="disp">私ならこう使う</h2>
+<div class="mix" id="mix"></div>
+<ul class="legend" id="legend"></ul>
 <ul id="memo"></ul>
 </div>
 <div class="share">
@@ -221,16 +311,16 @@ footer a{color:var(--sub)}
 <footer class="band">
 <div class="wrap">
 <p>金額の出典：日本の長者番付1位は、フォーブス「日本長者番付2026」（2026年6月発表）首位の孫正義氏の資産額。世界の長者番付1位は、フォーブス「世界長者番付2026」（2026年3月1日時点）首位のイーロン・マスク氏の資産額。資産額は株価で毎日変わります。</p>
-<p>「出典」と付いた商品は、報道や公的資料にある事業費・建設費です。「目安」の商品は制作者の見積もりで、公開前に調べ直します。</p>
+<p>「出典」と付いた商品は、報道や公的資料にある事業費・建設費です。それ以外の価格は制作者の見積もりです。商品名は種類の名前で、特定の会社の商品ではありません。</p>
 <p>このゲームは、名前の出てくる人物・企業・宝くじの発売元とは関係ありません。</p>
-<h3>商品の出典</h3>
+<h3>出典</h3>
 <ol id="srcs"></ol>
 </div>
 </footer>
 
 <div class="dlg" id="dlg" hidden>
 <div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-<p id="dlgT"><b>この金額を最初からやり直しますか？</b></p>
+<p id="dlgT"><b>この金額を最初からやり直す？</b></p>
 <p>この金額で買ったものはすべて消えます。ほかの金額の進み具合は残ります。</p>
 <div class="row"><button class="btn buy" id="dlgYes" type="button">やり直す</button><button class="btn" id="dlgNo" type="button">やめる</button></div>
 </div>
@@ -245,35 +335,34 @@ footer a{color:var(--sub)}
 </div>
 </div>
 
-<div class="fin" id="fin" hidden>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
-<div class="finbox" role="dialog" aria-modal="true" aria-labelledby="finT">
-<p class="disp fint" id="finT">完全制覇</p>
-<p id="finMsg"></p>
-<div class="row" style="justify-content:center"><button class="btn buy" id="finImg" type="button">結果を画像にする</button><button class="btn" id="finClose" type="button">閉じる</button></div>
-</div>
-</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 const PRESETS = [
-  {id:'jp', label:'日本の長者番付1位', total:12700000000000, lead:'日本でいちばんのお金持ちの資産を、まるごと預かったつもりで使ってみましょう。100円ショップから国家予算まで、買えるものは何でも買えます。', share:'日本一のお金持ちの資産'},
-  {id:'world', label:'世界の長者番付1位', total:132600000000000, lead:'世界でいちばんのお金持ちの資産です。日本の国家予算なら、およそ1年分にあたります。', share:'世界一のお金持ちの資産'},
-  {id:'kuji', label:'宝くじ1等・前後賞', total:1000000000, lead:'年末ジャンボの1等・前後賞と同じ10億円。億円単位の目玉商品はひとつも買えないので、ぴったり0円にするのは実はいちばん難しい金額です。', share:'宝くじ1等・前後賞の'},
-  {id:'custom', label:'自分で決める', total:100000000, lead:'好きな金額で遊べます。金額によっては、ぴったり0円にできないこともあります。', share:''}
+  {id:'jp', label:'日本の長者番付1位', total:12700000000000, lead:'日本一のお金持ちの資産を、まるごともらった。100円ショップからリニア中央新幹線まで、何を買ってもいい。1円残らず使い切れ。', share:'日本一のお金持ちの資産'},
+  {id:'world', label:'世界の長者番付1位', total:132600000000000, lead:'世界一のお金持ちの資産を、まるごともらった。日本の国家予算1年分さえ丸ごと買える。1円残らず使い切れ。', share:'世界一のお金持ちの資産'}
 ];
 const S = (t,u) => ({t,u});
 const SRC = {
   tomakomai: S('北海道新聞「苫小牧・苫東に大規模AI拠点が今春開業 総事業費は3500億円」','https://www.hokkaido-np.co.jp/article/1269144/'),
   jasm: S('EE Times Japan「TSMC熊本工場で開所式 投資総額は86億米ドル」(2024年2月)','https://eetimes.itmedia.co.jp/ee/articles/2402/24/news082.html'),
   rapidus: S('北海道新聞 ラピダス特集（10年間で5兆円の投資を見込む）。その10分の1','https://www.hokkaido-np.co.jp/tags/hokkaido_company/rapidus/19/'),
-  linear: S('Impress Watch「リニア中央新幹線、総工事費11兆円に」(2025年10月)。品川〜名古屋の約286kmで割った額','https://www.watch.impress.co.jp/docs/news/2059168.html'),
+  linear: S('Impress Watch「リニア中央新幹線、総工事費11兆円に」(2025年10月)','https://www.watch.impress.co.jp/docs/news/2059168.html'),
   expo: S('大阪府「博覧会協会における会場建設費の精査結果について」','https://www.pref.osaka.lg.jp/documents/34238/shiryou_expo2025_1027cleaned.pdf'),
   azabu: S('テレ東プラス「麻布台ヒルズの全貌 総事業費6400億円」(2023年11月)','https://www.tv-tokyo.co.jp/plus/business/entry/202311/14297.html'),
   ir: S('大阪府「大阪IRの事業計画」','https://www.pref.osaka.lg.jp/documents/14690/osakair3.pdf'),
   escon: S('スポーツ庁 事例資料（エスコンフィールドHOKKAIDO 整備費約600億円）','https://www.mext.go.jp/sports/content/20210916-spt_sposeisy-000014230_1.pdf'),
   h3: S('内閣府 宇宙政策委員会資料（H3ロケット 約50億円を目指す）','https://www8.cao.go.jp/space/comittee/dai96/siryou2_1_2.pdf'),
+  forbesjp: S('Forbes JAPAN「日本長者番付2026」（2026年6月発表。首位 孫正義氏 12兆7,000億円）','https://forbesjapan.com/feat/japanrich/'),
+  forbesworld: S('Forbes JAPAN「フォーブス世界長者番付トップ200、2026年版」（2026年3月1日時点。首位 イーロン・マスク氏 8,390億ドル＝約132兆6,000億円）','https://forbesjapan.com/articles/detail/93525'),
+  trend: S('日経トレンディ「2026年ヒット商品ベスト30」（2026年11月発表。1位 目印チャーム、3位 ボンボンドロップシール、6位 ピックルボール、9位 トイデジ）','https://xtrend.nikkei.com/feature/hitDB/'),
+  kokuritsu: S('日刊ゲンダイ「新国立競技場お披露目も…」（整備費に約1569億円）','https://www.nikkan-gendai.com/articles/view/sports/266335'),
+  htb: S('トラベルボイス「HIS、ハウステンボス売却を正式発表、香港の投資会社に666億円で」(2022年8月)','https://www.travelvoice.jp/20220830-151927'),
+  hisamitsu: S('共同通信「久光製薬のMBO成立」(2026年2月。総額約3,900億円)','https://www.oanda.jp/lab-education/market_news/kn_2026022001001503/'),
+  tripointe: S('日本M&Aセンター「住友林業、米の戸建住宅大手Tri Pointe Homesを約6,500億円で買収へ」(2026年2月)','https://www.nihon-ma.co.jp/news/20260213_1911-50/'),
+  jsr: S('共同通信「三井化学、1兆8400億円でJSR買収」(2026年11月)','https://kumanichi.com/articles/2055683'),
   furusato: S('共同通信「ふるさと納税、総額1兆3千億円 25年度、6年連続過去最高」(2026年7月)','https://kumanichi.com/articles/2020366'),
   nisa: S('金融庁「NISAの抜本的拡充・恒久化のイメージ」（非課税保有限度額1,800万円）','https://www.fsa.go.jp/policy/nisa2/about/nisa2024/summary.pdf'),
   payoff: S('金融庁「預金保険制度」（1金融機関ごとに預金者1人当たり元本1,000万円まで保護）','https://www.fsa.go.jp/policy/payoff/03.pdf'),
@@ -283,49 +372,64 @@ const SRC = {
   dome: S('ロイター「三井不動産が1200億円で東京ドーム買収」(2020年11月。1,205億円)','https://www.sbbit.jp/article/refers/48043'),
   spacejet: S('J-CASTニュース「三菱重工、国産ジェット旅客機開発が頓挫」(開発に累計1兆円)','https://www.j-cast.com/kaisha/2023/03/05456677.html?p=all'),
   kyushoku: S('時事通信「自治体の4割が給食無償化」(文科省試算 全体で年間約5,100億円)','https://sp.m.jiji.com/english/show/33553'),
-  budget: S('秋田魁新報「過去最大122兆円予算成立」(2026年4月)。122兆3,092億円を365日で割った額','https://www.sakigake.jp/news/article/20260407CO0102/')
+  budget: S('秋田魁新報「過去最大122兆円予算成立」(2026年4月)','https://www.sakigake.jp/news/article/20260407CO0102/')
 };
 // [id, 名前, 価格, 単位, 絵, 色, 出典キー]
 // [id, 名前, 価格, 単位, 絵, 色, 出典キー, 上限（買った数の合計）, 上限の理由, 種類]  種類: eat=使ったら戻らない / thing=売ると8割
+// [id, 名前, 価格, 単位, 絵, 色, 出典キー, 上限, 上限の理由, 売り方, 今年の流行]
+// 出典キー: '' = 目安、'-' = 金額が決まっているので表示なし
 const ITEMS = [
- ['hyakkin','100円ショップの小物',100,'個','gift','#2c8a5a','-',10,'合計10個まで','eat'],
- ['kuji1','年末ジャンボ宝くじ',300,'枚','ticket','#c8161d','-',10,'連番1セット（10枚）まで','eat'],
- ['gyudon','牛丼の並盛',500,'杯','bowl','#f5f0e6','',3,'合計3杯まで','eat'],
- ['otoshidama','親戚の子どもへのお年玉',5000,'人分','envelope','#e05a8a','',30,'親戚の子どもは30人まで','eat'],
- ['furusato1','ふるさと納税（1万円の寄付）',10000,'口','gift','#c8161d','',100,'100口まで','eat'],
- ['shugi','結婚式のご祝儀',30000,'回','envelope','#c8161d','',30,'呼ばれる結婚式は30回まで','eat'],
- ['sushi','銀座の回らない寿司のおまかせ',40000,'人前','sushi','#e0574d','',30,'30人前まで','eat'],
- ['phone','最新スマホの最上位モデル',250000,'台','phone','#7d6bd6','',5,'5台まで','thing'],
- ['rougo','老後の生活費（足りないと言われた2,000万円）',20000000,'人分','coins','#d9a520','',1,'あなたの老後は1回','eat'],
- ['space','宇宙旅行（数分間の無重力）',90000000,'回','rocket','#c8161d','',3,'3回まで','eat'],
- ['tokyo','東京23区の新築マンション',133000000,'戸','mansion','#8a9bb0','',10,'10戸まで','thing'],
- ['h3','H3ロケットの打ち上げ',5000000000,'回','rocket','#1f5fae','h3',6,'打ち上げは年6機程度','eat'],
- ['n700s','新幹線N700Sを1編成（16両）',6000000000,'編成','train2','#1f5fae','n700s',40,'導入計画は40編成','thing'],
- ['baystars','プロ野球の球団（2011年の横浜の買収額）',9500000000,'球団','stadium','#1f5fae','baystars',12,'プロ野球は12球団','thing'],
- ['penthouse','麻布台ヒルズ最上階の住戸（推定）',20000000000,'戸','tower','#3a4a5e','azabu',1,'最上階は1つだけ','thing'],
- ['linear','リニア中央新幹線（品川〜名古屋の1km分）',38461540000,'km','linear','#1f5fae','linear',286,'品川〜名古屋は286km','thing'],
- ['escon','北海道の開閉式屋根のボールパーク',60000000000,'球場','stadium','#c8161d','escon',1,'1つしかない','thing'],
- ['dome','東京ドーム（2021年の買収額）',120500000000,'個','stadium','#c8161d','dome',1,'1つしかない','thing'],
- ['expo','大阪・関西万博の会場まるごと',235000000000,'回','expo','#e0373d','expo',1,'1回きり','eat'],
- ['budget','日本の国家予算（2026年度一般会計の1日分）',335093700000,'日分','diet','#c8161d','budget',365,'1年は365日','eat'],
- ['dc','苫小牧のAIデータセンター',350000000000,'棟','dc','#3fd0a0','tomakomai',1,'1つしかない','thing'],
- ['rapidus','千歳の次世代半導体工場（1年分の投資）',500000000000,'年分','fab','#c8161d','rapidus',10,'計画は10年分','eat'],
- ['kyushoku','全国の小中学生の給食1年分',510000000000,'年分','bowl','#f5f0e6','kyushoku',10,'10年分まで','eat'],
- ['azabudai','麻布台ヒルズまるごと',640000000000,'街','tower','#5a6a7e','azabu',1,'1つしかない','thing'],
- ['spacejet','国産ジェット旅客機の開発（スペースジェットに投じた額）',1000000000000,'機種','jet','#c8161d','spacejet',1,'1回きり','eat'],
- ['allotoshi','全国民に1万円ずつお年玉（1回で1億2,269万人分）',10000*122690000,'回','envelope','#e05a8a','jinko',10,'10回まで','eat'],
- ['jasm','熊本の半導体工場（第1工場）',1290000000000,'棟','fab','#1f5fae','jasm',1,'1つしかない','thing'],
- ['furusatoall','日本中のふるさと納税（2025年度の1年分）',1331430000000,'年分','gift','#c8161d','furusato',10,'10年分まで','eat']
-].map(([id,name,price,unit,icon,c,src,cap,capNote,kind])=>({id,name,price,unit,icon,c,src,cap,capNote,kind})).sort((a,b)=>a.price-b.price);
-const refund = it => it.kind === 'thing' ? Math.floor(it.price * 0.8) : 0;
-// 称号は使用率で決める。使用率 = (T - 残り) / T。大きな金額でも誤差が出ないよう BigInt で比べる
-const TITLES = [[100000n,99999n,'伝説の浪費家'],[1000n,999n,'使い切り職人'],[100n,99n,'あと一歩'],[10n,9n,'浪費家見習い']];
-const titleOf = (rem, T = TOTAL()) => {
-  if (rem === 0) return '完全制覇';
-  const t = BigInt(T), u = t - BigInt(rem);
-  for (const [d, n, name] of TITLES) if (u * d >= t * n) return name;
-  return 'まだまだ富豪';
-};
+ ['snack','駄菓子屋のコーンスナック',15,'本','snack','#e8a21c','',1000,'','eat',0],
+ ['nenga','年賀はがき',85,'枚','card','#c8161d','',1000,'','eat',0],
+ ['hyakkin','100円ショップの小物',100,'個','gift','#2c8a5a','',100,'','thing',0],
+ ['movie','映画館のチケット',2000,'枚','film','#e0373d','',100,'','eat',0],
+ ['green','東京から博多まで新幹線のグリーン車',32000,'回','train','#1f5fae','',100,'','eat',0],
+ ['ring','スマートリング',60000,'個','ring','#d9a520','',10,'','thing',0],
+ ['hakone','箱根の老舗旅館に2人で1泊',150000,'泊','inn','#7a3b2e','',100,'','eat',0],
+ ['kei','軽自動車',1800000,'台','car','#f2c94c','',10,'','thing',0],
+ ['watch','スイス製の高級腕時計',3000000,'本','watch','#d9a520','',10,'','thing',0],
+ ['cruise','世界一周クルーズのスイート（2人）',10000000,'回','ship','#c8161d','',10,'','eat',0],
+ ['ika','私立大学医学部の学費（6年分）',25000000,'人分','cap','#1d1d1f','',10,'','eat',0],
+ ['cruiser','外洋クルーザー',300000000,'隻','yacht','#1f5fae','',10,'','thing',0],
+ ['bizjet','長距離ビジネスジェット',10000000000,'機','jet','#c8161d','',10,'','thing',0],
+ ['penthouse','都心の超高層タワー最上階の住戸（推定）',20000000000,'戸','tower','#3a4a5e','azabu',1,'最上階は1つだけ','thing',0],
+ ['escon','北海道の開閉式屋根のボールパーク',60000000000,'球場','stadium','#d9a520','escon',1,'1つしかない','thing',0],
+ ['kokuritsu','国立競技場',156900000000,'個','stadium','#2c8a5a','kokuritsu',1,'1つしかない','thing',0],
+ ['rapidus','千歳の次世代半導体工場（1年分の投資）',500000000000,'年分','fab','#c8161d','rapidus',1,'','eat',0],
+ ['furusatoall','日本中のふるさと納税（2025年度の1年分）',1331430000000,'年分','gift','#c8161d','furusato',1,'','eat',0],
+ ['kuji1','年末ジャンボ宝くじ',300,'枚','ticket','#c8161d','-',100,'','eat',0],
+ ['charm','目印チャーム（カプセルトイ1回）',300,'個','charm','#e05a8a','',100,'','thing',1],
+ ['sticker','ぷっくり立体シール',440,'シート','sticker','#e05a8a','',100,'','thing',1],
+ ['gyudon','牛丼の並盛',500,'杯','bowl','#f5f0e6','',100,'','eat',0],
+ ['otoshidama','親戚の子どもへのお年玉',5000,'人分','envelope','#e05a8a','',30,'親戚の子どもは30人まで','eat',0],
+ ['pickle','ピックルボールの入門セット',10000,'セット','paddle','#2c8a5a','',100,'','thing',1],
+ ['toydigi','トイデジ（小型デジカメ）',10000,'台','camera','#7d6bd6','',100,'','thing',1],
+ ['furusato1','ふるさと納税（1万円の寄付）',10000,'口','gift','#c8161d','',1000,'','eat',0],
+ ['shugi','結婚式のご祝儀',30000,'回','envelope','#c8161d','',30,'呼ばれる結婚式は30回まで','eat',0],
+ ['sushi','銀座の回らない寿司のおまかせ',40000,'人前','sushi','#e0574d','',100,'','eat',0],
+ ['aiglass','AIスマートグラス',100000,'台','glasses','#1f5fae','',10,'','thing',0],
+ ['fold','折りたたみスマホの最上位モデル',300000,'台','fold','#7d6bd6','',10,'','thing',0],
+ ['rougo','老後の生活費（足りないと言われた2,000万円）',20000000,'人分','coins','#d9a520','',1,'あなたの老後は1回','eat',0],
+ ['space','宇宙旅行（数分間の無重力）',90000000,'回','rocket','#c8161d','',10,'','eat',0],
+ ['tokyo','東京23区の新築マンション',133000000,'戸','mansion','#8a9bb0','',100,'','thing',0],
+ ['h3','H3ロケットの打ち上げ',5000000000,'回','rocket','#1f5fae','h3',6,'打ち上げは年6機程度','eat',0],
+ ['n700s','最新型の新幹線（16両編成）',6000000000,'編成','train2','#1f5fae','n700s',40,'導入計画は40編成','thing',0],
+ ['baystars','プロ野球の球団',9500000000,'球団','stadium','#1f5fae','baystars',12,'プロ野球は12球団','thing',0],
+ ['dome','東京のドーム球場',120500000000,'個','stadium','#c8161d','dome',1,'1つしかない','thing',0],
+ ['expo','大阪・関西万博の会場まるごと',235000000000,'回','expo','#e0373d','expo',1,'1回きり','eat',0],
+ ['dc','苫小牧のAIデータセンター',350000000000,'棟','dc','#3fd0a0','tomakomai',1,'1つしかない','thing',0],
+ ['kyushoku','全国の小中学生の給食（1年分）',510000000000,'年分','bowl','#f5f0e6','kyushoku',1,'','eat',0],
+ ['azabudai','都心の超高層複合ビル街まるごと',640000000000,'街','tower','#5a6a7e','azabu',1,'1つしかない','thing',0],
+ ['allotoshi','全国民に1万円ずつお年玉（1回で1億2,269万人分）',10000*122690000,'回','envelope','#e05a8a','jinko',1,'','eat',0],
+ ['jasm','熊本の半導体工場（第1工場）',1290000000000,'棟','fab','#1f5fae','jasm',1,'1つしかない','thing',0],
+ ['linear','リニア中央新幹線（品川〜名古屋）',11000000000000,'本','linear','#1f5fae','linear',1,'1本しかない','thing',0],
+ ['htb','長崎のオランダ風テーマパーク',66600000000,'個','resort','#c8161d','htb',1,'1つしかない','thing',0],
+ ['hisamitsu','湿布で有名な老舗製薬会社',390000000000,'社','patch','#c8161d','hisamitsu',1,'1社しかない','thing',0],
+ ['tripointe','アメリカの住宅メーカー大手',650000000000,'社','house','#1f5fae','tripointe',1,'1社しかない','thing',0],
+ ['jsr','半導体材料の大手メーカー',1840000000000,'社','fab','#2c8a5a','jsr',1,'1社しかない','thing',0],
+ ['budget','日本の国家予算（2026年度の一般会計1年分）',122309200000000,'年分','diet','#c8161d','budget',1,'','eat',0]
+].map(([id,name,price,unit,icon,c,src,cap,capNote,kind,trend])=>({id,name,price,unit,icon,c,src,cap,capNote,kind,trend})).sort((a,b)=>a.price-b.price);
+const pctOf = (x, T) => { const p = x / T * 100; return x === 0 ? '0%' : p >= 99.95 && x < T ? '99.9%' : p < 0.1 ? '0.1%未満' : (Math.round(p*10)/10) + '%'; };
 
 const $ = s => document.querySelector(s);
 const big = n => {
@@ -340,34 +444,33 @@ const big = n => {
 const yen = n => big(n) + '円';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let state = {pre:'jp', custom:300000000, games:{}};
-const KEY = 'tsukaikire-v4';
+let state = {pre:'jp', games:{}};
+const KEY = 'tsukaikire-v6';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
 const pre = () => PRESETS.find(p=>p.id===state.pre) || PRESETS[0];
-const TOTAL = () => state.pre === 'custom' ? state.custom : pre().total;
-const gkey = () => state.pre === 'custom' ? 'custom:' + state.custom : state.pre;
-const game = () => { const g = (state.games[gkey()] ||= {o:{}, b:{}, loss:0}); g.b ||= {}; return g; };
-const bought = id => game().b[id] || 0;
+const TOTAL = () => pre().total;
+const gkey = () => state.pre;
+const game = () => (state.games[gkey()] ||= {o:{}});
 const owned = () => game().o;
-const spent = () => { const o = owned(); return ITEMS.reduce((a,it)=>a + (o[it.id]||0)*it.price, 0) + (game().loss||0); };
+const spent = () => { const o = owned(); return ITEMS.reduce((a,it)=>a + (o[it.id]||0)*it.price, 0); };
 
-$('#presets').innerHTML = PRESETS.map(p=>`<button class="pre" type="button" data-pre="${p.id}" aria-pressed="false">${p.label}<small>${p.id==='custom'?'金額を入力':yen(p.total)}</small></button>`).join('');
+$('#presets').innerHTML = PRESETS.map(p=>`<button class="pre" type="button" data-pre="${p.id}" aria-pressed="false">${p.label}<small>${yen(p.total)}</small></button>`).join('');
 
-const used = new Set(ITEMS.map(it=>it.src).filter(x=>x && x!=='-'));
-const srcKeys = Object.keys(SRC).filter(k=>used.has(k));
+const used = new Set(['forbesjp','forbesworld', ...ITEMS.map(it=>it.src).filter(x=>x && x!=='-')]);
+const srcKeys = ['forbesjp','forbesworld', ...Object.keys(SRC).filter(k=>used.has(k) && !k.startsWith('forbes'))];
 $('#srcs').innerHTML = srcKeys.map(k=>`<li id="src-${k}"><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a></li>`).join('');
 
 $('#shelf').innerHTML = ITEMS.map(it => `
 <article class="item${it.price>=1e10?' big':''}" id="it-${it.id}">
   <div class="top"><div class="ico" style="--c:${it.c}"><svg aria-hidden="true"><use href="#${it.icon}"/></svg></div>
-  <div><div class="nm">${it.name}</div><div class="pr"><span class="tag">${it.src==='-'?'':it.src?`<a href="#src-${it.src}">出典</a>`:'目安'}</span>${yen(it.price)}</div></div></div>
+  <div><div class="nm">${it.name}</div><div class="pr"><span class="tag">${it.src && it.src!=='-' ? `<a href="#src-${it.src}">出典</a>` : ''}</span>${yen(it.price)}</div></div></div>
   <div class="own" id="own-${it.id}"></div>
-  <div class="cap">上限 ${big(it.cap)}${it.unit}（${it.capNote}）<br>${it.kind==='eat'?'使ったお金は戻りません':'売ると8割だけ戻ります'}</div>
+  <div class="cap">${it.cap===1 && it.capNote ? it.capNote : `上限 ${big(it.cap)}${it.unit}${it.capNote?`（${it.capNote}）`:''}`}</div>
   <div class="ctl">
-    <button class="btn" type="button" data-act="sell" data-id="${it.id}"${it.kind==='eat'?' disabled':''}>売る</button>
+    <button class="btn" type="button" data-act="sell" data-id="${it.id}">${it.kind==='eat'?'戻す':'売る'}</button>
     <input type="number" inputmode="numeric" min="1" step="1" value="1" id="q-${it.id}" aria-label="${it.name}の個数">
     <button class="btn buy" type="button" data-act="buy" data-id="${it.id}">買う</button>
-    <button class="link max" type="button" data-act="max" data-id="${it.id}">買えるだけの数にする</button>
+    <button class="btn mx" type="button" data-act="max" data-id="${it.id}" aria-label="${it.name}を買えるだけの数にする" title="買えるだけの数にする">最大</button>
   </div>
 </article>`).join('');
 
@@ -376,54 +479,55 @@ const toastEl = $('#toast'); let tt;
 const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>toastEl.classList.remove('on'), 2800); };
 
 const pctText = p => p >= 100 ? '100%' : p === 0 ? '0%' : p < 0.0001 ? '0.0001%未満' : p < 1 ? p.toPrecision(2).replace(/0+$/,'') + '%' : (Math.floor(p*10)/10) + '%';
-let lastTitle = null;
+let lastRem = null;
+
+const renderMix = () => {
+  const T = TOTAL(), s = spent(), left = T - s;
+  $('#mix').innerHTML = `<i style="width:${s>0?Math.max(s/T*100,0.6):0}%;background:#c8161d"></i>`;
+  $('#legend').innerHTML = `<li><span class="sw" style="background:#c8161d"></span>使った<b>${pctOf(s,T)}</b></li><li><span class="sw" style="background:${LEFT.color}"></span>使い残し<b>${pctOf(left,T)}</b></li>`;
+};
+const LEFT = {color:'#cbbcb6'};
 
 const shareText = () => {
-  const o = owned(), s = spent(), T = TOTAL(), p = s/T*100;
+  const o = owned(), T = TOTAL();
   const top = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price).slice(0,3);
-  const head = state.pre === 'custom' ? `${yen(T)}で` : `${pre().share}${yen(T)}で`;
-  if (!top.length) return `${head}何を買う？ #そのお金使い切れますか`;
+  const head = `${pre().share}${yen(T)}をもらったら`;
+  if (!top.length) return `${head}、あなたならどう使う？ #そのお金使い切れ`;
   const list = top.map(it=>`${it.name.replace(/（.*?）/g,'')}を${big(o[it.id])}${it.unit}`).join('、');
-  const rem = T - s, ttl = titleOf(rem);
-  const tail = rem === 0 ? '1円残らず使い切って「完全制覇」！' : `残りは${yen(rem)}。称号は「${ttl}」でした。`;
-  return `${head}、${list}買いました。${tail} #そのお金使い切れますか`;
+  const left = T - spent(), tail = left === 0 ? '1円残らず使い切った。' : `使い残しは${pctOf(left, T)}。`;
+  return `${head}、私ならこう使う。${list}。${tail}あなたならどう使う？ #そのお金使い切れ`;
 };
 
 const update = () => {
   const o = owned(), T = TOTAL(), s = spent(), rem = T - s, p = s/T*100;
   document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.pre===state.pre)));
-  $('#custom').classList.toggle('on', state.pre==='custom');
-  $('#customFmt').textContent = '= ' + yen(state.custom);
-  $('#title').textContent = `${yen(T)}、使い切れますか？`;
-  document.title = `${yen(T)}、使い切れますか？`;
+  $('#title').innerHTML = `<span class="nw">${yen(T)}、</span><span class="nw">使い切れ</span>`;
+  document.title = `${yen(T)}、使い切れ`;
   $('#lead').textContent = pre().lead;
   $('#rem').textContent = yen(rem);
   $('#used').textContent = yen(s);
   $('#pct').textContent = pctText(p);
   $('#meter').style.width = (s>0 ? Math.max(p, 0.8) : 0) + '%';
-  const ttl = titleOf(rem);
-  $('#say').innerHTML = `<span class="titlebadge">${ttl}</span>` + (s === 0 ? '好きなものから買ってみましょう' : rem === 0 ? '1円残らず使い切りました' : '');
-  if (lastTitle !== null && ttl !== lastTitle && s > 0) { if (rem === 0) celebrate(); else toast(`称号が「${ttl}」になりました`); }
-  lastTitle = ttl;
+  $('#say').textContent = s === 0 ? '好きなものから買え' : rem === 0 ? '1円残らず使い切った' : `使い残し ${pctOf(rem, T)}`;
+  if (lastRem !== null && lastRem !== 0 && rem === 0) celebrate();
+  lastRem = rem;
+  renderMix();
   const kuji = rem / 1e9;
   $('#scale').textContent = rem >= 500
-    ? `残りで牛丼が${big(Math.floor(rem/500))}杯（でも1日3杯まで）。` + (kuji >= 1 ? `宝くじ1等・前後賞の${big(Math.floor(kuji))}回分です。` : '')
+    ? `残りで牛丼が${big(Math.floor(rem/500))}杯（でも1回100杯まで）。` + (kuji >= 1 ? `宝くじ1等・前後賞なら${big(Math.floor(kuji))}回分。` : '')
     : '';
   for (const it of ITEMS) {
     const n = o[it.id]||0, q = getQ(it.id), card = $('#it-'+it.id);
-    const bt = bought(it.id);
-    $('#own-'+it.id).innerHTML = (n ? `持っている数 <b>${big(n)}${it.unit}</b>（${yen(n*it.price)}）` : (it.price > T ? 'この金額では買えません' : bt ? '今は持っていません' : 'まだ持っていません'))
-      + (bt ? `<br>買った合計 ${big(bt)}${it.unit}${bt>=it.cap?'　<b>上限です</b>':''}` : '');
+    $('#own-'+it.id).innerHTML = n ? `持っている数 <b>${big(n)}${it.unit}</b>（${yen(n*it.price)}）${n>=it.cap?'　<b>上限</b>':''}` : (it.price > T ? 'この金額では買えない' : '');
     card.classList.toggle('has', n>0);
-    card.querySelector('[data-act=buy]').disabled = !q || q*it.price > rem || bt + q > it.cap;
-    card.querySelector('[data-act=sell]').disabled = it.kind === 'eat' || !q || q > n;
-    card.querySelector('[data-act=max]').disabled = it.price > rem || bt >= it.cap;
+    card.querySelector('[data-act=buy]').disabled = !q || q*it.price > rem || n + q > it.cap;
+    card.querySelector('[data-act=sell]').disabled = !q || q > n;
+    card.querySelector('[data-act=max]').disabled = it.price > rem || n >= it.cap;
   }
   const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
-  $('#memo').innerHTML = (rows.length || game().loss)
+  $('#memo').innerHTML = rows.length
     ? rows.map(it=>`<li><span>${it.name} × ${big(o[it.id])}${it.unit}</span><span>${yen(o[it.id]*it.price)}</span></li>`).join('') +
-      (game().loss ? `<li><span>売って損したお金</span><span>${yen(game().loss)}</span></li>` : '') +
-      `<li class="tot"><span>合計</span><span>${yen(s)}</span></li><li><span>残り</span><span>${yen(rem)}</span></li>`
+      `<li class="tot"><span>合計</span><span>${yen(s)}</span></li><li><span>使い残し</span><span>${yen(rem)}</span></li>`
     : '<li class="empty">まだ何も買っていません。</li>';
   $('#done').hidden = rem !== 0;
   const t = shareText();
@@ -435,26 +539,14 @@ const update = () => {
 
 $('#presets').addEventListener('click', e => {
   const b = e.target.closest('[data-pre]'); if (!b) return;
-  state.pre = b.dataset.pre; lastTitle = null; update();
-});
-$('#customIn').addEventListener('change', e => {
-  const v = Math.round(Number(e.target.value) / 100) * 100;
-  if (Number.isFinite(v) && v >= 10000 && v <= 1e15) { state.custom = v; e.target.value = v; lastTitle = null; update(); }
-  else { e.target.value = state.custom; toast('1万円から1,000兆円までの金額を入れてください（100円単位）'); }
+  state.pre = b.dataset.pre; update();
 });
 $('#shelf').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const it = ITEMS.find(x=>x.id===b.dataset.id), o = owned(), q = getQ(it.id), n = o[it.id]||0;
-  if (b.dataset.act === 'buy') { if (q*it.price <= TOTAL() - spent() && bought(it.id) + q <= it.cap) { o[it.id] = n + q; game().b[it.id] = bought(it.id) + q; } }
-  else if (b.dataset.act === 'sell') {
-    if (it.kind !== 'eat' && q <= n) {
-      const back = refund(it) * q, lost = it.price * q - back;
-      o[it.id] = n - q; if (!o[it.id]) delete o[it.id];
-      game().loss = (game().loss||0) + lost;
-      toast(`${yen(back)}戻りました（${yen(lost)}の損）`);
-    }
-  }
-  else { $('#q-'+it.id).value = Math.max(1, Math.min(it.cap - bought(it.id), Math.floor((TOTAL() - spent())/it.price))); }
+  if (b.dataset.act === 'buy') { if (q*it.price <= TOTAL() - spent() && n + q <= it.cap) o[it.id] = n + q; }
+  else if (b.dataset.act === 'sell') { if (q <= n) { o[it.id] = n - q; if (!o[it.id]) delete o[it.id]; toast(`${yen(it.price*q)}戻った`); } }
+  else { $('#q-'+it.id).value = Math.max(1, Math.min(it.cap - n, Math.floor((TOTAL() - spent())/it.price))); }
   update();
 });
 $('#shelf').addEventListener('input', update);
@@ -466,7 +558,7 @@ const dlg = $('#dlg');
 $('#reset').addEventListener('click', () => { dlg.hidden = false; $('#dlgNo').focus(); });
 $('#dlgNo').addEventListener('click', () => { dlg.hidden = true; });
 $('#dlgYes').addEventListener('click', () => {
-  state.games[gkey()] = {o:{}, b:{}, loss:0}; lastTitle = null; dlg.hidden = true; $('#fin').hidden = true;
+  state.games[gkey()] = {o:{}}; lastRem = null; dlg.hidden = true;
   for (const it of ITEMS) $('#q-'+it.id).value = 1;
   update(); window.scrollTo({top:0}); toast('最初の金額に戻しました');
 });
@@ -474,18 +566,18 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') dlg.hidden =
 
 const celebrate = () => {
   const box = $('#confetti'); box.innerHTML = '';
-  const cols = ['#d9a520','#ffffff','#ffd75e','#f4b6b8'];
-  for (let i = 0; i < 70; i++) {
-    const p = document.createElement('i');
-    p.style.left = Math.random()*100 + '%'; p.style.background = cols[i%4];
-    p.style.animationDuration = (2.2 + Math.random()*2.5) + 's'; p.style.animationDelay = (Math.random()*1.2) + 's';
-    box.appendChild(p);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cols = ['#d9a520','#ffffff','#ffd75e','#f4b6b8'];
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('i');
+      p.style.left = Math.random()*100 + '%'; p.style.background = cols[i%4];
+      p.style.animationDuration = (2 + Math.random()*2) + 's'; p.style.animationDelay = (Math.random()*0.8) + 's';
+      box.appendChild(p);
+    }
+    setTimeout(() => { box.innerHTML = ''; }, 5000);
   }
-  $('#finMsg').textContent = `${state.pre==='custom' ? '' : pre().label + 'の'}${yen(TOTAL())}を、1円残らず使い切りました。`;
-  $('#fin').hidden = false; $('#finClose').focus();
+  toast('1円残らず使い切った！');
 };
-$('#finClose').addEventListener('click', () => { $('#fin').hidden = true; });
-$('#finImg').addEventListener('click', () => { $('#fin').hidden = true; $('#mkimg').click(); });
 const pageUrl = () => /github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
 const iconImg = it => new Promise(res => {
   const sym = document.getElementById(it.icon); if (!sym) return res(null);
@@ -501,33 +593,37 @@ const makeImage = async () => {
   const D = '"Dela Gothic One","Hiragino Sans",sans-serif', B = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
   c.fillStyle = '#c8161d'; c.fillRect(0, 0, W, H);
   c.lineCap = 'round'; c.lineWidth = 8;
-  [['#d9a520',0],['#ffffff',18],['#d9a520',36]].forEach(([col,d]) => { c.strokeStyle = col; c.globalAlpha = col==='#ffffff' ? .8 : 1; c.beginPath(); c.moveTo(760, 70+d); c.bezierCurveTo(880, 70+d, 930, -10+d, 1020, 20+d); c.bezierCurveTo(1100, 45+d, 1150, 110+d, 1220, 90+d); c.stroke(); });
+  try {
+    const g = document.getElementById('goose').cloneNode(true); g.setAttribute('xmlns','http://www.w3.org/2000/svg'); g.setAttribute('width','320'); g.setAttribute('height','260');
+    g.querySelectorAll('.spark path').forEach(p => p.setAttribute('opacity','.9'));
+    const gi = await new Promise((ok, ng) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ng; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(g)); });
+    c.drawImage(gi, 950, 6, 210, 184);
+  } catch(e) {}
   c.globalAlpha = 1; c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
-  c.font = `30px ${D}`; c.fillText('そのお金、使い切れますか？', 60, 78);
+  c.font = `28px ${D}`; c.fillText('そのお金、使い切れ', 60, 70);
   c.fillStyle = '#ffd9d2'; c.font = `700 24px ${B}`;
-  c.fillText(fit(c, (state.pre==='custom' ? '自分で決めた金額 ' : pre().label + 'の資産 ') + yen(T), 680), 60, 118);
-  c.fillStyle = '#fff'; c.font = `68px ${D}`;
-  c.fillText(rem === 0 ? '完全制覇！' : `使えたのは ${pctText(p)}`, 60, 196);
-  c.fillStyle = '#ffe3dd'; c.font = `700 26px ${B}`;
-  const ttl = titleOf(rem);
-  c.font = `700 26px ${B}`; const tw = c.measureText(ttl).width + 32;
-  c.fillStyle = '#d9a520'; c.beginPath(); c.roundRect(60, 218, tw, 40, 10); c.fill();
-  c.fillStyle = '#3a2400'; c.fillText(ttl, 76, 247);
-  c.fillStyle = '#ffe3dd';
-  c.fillText(fit(c, rem === 0 ? `${yen(T)}を1円残らず使いました` : `残り ${yen(rem)}`, 1040 - tw), 80 + tw, 247);
-  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(40, 280, W-80, 300, 20); c.fill();
-  c.fillStyle = '#6b5753'; c.font = `700 22px ${B}`; c.fillText('私の買い物', 72, 320);
+  c.fillText(fit(c, `${pre().label}の資産 ${yen(T)}をもらったら`, 820), 60, 112);
+  c.fillStyle = '#fff'; c.font = `62px ${D}`; c.fillText('私ならこう使う', 60, 188);
+  const sp = spent(), left = T - sp, bx = 60, bw = W-120, by = 214, bh = 30;
+  c.save(); c.beginPath(); c.roundRect(bx, by, bw, bh, 8); c.clip();
+  c.fillStyle = LEFT.color; c.fillRect(bx, by, bw, bh);
+  c.fillStyle = '#ffd75e'; c.fillRect(bx, by, sp > 0 ? Math.max(sp/T*bw, 4) : 0, bh);
+  c.restore();
+  c.font = `700 21px ${B}`; c.fillStyle = '#fff';
+  c.fillText(`使った ${pctOf(sp,T)}　使い残し ${pctOf(left,T)}`, bx, by+62);
+  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(40, 300, W-80, 278, 20); c.fill();
+  c.fillStyle = '#6b5753'; c.font = `700 22px ${B}`; c.fillText('私の買い物', 72, 338);
   const top = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price).slice(0,3);
   const imgs = await Promise.all(top.map(iconImg));
   top.forEach((it, i) => {
-    const y = 344 + i*76;
-    c.fillStyle = '#fbf1ee'; c.beginPath(); c.roundRect(72, y, 64, 64, 12); c.fill();
-    if (imgs[i]) c.drawImage(imgs[i], 78, y+6, 52, 52);
-    c.fillStyle = '#1e1414'; c.font = `700 28px ${B}`; c.fillText(fit(c, it.name, 560), 158, y+42);
-    c.fillStyle = '#a50f16'; c.font = `30px ${D}`; c.textAlign = 'right'; c.fillText(fit(c, `${big(o[it.id])}${it.unit}`, 360), W-72, y+44); c.textAlign = 'left';
+    const y = 356 + i*72;
+    c.fillStyle = '#fbf1ee'; c.beginPath(); c.roundRect(72, y, 60, 60, 12); c.fill();
+    if (imgs[i]) c.drawImage(imgs[i], 78, y+6, 48, 48);
+    c.fillStyle = '#1e1414'; c.font = `700 27px ${B}`; c.fillText(fit(c, it.name, 600), 152, y+40);
+    c.fillStyle = '#a50f16'; c.font = `28px ${D}`; c.textAlign = 'right'; c.fillText(fit(c, `${big(o[it.id])}${it.unit}`, 330), W-72, y+42); c.textAlign = 'left';
   });
-  if (!top.length) { c.fillStyle = '#6b5753'; c.font = `700 28px ${B}`; c.fillText('まだ何も買っていません', 72, 450); }
-  c.fillStyle = '#fff'; c.font = `30px ${D}`; c.fillText('あなたなら何を買う？', 60, 632);
+  if (!top.length) { c.fillStyle = '#6b5753'; c.font = `700 28px ${B}`; c.fillText('まだ何も買っていない', 72, 450); }
+  c.fillStyle = '#fff'; c.font = `30px ${D}`; c.fillText('あなたならどう使う？', 60, 634);
   const u = pageUrl().replace(/^https?:\/\//, '');
   if (u) { c.font = `700 22px ${B}`; c.fillStyle = '#ffd9d2'; c.textAlign = 'right'; c.fillText(fit(c, u, 560), W-60, 630); c.textAlign = 'left'; }
   return cv;
@@ -557,17 +653,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') imgdlg.hidde
 const start = data => {
   let d = data && data.games ? data : null;
   if (!d) { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.games) d = v; } catch(e) {} }
-  if (d) state = {pre: PRESETS.some(p=>p.id===d.pre) ? d.pre : 'jp', custom: Number(d.custom) > 0 ? Number(d.custom) : 100000000, games: d.games || {}};
+  if (d) state = {pre: PRESETS.some(p=>p.id===d.pre) ? d.pre : 'jp', games: d.games || {}};
   for (const [gk, g] of Object.entries(state.games)) {
     if (!g || typeof g.o !== 'object') { delete state.games[gk]; continue; }
-    g.b = (g.b && typeof g.b === 'object') ? g.b : {};
     for (const k of Object.keys(g.o)) { const it = ITEMS.find(x=>x.id===k); if (!it || !(g.o[k] > 0)) delete g.o[k]; else g.o[k] = Math.min(Math.floor(g.o[k]), it.cap); }
-    for (const k of Object.keys(g.b)) { const it = ITEMS.find(x=>x.id===k); if (!it || !(g.b[k] > 0)) delete g.b[k]; else g.b[k] = Math.min(Math.floor(g.b[k]), it.cap); }
-    for (const k of Object.keys(g.o)) g.b[k] = Math.max(g.b[k]||0, g.o[k]);
-    g.loss = Number(g.loss) > 0 ? Number(g.loss) : 0;
   }
-  if (spent() > TOTAL()) state.games[gkey()] = {o:{}, b:{}, loss:0};
-  $('#customIn').value = state.custom;
+  if (spent() > TOTAL()) state.games[gkey()] = {o:{}};
   update();
 };
 window.claude?.hot?.snapshot?.(() => state);
