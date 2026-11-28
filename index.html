@@ -179,9 +179,9 @@ footer a{color:var(--sub)}
 <div class="wrap">
 <h1 class="disp" id="title">12兆7,000億円、使い切れますか？</h1>
 <p id="lead">日本でいちばんのお金持ちの資産を、まるごと預かったつもりで使ってみましょう。100円ショップから国家予算まで、買えるものは何でも買えます。</p>
-<p class="rules"><b>ルール</b>　商品ごとに上限があります。食べた・使ったお金は戻らず、形が残る物は売っても8割しか戻りません。ぴったり0円で「完全制覇」。</p>
+<p class="rules"><b>ルール</b>　商品ごとに買える数の上限があります（売っても枠は戻りません）。食べた・使ったお金は戻らず、形が残る物は売っても8割しか戻りません。ぴったり0円で「完全制覇」。</p>
 <div class="presets" id="presets" role="group" aria-label="遊ぶ金額"></div>
-<div class="custom" id="custom"><label for="customIn" class="disp" style="font-size:14px">金額（円）</label><input id="customIn" type="number" inputmode="numeric" min="10000" step="100" value="100000000"><span id="customFmt"></span></div>
+<div class="custom" id="custom"><label for="customIn" class="disp" style="font-size:14px">金額（円）</label><input id="customIn" type="number" inputmode="numeric" min="10000" step="100" value="300000000"><span id="customFmt"></span></div>
 </div>
 </header>
 
@@ -261,7 +261,7 @@ const PRESETS = [
   {id:'jp', label:'日本の長者番付1位', total:12700000000000, lead:'日本でいちばんのお金持ちの資産を、まるごと預かったつもりで使ってみましょう。100円ショップから国家予算まで、買えるものは何でも買えます。', share:'日本一のお金持ちの資産'},
   {id:'world', label:'世界の長者番付1位', total:132600000000000, lead:'世界でいちばんのお金持ちの資産です。日本の国家予算なら、およそ1年分にあたります。', share:'世界一のお金持ちの資産'},
   {id:'kuji', label:'宝くじ1等・前後賞', total:1000000000, lead:'年末ジャンボの1等・前後賞と同じ10億円。億円単位の目玉商品はひとつも買えないので、ぴったり0円にするのは実はいちばん難しい金額です。', share:'宝くじ1等・前後賞の'},
-  {id:'custom', label:'自分で決める', total:100000000, lead:'好きな金額で遊べます。自分の貯金や生涯年収を入れてみてください。', share:''}
+  {id:'custom', label:'自分で決める', total:100000000, lead:'好きな金額で遊べます。金額によっては、ぴったり0円にできないこともあります。', share:''}
 ];
 const S = (t,u) => ({t,u});
 const SRC = {
@@ -286,22 +286,19 @@ const SRC = {
   budget: S('秋田魁新報「過去最大122兆円予算成立」(2026年4月)。122兆3,092億円を365日で割った額','https://www.sakigake.jp/news/article/20260407CO0102/')
 };
 // [id, 名前, 価格, 単位, 絵, 色, 出典キー]
-// [id, 名前, 価格, 単位, 絵, 色, 出典キー, 上限, 上限の理由, 種類]  種類: eat=使ったら戻らない / thing=売ると8割 / cash=全額戻せる
+// [id, 名前, 価格, 単位, 絵, 色, 出典キー, 上限（買った数の合計）, 上限の理由, 種類]  種類: eat=使ったら戻らない / thing=売ると8割
 const ITEMS = [
- ['hyakkin','100円ショップの小物',100,'個','gift','#2c8a5a','-',10,'1回の買い物は10個まで','eat'],
+ ['hyakkin','100円ショップの小物',100,'個','gift','#2c8a5a','-',10,'合計10個まで','eat'],
  ['kuji1','年末ジャンボ宝くじ',300,'枚','ticket','#c8161d','-',10,'連番1セット（10枚）まで','eat'],
- ['gyudon','牛丼の並盛',500,'杯','bowl','#f5f0e6','',3,'1日3杯まで','eat'],
+ ['gyudon','牛丼の並盛',500,'杯','bowl','#f5f0e6','',3,'合計3杯まで','eat'],
  ['otoshidama','親戚の子どもへのお年玉',5000,'人分','envelope','#e05a8a','',30,'親戚の子どもは30人まで','eat'],
  ['furusato1','ふるさと納税（1万円の寄付）',10000,'口','gift','#c8161d','',100,'100口まで','eat'],
  ['shugi','結婚式のご祝儀',30000,'回','envelope','#c8161d','',30,'呼ばれる結婚式は30回まで','eat'],
  ['sushi','銀座の回らない寿司のおまかせ',40000,'人前','sushi','#e0574d','',30,'30人前まで','eat'],
  ['phone','最新スマホの最上位モデル',250000,'台','phone','#7d6bd6','',5,'5台まで','thing'],
- ['obifuu','1万円札の帯封（100万円の束）',1000000,'束','bills','#8f7d4d','-',100,'100束（1億円）まで','cash'],
- ['payoff','銀行の定期預金（ペイオフで守られる1,000万円）',10000000,'行分','bank','#1f5fae','payoff',20,'口座は20行まで','cash'],
- ['nisa','NISAの生涯投資枠を満額で',18000000,'人分','nisa','#2c8a5a','nisa',1,'1人1口座','cash'],
- ['rougo','老後に足りないと言われた2,000万円',20000000,'人分','coins','#d9a520','',1,'あなたの老後は1回','cash'],
+ ['rougo','老後の生活費（足りないと言われた2,000万円）',20000000,'人分','coins','#d9a520','',1,'あなたの老後は1回','eat'],
  ['space','宇宙旅行（数分間の無重力）',90000000,'回','rocket','#c8161d','',3,'3回まで','eat'],
- ['tokyo','東京23区の新築マンション',130000000,'戸','mansion','#8a9bb0','',10,'10戸まで','thing'],
+ ['tokyo','東京23区の新築マンション',133000000,'戸','mansion','#8a9bb0','',10,'10戸まで','thing'],
  ['h3','H3ロケットの打ち上げ',5000000000,'回','rocket','#1f5fae','h3',6,'打ち上げは年6機程度','eat'],
  ['n700s','新幹線N700Sを1編成（16両）',6000000000,'編成','train2','#1f5fae','n700s',40,'導入計画は40編成','thing'],
  ['baystars','プロ野球の球団（2011年の横浜の買収額）',9500000000,'球団','stadium','#1f5fae','baystars',12,'プロ野球は12球団','thing'],
@@ -316,13 +313,19 @@ const ITEMS = [
  ['kyushoku','全国の小中学生の給食1年分',510000000000,'年分','bowl','#f5f0e6','kyushoku',10,'10年分まで','eat'],
  ['azabudai','麻布台ヒルズまるごと',640000000000,'街','tower','#5a6a7e','azabu',1,'1つしかない','thing'],
  ['spacejet','国産ジェット旅客機の開発（スペースジェットに投じた額）',1000000000000,'機種','jet','#c8161d','spacejet',1,'1回きり','eat'],
- ['allotoshi','全国民に1万円ずつお年玉',10000*122690000,'回','envelope','#e05a8a','jinko',10,'10年分まで','eat'],
+ ['allotoshi','全国民に1万円ずつお年玉（1回で1億2,269万人分）',10000*122690000,'回','envelope','#e05a8a','jinko',10,'10回まで','eat'],
  ['jasm','熊本の半導体工場（第1工場）',1290000000000,'棟','fab','#1f5fae','jasm',1,'1つしかない','thing'],
  ['furusatoall','日本中のふるさと納税（2025年度の1年分）',1331430000000,'年分','gift','#c8161d','furusato',10,'10年分まで','eat']
 ].map(([id,name,price,unit,icon,c,src,cap,capNote,kind])=>({id,name,price,unit,icon,c,src,cap,capNote,kind})).sort((a,b)=>a.price-b.price);
-const refund = it => it.kind === 'cash' ? it.price : it.kind === 'thing' ? Math.floor(it.price * 0.8) : 0;
-const TITLES = [[0,'完全制覇'],[1e4,'伝説の浪費家'],[1e6,'使い切り職人'],[1e7,'あと一歩'],[1e8,'浪費家見習い'],[Infinity,'まだまだ富豪']];
-const titleOf = rem => TITLES.find(([lim])=> lim === 0 ? rem === 0 : rem < lim)[1];
+const refund = it => it.kind === 'thing' ? Math.floor(it.price * 0.8) : 0;
+// 称号は使用率で決める。使用率 = (T - 残り) / T。大きな金額でも誤差が出ないよう BigInt で比べる
+const TITLES = [[100000n,99999n,'伝説の浪費家'],[1000n,999n,'使い切り職人'],[100n,99n,'あと一歩'],[10n,9n,'浪費家見習い']];
+const titleOf = (rem, T = TOTAL()) => {
+  if (rem === 0) return '完全制覇';
+  const t = BigInt(T), u = t - BigInt(rem);
+  for (const [d, n, name] of TITLES) if (u * d >= t * n) return name;
+  return 'まだまだ富豪';
+};
 
 const $ = s => document.querySelector(s);
 const big = n => {
@@ -337,13 +340,14 @@ const big = n => {
 const yen = n => big(n) + '円';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let state = {pre:'jp', custom:100000000, games:{}};
-const KEY = 'tsukaikire-v3';
+let state = {pre:'jp', custom:300000000, games:{}};
+const KEY = 'tsukaikire-v4';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
 const pre = () => PRESETS.find(p=>p.id===state.pre) || PRESETS[0];
 const TOTAL = () => state.pre === 'custom' ? state.custom : pre().total;
 const gkey = () => state.pre === 'custom' ? 'custom:' + state.custom : state.pre;
-const game = () => (state.games[gkey()] ||= {o:{}, loss:0});
+const game = () => { const g = (state.games[gkey()] ||= {o:{}, b:{}, loss:0}); g.b ||= {}; return g; };
+const bought = id => game().b[id] || 0;
 const owned = () => game().o;
 const spent = () => { const o = owned(); return ITEMS.reduce((a,it)=>a + (o[it.id]||0)*it.price, 0) + (game().loss||0); };
 
@@ -358,9 +362,9 @@ $('#shelf').innerHTML = ITEMS.map(it => `
   <div class="top"><div class="ico" style="--c:${it.c}"><svg aria-hidden="true"><use href="#${it.icon}"/></svg></div>
   <div><div class="nm">${it.name}</div><div class="pr"><span class="tag">${it.src==='-'?'':it.src?`<a href="#src-${it.src}">出典</a>`:'目安'}</span>${yen(it.price)}</div></div></div>
   <div class="own" id="own-${it.id}"></div>
-  <div class="cap">上限 ${big(it.cap)}${it.unit}（${it.capNote}）<br>${it.kind==='eat'?'使ったお金は戻りません':it.kind==='thing'?'売ると8割だけ戻ります':'いつでも全額戻せます'}</div>
+  <div class="cap">上限 ${big(it.cap)}${it.unit}（${it.capNote}）<br>${it.kind==='eat'?'使ったお金は戻りません':'売ると8割だけ戻ります'}</div>
   <div class="ctl">
-    <button class="btn" type="button" data-act="sell" data-id="${it.id}"${it.kind==='eat'?' disabled':''}>${it.kind==='cash'?'戻す':'売る'}</button>
+    <button class="btn" type="button" data-act="sell" data-id="${it.id}"${it.kind==='eat'?' disabled':''}>売る</button>
     <input type="number" inputmode="numeric" min="1" step="1" value="1" id="q-${it.id}" aria-label="${it.name}の個数">
     <button class="btn buy" type="button" data-act="buy" data-id="${it.id}">買う</button>
     <button class="link max" type="button" data-act="max" data-id="${it.id}">買えるだけの数にする</button>
@@ -407,11 +411,13 @@ const update = () => {
     : '';
   for (const it of ITEMS) {
     const n = o[it.id]||0, q = getQ(it.id), card = $('#it-'+it.id);
-    $('#own-'+it.id).innerHTML = n ? `持っている数 <b>${big(n)}${it.unit}</b>（${yen(n*it.price)}）${n>=it.cap?'　<b>上限です</b>':''}` : (it.price > T ? 'この金額では買えません' : 'まだ持っていません');
+    const bt = bought(it.id);
+    $('#own-'+it.id).innerHTML = (n ? `持っている数 <b>${big(n)}${it.unit}</b>（${yen(n*it.price)}）` : (it.price > T ? 'この金額では買えません' : bt ? '今は持っていません' : 'まだ持っていません'))
+      + (bt ? `<br>買った合計 ${big(bt)}${it.unit}${bt>=it.cap?'　<b>上限です</b>':''}` : '');
     card.classList.toggle('has', n>0);
-    card.querySelector('[data-act=buy]').disabled = !q || q*it.price > rem || n + q > it.cap;
+    card.querySelector('[data-act=buy]').disabled = !q || q*it.price > rem || bt + q > it.cap;
     card.querySelector('[data-act=sell]').disabled = it.kind === 'eat' || !q || q > n;
-    card.querySelector('[data-act=max]').disabled = it.price > rem || n >= it.cap;
+    card.querySelector('[data-act=max]').disabled = it.price > rem || bt >= it.cap;
   }
   const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
   $('#memo').innerHTML = (rows.length || game().loss)
@@ -439,16 +445,16 @@ $('#customIn').addEventListener('change', e => {
 $('#shelf').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const it = ITEMS.find(x=>x.id===b.dataset.id), o = owned(), q = getQ(it.id), n = o[it.id]||0;
-  if (b.dataset.act === 'buy') { if (q*it.price <= TOTAL() - spent() && n + q <= it.cap) o[it.id] = n + q; }
+  if (b.dataset.act === 'buy') { if (q*it.price <= TOTAL() - spent() && bought(it.id) + q <= it.cap) { o[it.id] = n + q; game().b[it.id] = bought(it.id) + q; } }
   else if (b.dataset.act === 'sell') {
     if (it.kind !== 'eat' && q <= n) {
       const back = refund(it) * q, lost = it.price * q - back;
       o[it.id] = n - q; if (!o[it.id]) delete o[it.id];
       game().loss = (game().loss||0) + lost;
-      toast(lost ? `${yen(back)}戻りました（${yen(lost)}の損）` : `${yen(back)}を戻しました`);
+      toast(`${yen(back)}戻りました（${yen(lost)}の損）`);
     }
   }
-  else { $('#q-'+it.id).value = Math.max(1, Math.min(it.cap - n, Math.floor((TOTAL() - spent())/it.price))); }
+  else { $('#q-'+it.id).value = Math.max(1, Math.min(it.cap - bought(it.id), Math.floor((TOTAL() - spent())/it.price))); }
   update();
 });
 $('#shelf').addEventListener('input', update);
@@ -460,7 +466,7 @@ const dlg = $('#dlg');
 $('#reset').addEventListener('click', () => { dlg.hidden = false; $('#dlgNo').focus(); });
 $('#dlgNo').addEventListener('click', () => { dlg.hidden = true; });
 $('#dlgYes').addEventListener('click', () => {
-  state.games[gkey()] = {o:{}, loss:0}; lastTitle = null; dlg.hidden = true; $('#fin').hidden = true;
+  state.games[gkey()] = {o:{}, b:{}, loss:0}; lastTitle = null; dlg.hidden = true; $('#fin').hidden = true;
   for (const it of ITEMS) $('#q-'+it.id).value = 1;
   update(); window.scrollTo({top:0}); toast('最初の金額に戻しました');
 });
@@ -554,10 +560,13 @@ const start = data => {
   if (d) state = {pre: PRESETS.some(p=>p.id===d.pre) ? d.pre : 'jp', custom: Number(d.custom) > 0 ? Number(d.custom) : 100000000, games: d.games || {}};
   for (const [gk, g] of Object.entries(state.games)) {
     if (!g || typeof g.o !== 'object') { delete state.games[gk]; continue; }
+    g.b = (g.b && typeof g.b === 'object') ? g.b : {};
     for (const k of Object.keys(g.o)) { const it = ITEMS.find(x=>x.id===k); if (!it || !(g.o[k] > 0)) delete g.o[k]; else g.o[k] = Math.min(Math.floor(g.o[k]), it.cap); }
+    for (const k of Object.keys(g.b)) { const it = ITEMS.find(x=>x.id===k); if (!it || !(g.b[k] > 0)) delete g.b[k]; else g.b[k] = Math.min(Math.floor(g.b[k]), it.cap); }
+    for (const k of Object.keys(g.o)) g.b[k] = Math.max(g.b[k]||0, g.o[k]);
     g.loss = Number(g.loss) > 0 ? Number(g.loss) : 0;
   }
-  if (spent() > TOTAL()) state.games[gkey()] = {o:{}, loss:0};
+  if (spent() > TOTAL()) state.games[gkey()] = {o:{}, b:{}, loss:0};
   $('#customIn').value = state.custom;
   update();
 };
