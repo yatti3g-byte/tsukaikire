@@ -11,10 +11,10 @@
 /* VOICE occasion: 年末の祝儀袋のような、にぎやかで品のある買い物ゲーム
    IDEA 紅白の祝儀袋と金の水引。残高は熨斗に書いた大きな墨文字
    PICTURE 商品の棚そのもの。100円ショップから国家予算まで、自作SVGの絵が並ぶ
-   COLOUR 紅 #c8161d の帯、白い紙、金 #d9a520 の進み具合、夜は深い臙脂
+   COLOUR 漆のような焦げ茶 #251a0b の帯に金 #ffd23f の文字（金屏風）、白い紙と焦げ茶のボタン。夜は炭色の紙に金のボタン
    TYPE Dela Gothic One（数字・見出し）+ Zen Kaku Gothic New（本文）
    LAYOUT 紅の帯に題と金額の選択、固定の残高バー、商品の棚、買い物メモ。スマホは1〜2列 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0a);--ink:light-dark(#1e1414,#f6ece8);--sub:light-dark(#6b5753,#c4aea8);--card:light-dark(#ffffff,#24130f);--line:light-dark(#ecdcd7,#3d2621);--red:#c8161d;--redd:light-dark(#a50f16,#ef5a5f);--gold:#d9a520;--tint:light-dark(#fbf1ee,#2e1913)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13120f);--ink:light-dark(#22190a,#f5f0e4);--sub:light-dark(#6b5a3a,#b9ae95);--card:light-dark(#ffffff,#1e1c17);--line:light-dark(#efe4c8,#38321f);--band:#251a0b;--onband:#fff3cf;--onband2:#d9c48f;--bandgold:#ffd23f;--redd:light-dark(#8a5a00,#ffd257);--btn:light-dark(#2b1d00,#ffd23f);--btnink:light-dark(#ffd75e,#2b1d00);--bar:light-dark(#2b1d00,#ffd23f);--gold:#c98f00;--tint:light-dark(#fff6d8,#2a2617);--left:light-dark(#e6dcc4,#4a4433)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ button,input{font:inherit;color:inherit}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .disp{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;letter-spacing:-.01em}
-header{background:var(--red);color:#fff;padding-top:26px;padding-bottom:16px;position:relative;overflow:hidden}
+header{background:var(--band);color:var(--onband);padding-top:26px;padding-bottom:16px;position:relative;overflow:hidden}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,28vw,330px);gap:8px 28px;align-items:center;position:relative}
 .goose{width:100%;height:auto;display:block;margin-bottom:-6px}
 .goose .spark path{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
@@ -32,27 +32,27 @@ header{background:var(--red);color:#fff;padding-top:26px;padding-bottom:16px;pos
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
 
 @media(prefers-reduced-motion:reduce){.goose .spark path{animation:none;opacity:.9}}
-h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0;text-wrap:balance;position:relative}
-header p{margin:8px 0 14px;max-width:44em;position:relative;color:#ffe9e4}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0;text-wrap:balance;position:relative;color:var(--bandgold)}
+header p{margin:8px 0 14px;max-width:44em;position:relative;color:var(--onband)}
 .presets{display:flex;flex-wrap:wrap;gap:8px;position:relative}
-.presrc{margin:8px 0 0!important;font-size:13px;color:#ffd9d2!important;position:relative}
-.presrc a{color:#fff}
+.presrc{margin:8px 0 0!important;font-size:13px;color:var(--onband2)!important;position:relative}
+.presrc a{color:var(--onband)}
 .nw{white-space:nowrap;display:inline-block}
-.pre{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;text-align:left;line-height:1.25}
-.pre small{display:block;font-size:13px;color:#ffd9d2}
-.pre[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
-.pre[aria-pressed=true] small{color:#8e0c12}
-.pre:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.bar{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding-top:10px;padding-bottom:12px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.pre{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid rgba(255,210,63,.55);background:transparent;color:var(--onband);cursor:pointer;text-align:left;line-height:1.25}
+.pre small{display:block;font-size:13px;color:var(--onband2)}
+.pre[aria-pressed=true]{background:var(--bandgold);color:#2b1d00;border-color:var(--bandgold)}
+.pre[aria-pressed=true] small{color:#5c4300}
+.pre:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--band);color:var(--onband);padding-top:10px;padding-bottom:12px;box-shadow:0 2px 0 rgba(255,210,63,.55)}
 .bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:end}
-.rem small{display:block;font-size:13px;color:#ffd9d2}
-.rem .num{font-size:clamp(24px,5.4vw,48px);line-height:1.05;overflow-wrap:anywhere}
-.used{text-align:right;font-size:14px;color:#ffe3dd;white-space:nowrap}
-.used b{font-size:18px;color:#fff}
-.meter{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(255,255,255,.22);overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--gold);border-radius:5px;transition:width .5s ease}
-.say{grid-column:1/-1;font-size:14px;color:#fff;display:flex;flex-wrap:wrap;gap:2px 16px}
-.say>span:last-child{color:#ffd9d2}
+.rem small{display:block;font-size:13px;color:var(--onband2)}
+.rem .num{font-size:clamp(24px,5.4vw,48px);line-height:1.05;overflow-wrap:anywhere;color:var(--bandgold)}
+.used{text-align:right;font-size:14px;color:var(--onband2);white-space:nowrap}
+.used b{font-size:18px;color:var(--bandgold)}
+.meter{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--bandgold);border-radius:5px;transition:width .5s ease}
+.say{grid-column:1/-1;font-size:14px;color:var(--onband);display:flex;flex-wrap:wrap;gap:2px 16px}
+.say>span:last-child{color:var(--onband2)}
 .say .titlebadge{color:#3a2400}
 
 main{padding-top:28px;padding-bottom:40px}
@@ -74,7 +74,7 @@ main{padding-top:28px;padding-bottom:40px}
 .item .ctl{margin-top:auto}
 .item .own,.item .cap{align-self:stretch}
 .own:empty{display:none}
-.rules{margin:0 0 14px;font-size:14px;color:#fff;background:rgba(0,0,0,.14);border-radius:10px;padding:8px 12px;max-width:44em;position:relative}
+.rules{margin:0 0 14px;font-size:14px;color:var(--onband);background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;max-width:44em;position:relative}
 .titlebadge{display:inline-block;white-space:nowrap;background:var(--gold);color:#3a2400;font-weight:700;border-radius:8px;padding:0 10px;margin-right:8px}
 .ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center}
 .btn.mx{min-width:0;padding:0 10px;font-size:14px;color:var(--redd)}
@@ -82,8 +82,10 @@ main{padding-top:28px;padding-bottom:40px}
 .ctl input{min-width:64px}
 .ctl input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
 .btn{height:44px;min-width:56px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
-.btn.buy{background:var(--red);border-color:var(--red);color:#fff}
+.btn.buy{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 .btn:disabled{opacity:.35;cursor:not-allowed}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:disabled{opacity:.5}}
+:root[data-theme=dark] .btn:disabled{opacity:.5}
 .btn:not(:disabled):hover{filter:brightness(1.08)}
 .btn:focus-visible,.ctl input:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .max{grid-column:1/-1;justify-self:end;font-size:13px}
@@ -93,7 +95,7 @@ main{padding-top:28px;padding-bottom:40px}
 .note{background:var(--tint);border-radius:14px;padding:20px 22px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 54px}
 h2{font-size:26px;line-height:1.1;margin:0 0 14px}
 .note ul{list-style:none;margin:0;padding:0}
-.mix{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#cbbcb6;margin:0 0 10px}
+.mix{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--left);margin:0 0 10px}
 .mix i{display:block;height:100%}
 .note .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px;font-size:14px}
 .note .legend li{display:flex;align-items:center;gap:6px;line-height:1.5}
@@ -244,10 +246,12 @@ h2{font-size:22px}
 </div>
 <svg class="goose" id="goose" viewBox="0 0 320 280" role="img" aria-label="金の卵を抱えたガチョウ">
 <defs>
-<radialGradient id="gEgg" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff7c9"/><stop offset=".45" stop-color="#f6c832"/><stop offset="1" stop-color="#b07a0c"/></radialGradient>
+<radialGradient id="gEgg" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#f0a818"/><stop offset="1" stop-color="#9a5a00"/></radialGradient>
+<radialGradient id="gHalo"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset=".65" stop-color="#ffd23f" stop-opacity=".12"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
 <radialGradient id="gBody" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#faf6f0"/><stop offset="1" stop-color="#e6dccd"/></radialGradient>
 </defs>
-<ellipse cx="160" cy="264" rx="118" ry="11" fill="#5a0a0e" opacity=".3"/>
+<circle cx="160" cy="150" r="128" fill="url(#gHalo)"/>
+<ellipse cx="160" cy="264" rx="118" ry="11" fill="#000" opacity=".35"/>
 <g fill="#f7a03a"><path d="M118 246 l-16 14 h14 l6 -6 6 6 h14 l-14 -14 z"/><path d="M190 246 l-16 14 h14 l6 -6 6 6 h14 l-14 -14 z"/></g>
 <path d="M238 176 Q276 160 280 132 Q296 160 270 196 Z" fill="#ede4d7"/>
 <path d="M134 170 Q128 126 136 96 L184 96 Q192 126 186 170 Z" fill="#f6f1ea"/>
@@ -259,12 +263,12 @@ h2{font-size:22px}
 <ellipse cx="126" cy="100" rx="10" ry="6" fill="#ff9aa6" opacity=".65"/><ellipse cx="194" cy="100" rx="10" ry="6" fill="#ff9aa6" opacity=".65"/>
 <path d="M138 96 Q160 86 182 96 Q182 110 160 112 Q138 110 138 96 Z" fill="#f7a03a"/>
 <path d="M142 102 Q160 108 178 102" stroke="#d27716" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<g stroke="#b07a0c" stroke-width="1.5"><ellipse cx="78" cy="238" rx="17" ry="21" fill="url(#gEgg)"/><ellipse cx="248" cy="240" rx="16" ry="20" fill="url(#gEgg)"/><ellipse cx="268" cy="250" rx="11" ry="14" fill="url(#gEgg)"/></g>
-<ellipse cx="160" cy="206" rx="32" ry="40" fill="url(#gEgg)" stroke="#b07a0c" stroke-width="1.5"/>
+<g stroke="#8a5200" stroke-width="1.5"><ellipse cx="78" cy="238" rx="17" ry="21" fill="url(#gEgg)"/><ellipse cx="248" cy="240" rx="16" ry="20" fill="url(#gEgg)"/><ellipse cx="268" cy="250" rx="11" ry="14" fill="url(#gEgg)"/></g>
+<ellipse cx="160" cy="206" rx="32" ry="40" fill="url(#gEgg)" stroke="#8a5200" stroke-width="1.5"/>
 <ellipse cx="149" cy="190" rx="8" ry="13" fill="#fff" opacity=".55"/>
 <path d="M88 196 Q90 166 120 162 Q140 172 138 210 Q120 218 102 214 Z" fill="#f3ece2" stroke="#e2d6c6" stroke-width="2"/>
 <path d="M232 196 Q230 166 200 162 Q180 172 182 210 Q200 218 218 214 Z" fill="#f3ece2" stroke="#e2d6c6" stroke-width="2"/>
-<g fill="#fff6c2" class="spark"><path d="M50 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M280 84 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M226 140 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
+<g fill="#ffd23f" class="spark"><path d="M50 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M280 84 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M226 140 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
 </svg>
 </div>
 <p class="rules"><b>ルール</b>　何をいくつ買ってもいい（商品ごとに上限はある）。売れば全額戻るので、何度でも考え直せる。使い残しも、あなたの使い方のうち。</p>
@@ -483,8 +487,8 @@ let lastRem = null;
 
 const renderMix = () => {
   const T = TOTAL(), s = spent(), left = T - s;
-  $('#mix').innerHTML = `<i style="width:${s>0?Math.max(s/T*100,0.6):0}%;background:#c8161d"></i>`;
-  $('#legend').innerHTML = `<li><span class="sw" style="background:#c8161d"></span>使った<b>${pctOf(s,T)}</b></li><li><span class="sw" style="background:${LEFT.color}"></span>使い残し<b>${pctOf(left,T)}</b></li>`;
+  $('#mix').innerHTML = `<i style="width:${s>0?Math.max(s/T*100,0.6):0}%;background:var(--bar)"></i>`;
+  $('#legend').innerHTML = `<li><span class="sw" style="background:var(--bar)"></span>使った<b>${pctOf(s,T)}</b></li><li><span class="sw" style="background:var(--left)"></span>使い残し<b>${pctOf(left,T)}</b></li>`;
 };
 const LEFT = {color:'#cbbcb6'};
 
@@ -567,7 +571,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') dlg.hidden =
 const celebrate = () => {
   const box = $('#confetti'); box.innerHTML = '';
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const cols = ['#d9a520','#ffffff','#ffd75e','#f4b6b8'];
+    const cols = ['#c98f00','#ffffff','#ffd23f','#2b1d00'];
     for (let i = 0; i < 50; i++) {
       const p = document.createElement('i');
       p.style.left = Math.random()*100 + '%'; p.style.background = cols[i%4];
@@ -591,7 +595,7 @@ const makeImage = async () => {
   const W = 1200, H = 675, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'), o = owned(), T = TOTAL(), s = spent(), rem = T - s, p = s/T*100;
   const D = '"Dela Gothic One","Hiragino Sans",sans-serif', B = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
-  c.fillStyle = '#c8161d'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#251a0b'; c.fillRect(0, 0, W, H);
   c.lineCap = 'round'; c.lineWidth = 8;
   try {
     const g = document.getElementById('goose').cloneNode(true); g.setAttribute('xmlns','http://www.w3.org/2000/svg'); g.setAttribute('width','320'); g.setAttribute('height','260');
@@ -599,33 +603,33 @@ const makeImage = async () => {
     const gi = await new Promise((ok, ng) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ng; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(g)); });
     c.drawImage(gi, 950, 6, 210, 184);
   } catch(e) {}
-  c.globalAlpha = 1; c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
+  c.globalAlpha = 1; c.fillStyle = '#fff3cf'; c.textBaseline = 'alphabetic';
   c.font = `28px ${D}`; c.fillText('そのお金、使い切れ', 60, 70);
-  c.fillStyle = '#ffd9d2'; c.font = `700 24px ${B}`;
+  c.fillStyle = '#d9c48f'; c.font = `700 24px ${B}`;
   c.fillText(fit(c, `${pre().label}の資産 ${yen(T)}をもらったら`, 820), 60, 112);
-  c.fillStyle = '#fff'; c.font = `62px ${D}`; c.fillText('私ならこう使う', 60, 188);
+  c.fillStyle = '#ffd23f'; c.font = `62px ${D}`; c.fillText('私ならこう使う', 60, 188);
   const sp = spent(), left = T - sp, bx = 60, bw = W-120, by = 214, bh = 30;
   c.save(); c.beginPath(); c.roundRect(bx, by, bw, bh, 8); c.clip();
-  c.fillStyle = LEFT.color; c.fillRect(bx, by, bw, bh);
-  c.fillStyle = '#ffd75e'; c.fillRect(bx, by, sp > 0 ? Math.max(sp/T*bw, 4) : 0, bh);
+  c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(bx, by, bw, bh);
+  c.fillStyle = '#ffd23f'; c.fillRect(bx, by, sp > 0 ? Math.max(sp/T*bw, 4) : 0, bh);
   c.restore();
-  c.font = `700 21px ${B}`; c.fillStyle = '#fff';
+  c.font = `700 21px ${B}`; c.fillStyle = '#fff3cf';
   c.fillText(`使った ${pctOf(sp,T)}　使い残し ${pctOf(left,T)}`, bx, by+62);
   c.fillStyle = '#fff'; c.beginPath(); c.roundRect(40, 300, W-80, 278, 20); c.fill();
-  c.fillStyle = '#6b5753'; c.font = `700 22px ${B}`; c.fillText('私の買い物', 72, 338);
+  c.fillStyle = '#6b5a3a'; c.font = `700 22px ${B}`; c.fillText('私の買い物', 72, 338);
   const top = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price).slice(0,3);
   const imgs = await Promise.all(top.map(iconImg));
   top.forEach((it, i) => {
     const y = 356 + i*72;
-    c.fillStyle = '#fbf1ee'; c.beginPath(); c.roundRect(72, y, 60, 60, 12); c.fill();
+    c.fillStyle = '#fff6d8'; c.beginPath(); c.roundRect(72, y, 60, 60, 12); c.fill();
     if (imgs[i]) c.drawImage(imgs[i], 78, y+6, 48, 48);
-    c.fillStyle = '#1e1414'; c.font = `700 27px ${B}`; c.fillText(fit(c, it.name, 600), 152, y+40);
-    c.fillStyle = '#a50f16'; c.font = `28px ${D}`; c.textAlign = 'right'; c.fillText(fit(c, `${big(o[it.id])}${it.unit}`, 330), W-72, y+42); c.textAlign = 'left';
+    c.fillStyle = '#22190a'; c.font = `700 27px ${B}`; c.fillText(fit(c, it.name, 600), 152, y+40);
+    c.fillStyle = '#8a5a00'; c.font = `28px ${D}`; c.textAlign = 'right'; c.fillText(fit(c, `${big(o[it.id])}${it.unit}`, 330), W-72, y+42); c.textAlign = 'left';
   });
-  if (!top.length) { c.fillStyle = '#6b5753'; c.font = `700 28px ${B}`; c.fillText('まだ何も買っていない', 72, 450); }
-  c.fillStyle = '#fff'; c.font = `30px ${D}`; c.fillText('あなたならどう使う？', 60, 634);
+  if (!top.length) { c.fillStyle = '#6b5a3a'; c.font = `700 28px ${B}`; c.fillText('まだ何も買っていない', 72, 450); }
+  c.fillStyle = '#ffd23f'; c.font = `30px ${D}`; c.fillText('あなたならどう使う？', 60, 634);
   const u = pageUrl().replace(/^https?:\/\//, '');
-  if (u) { c.font = `700 22px ${B}`; c.fillStyle = '#ffd9d2'; c.textAlign = 'right'; c.fillText(fit(c, u, 560), W-60, 630); c.textAlign = 'left'; }
+  if (u) { c.font = `700 22px ${B}`; c.fillStyle = '#d9c48f'; c.textAlign = 'right'; c.fillText(fit(c, u, 560), W-60, 630); c.textAlign = 'left'; }
   return cv;
 };
 const imgdlg = $('#imgdlg'); let imgBlob = null, imgUrl = null;
