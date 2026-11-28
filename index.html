@@ -58,7 +58,10 @@ header p{margin:8px 0 14px;max-width:44em;position:relative;color:var(--onband)}
 .pre:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .bar{position:sticky;top:0;z-index:5;background:var(--band);color:var(--onband);padding-top:10px;padding-bottom:12px;box-shadow:0 2px 0 rgba(217,184,108,.55)}
 .bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 20px;align-items:end}
-.btn.barclear{grid-row:1;grid-column:3;align-self:center;height:36px;min-width:0;padding:0 12px;font-size:13px;background:transparent;color:var(--bandgold);border:1.5px solid rgba(217,184,108,.6)}
+.barbtns{grid-row:1;grid-column:3;align-self:center;display:flex;gap:8px}
+.btn.barshare{height:36px;min-width:0;padding:0 16px;font-size:14px;background:var(--bandgold);color:#153F35;border:0}
+.btn.barshare:disabled{display:none}
+.btn.barclear{height:36px;min-width:0;padding:0 12px;font-size:13px;background:transparent;color:var(--bandgold);border:1.5px solid rgba(217,184,108,.6)}
 .btn.barclear:disabled{display:none}
 .rem small{display:block;font-size:13px;color:var(--onband2)}
 .rem .num{font-size:clamp(24px,5.4vw,48px);line-height:1.05;overflow-wrap:anywhere;color:var(--bandgold)}
@@ -154,8 +157,16 @@ h2{font-size:26px;line-height:1.1;margin:0 0 14px}
 .note #memo .empty{color:#6e6a5e}
 .imgscroll{max-height:62vh;overflow:auto;border-radius:8px;margin:8px 0;background:#153F35}
 .imgscroll img{margin:0!important}
+.share{background:var(--band);color:var(--onband);border-radius:16px;padding:22px 20px 18px}
+.share h2{color:var(--bandgold)}
 .share p{margin:0 0 12px}
-.share .done{font-size:22px;color:var(--redd)}
+.share .stext{background:rgba(255,255,255,.08);color:var(--onband)}
+.share .btn{background:transparent;color:var(--onband);border:1.5px solid rgba(244,241,232,.45)}
+.share .btn:disabled{opacity:.45}
+.share #xpost{width:100%;height:56px;font-size:18px;background:var(--bandgold);color:#153F35;border:0;margin-bottom:4px}
+.share .hint,.share .xhint{color:var(--onband2)}
+.share .link{color:var(--bandgold)}
+.share .done{font-size:22px;color:var(--bandgold)}
 .stext{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
@@ -198,7 +209,7 @@ header p{font-size:14px;line-height:1.55;margin:6px 0 10px}
 .pre{padding:5px 10px;font-size:14px;min-height:44px}
 .bar{padding-top:8px;padding-bottom:8px}
 .bar .wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'rem clr' 'meter meter' 'say used';gap:4px 10px;align-items:center}
-.rem{grid-area:rem}.meter{grid-area:meter}.say{grid-area:say}.used{grid-area:used}.btn.barclear{grid-area:clr;height:32px}
+.rem{grid-area:rem}.meter{grid-area:meter}.say{grid-area:say}.used{grid-area:used}.barbtns{grid-area:clr}.btn.barclear,.btn.barshare{height:32px}.btn.barclear{display:none}
 .used br{display:none}
 .ulab{display:none}
 .used #pct::before{content:'使った割合 '}
@@ -341,7 +352,7 @@ h2{font-size:22px}
 <div class="rem"><small>残り</small><div class="num disp" id="rem" aria-live="polite"></div></div>
 <div class="used"><span class="ulab">使った額 <b id="used">0円</b></span><br><span id="pct">0%</span></div>
 <div class="meter" aria-hidden="true"><i id="meter"></i></div>
-<button class="btn barclear" id="clearBar" type="button">やり直す</button>
+<div class="barbtns"><button class="btn barclear" id="clearBar" type="button">やり直す</button><button class="btn barshare" id="shareBar" type="button">シェア</button></div>
 <div class="say"><span id="say"></span><span id="scale"></span></div>
 </div>
 </div>
@@ -636,7 +647,7 @@ const update = () => {
   renderMix();
   const kinds = ITEMS.filter(it=>o[it.id]).length;
   $('#owncount').textContent = kinds ? `買った物 ${kinds}種類・${yen(s)}` : 'まだ何も買っていない';
-  $('#clearTop').disabled = $('#reset').disabled = $('#clearBar').disabled = kinds === 0;
+  $('#clearTop').disabled = $('#reset').disabled = $('#clearBar').disabled = $('#shareBar').disabled = kinds === 0;
   const kuji = rem / 1e9;
   $('#scale').textContent = rem >= 500
     ? `残りで牛丼が${big(Math.floor(rem/500))}杯（でも365杯まで）。` + (kuji >= 1 ? `宝くじ1等・前後賞なら${big(Math.floor(kuji))}回分。` : '')
@@ -700,6 +711,7 @@ const openClear = () => { $('#dlgMsg').textContent = `買った物をすべて�
 $('#reset').addEventListener('click', openClear);
 $('#clearTop').addEventListener('click', openClear);
 $('#clearBar').addEventListener('click', openClear);
+$('#shareBar').addEventListener('click', () => $('#xpost').click());
 $('#dlgNo').addEventListener('click', () => { dlg.hidden = true; });
 $('#dlgYes').addEventListener('click', () => {
   state.games[gkey()] = {o:{}}; lastRem = null; dlg.hidden = true;
