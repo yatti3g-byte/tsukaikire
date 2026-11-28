@@ -22,4 +22,4 @@ GitHub Pages で開いたときだけ、Xへの投稿とコピーの文章にペ
 
 - 資産額の出典：[Forbes JAPAN「日本長者番付2026」](https://forbesjapan.com/feat/japanrich/)（2026年6月発表、首位12兆7,000億円）と[「フォーブス世界長者番付トップ200、2026年版」](https://forbesjapan.com/articles/detail/93525)（2026年3月1日時点、首位8,390億ドル＝約132兆6,000億円）。株価で毎日変わります。
 - 名前の出てくる人物・企業・宝くじの発売元とは関係ありません。
-- 元ネタは neal.fun の「Spend Bill Gates' Money」です。コード、文章、イラストはすべてオリジナルです。
+- [neal.fun の「Spend Bill Gates' Money」](https://neal.fun/spend/)（Neal Agarwal）に影響を受けて作りました。商品・文章・イラスト・デザインはすべてオリジナルです。
