@@ -110,6 +110,21 @@ h2{font-size:26px;line-height:1.1;margin:0 0 14px}
 .note li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .note .tot{border-top:2px solid var(--ink);margin-top:6px;font-weight:700}
 .empty{color:var(--sub)}
+.vs{border:2px solid var(--gold);background:var(--tint);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.vs[hidden]{display:none}
+.vs h3{margin:0 0 4px;font-size:17px}
+.vs p{margin:0 0 10px;font-size:14px;line-height:1.6}
+.vs .row{margin-top:0}
+.vs p{margin-bottom:4px}
+.vsl{display:flex;flex-wrap:wrap;gap:0 18px}
+.vsl .link{font-size:14px;padding:4px 0}
+.vsmark{color:var(--redd);font-weight:700}
+.fly{position:fixed;z-index:30;pointer-events:none;font-family:"Dela Gothic One",sans-serif;font-size:18px;color:var(--redd);text-shadow:0 1px 0 var(--card);animation:fly .9s ease-out forwards}
+.btn.clear{white-space:nowrap;flex:none}
+@keyframes fly{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-48px)}}
+.rem .num.bump{animation:bump .35s ease-out}
+@keyframes bump{40%{transform:scale(1.05);color:#fff}}
+@media(prefers-reduced-motion:reduce){.fly,.rem .num.bump{animation:none;opacity:0}}
 .note #memo{background:#fff;color:#26332D;border-radius:6px;padding:14px 18px 20px;box-shadow:0 1px 0 var(--line);margin:0}
 .note #memo li{line-height:1.45;padding:8px 0;align-items:start}
 .note #memo li.ri{display:block}
@@ -164,6 +179,7 @@ footer a{color:var(--sub)}
 header{padding-top:16px;padding-bottom:12px}
 h1{font-size:25px;line-height:1.15}
 header p{font-size:14px;line-height:1.55;margin:6px 0 10px}
+.presrc{display:none}
 .rules{font-size:13px;padding:6px 10px;margin-bottom:10px}
 .presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pre{padding:5px 10px;font-size:14px;min-height:44px}
@@ -257,6 +273,14 @@ h2{font-size:22px}
 <symbol id="glasses" viewBox="0 0 48 48"><path d="M4 22h40" stroke="#26282c" stroke-width="3"/><rect x="6" y="18" width="15" height="12" rx="5" fill="#bfe3ee" stroke="#26282c" stroke-width="3"/><rect x="27" y="18" width="15" height="12" rx="5" fill="#bfe3ee" stroke="#26282c" stroke-width="3"/><path d="M21 22h6" stroke="#26282c" stroke-width="3"/><path d="M10 22l6 4" stroke="var(--c)" stroke-width="2"/></symbol>
 <symbol id="fold" viewBox="0 0 48 48"><rect x="6" y="8" width="18" height="32" rx="3" fill="#26282c"/><rect x="24" y="8" width="18" height="32" rx="3" fill="#33363c"/><rect x="8" y="11" width="15" height="26" fill="var(--c)"/><rect x="25" y="11" width="15" height="26" fill="var(--c)" opacity=".8"/><path d="M24 8v32" stroke="#888" stroke-width="1.5"/></symbol>
 <symbol id="patch" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="4" y="16" width="40" height="16" rx="8" fill="#f2d3b3" stroke="#d9a878"/><rect x="16" y="16" width="16" height="16" fill="var(--c)"/><g fill="#fff" opacity=".8"><circle cx="20" cy="21" r="1.2"/><circle cx="28" cy="21" r="1.2"/><circle cx="20" cy="27" r="1.2"/><circle cx="28" cy="27" r="1.2"/></g></g></symbol>
+<symbol id="burger" viewBox="0 0 48 48"><path d="M8 20c0-9 8-13 16-13s16 4 16 13z" fill="#d9952f"/><g fill="#fff3d6"><ellipse cx="17" cy="13" rx="1.4" ry=".8"/><ellipse cx="24" cy="11" rx="1.4" ry=".8"/><ellipse cx="31" cy="13" rx="1.4" ry=".8"/><ellipse cx="21" cy="16" rx="1.4" ry=".8"/><ellipse cx="28" cy="16" rx="1.4" ry=".8"/></g><path d="M7 21h34l-3 3H10z" fill="#6cbf3f"/><rect x="7" y="23" width="34" height="5" rx="2.5" fill="#6b3a1e"/><path d="M7 28h34l-2 3H9z" fill="#f2c94c"/><rect x="7" y="30" width="34" height="5" rx="2.5" fill="#6b3a1e"/><path d="M8 36h32c0 4-4 6-8 6H16c-4 0-8-2-8-6z" fill="#d9952f"/></symbol>
+<symbol id="sedan" viewBox="0 0 48 48"><path d="M2 31v-5l6-2 7-7h17l7 7 6 2v5z" fill="var(--c)"/><path d="M17 18h7v6H11zM27 18h4l6 6H27z" fill="#9fb3c4"/><path d="M2 27h44" stroke="var(--gold)" stroke-width="1"/><circle cx="12" cy="32" r="5" fill="#111"/><circle cx="36" cy="32" r="5" fill="#111"/><circle cx="12" cy="32" r="2.2" fill="#c9c9c9"/><circle cx="36" cy="32" r="2.2" fill="#c9c9c9"/><circle cx="44" cy="26" r="1.2" fill="var(--gold)"/></symbol>
+<symbol id="soccer" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#222" stroke-width="2"/><path d="M24 16l7 5-3 8h-8l-3-8z" fill="#222"/><path d="M24 7v9M31 21l9-3M28 29l5 8M20 29l-5 8M17 21l-9-3" stroke="#222" stroke-width="2"/></symbol>
+<symbol id="basket" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#e8742a" stroke="#7a3410" stroke-width="2"/><path d="M7 24h34M24 7v34M12 12c6 6 6 18 0 24M36 12c-6 6-6 18 0 24" stroke="#7a3410" stroke-width="2" fill="none"/></symbol>
+<symbol id="volley" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#1f5fae" stroke-width="2"/><path d="M24 7c-2 8 2 14 10 17M41 26c-8-3-14 0-17 8M10 34c6-4 8-12 3-20" fill="none" stroke="#1f5fae" stroke-width="2.5"/><path d="M24 24c-4-6-4-12 0-17M24 24c6 1 11 5 14 11M24 24c-3 6-8 9-14 10" fill="none" stroke="#f2c94c" stroke-width="2.5"/></symbol>
+<symbol id="villa" viewBox="0 0 48 48"><path d="M2 42c8-3 14 2 22 0s14-3 22 0v4H2z" fill="#5aa9d6"/><path d="M10 26l12-8 12 8z" fill="var(--c)"/><rect x="12" y="26" width="20" height="13" fill="#fbf6ec"/><rect x="19" y="31" width="6" height="8" fill="#6b4a33"/><rect x="14" y="29" width="4" height="4" fill="#bcd9ec"/><rect x="27" y="29" width="4" height="4" fill="#bcd9ec"/><path d="M39 40c0-10 1-18-1-24" stroke="#8a5a2b" stroke-width="2.5" fill="none"/><path d="M38 16c-6-4-10-2-12 1 4-1 8 0 12-1zM38 16c4-6 9-5 10-2-3 0-7 0-10 2zM38 16c-1-5 2-9 5-9-1 3-3 6-5 9zM38 16c-5 1-8 5-8 8 2-3 5-6 8-8z" fill="#3f9a4a"/></symbol>
+<symbol id="tv" viewBox="0 0 48 48"><path d="M17 6l7 7 7-7" stroke="#555" stroke-width="2" fill="none"/><rect x="4" y="13" width="40" height="26" rx="4" fill="#2a2a2e"/><rect x="8" y="17" width="32" height="18" rx="2" fill="var(--c)"/><circle cx="24" cy="26" r="4" fill="#fff" opacity=".85"/><path d="M14 42h20" stroke="#555" stroke-width="3"/></symbol>
+<symbol id="anime" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="24" rx="2" fill="#2a2a2e"/><path d="M6 12l34-6 2 8-34 6z" fill="#2a2a2e"/><path d="M12 11l4 7M20 9.6l4 7M28 8.2l4 7M36 6.8l3.6 6.6" stroke="#fff" stroke-width="3"/><path d="M24 23l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="var(--c)"/></symbol>
 </defs>
 </svg>
 
@@ -294,7 +318,6 @@ h2{font-size:22px}
 <g fill="#e6c77f" class="spark"><path d="M50 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M280 84 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M226 140 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
 </svg>
 </div>
-<p class="rules"><b>ルール</b>　何をいくつ買ってもいい（商品ごとに上限はある）。売れば全額戻るので、何度でも考え直せる。使い残しも、あなたの使い方のうち。</p>
 <div class="presets" id="presets" role="group" aria-label="遊ぶ金額"></div>
 <p class="presrc">金額の出典：<a href="#src-forbesjp">日本の長者番付</a>・<a href="#src-forbesworld">世界の長者番付</a>（Forbes JAPAN、2026年）</p>
 </div>
@@ -313,6 +336,7 @@ h2{font-size:22px}
 <main class="band">
 <div class="wrap">
 <div class="tools"><span id="owncount">まだ何も買っていない</span><button class="btn clear" id="clearTop" type="button">全部やり直す</button></div>
+<div class="vs" id="vs" hidden></div>
 <div class="shelf" id="shelf"></div>
 
 <section class="memo">
@@ -402,22 +426,25 @@ const SRC = {
   dome: S('ロイター「三井不動産が1200億円で東京ドーム買収」(2020年11月。1,205億円)','https://www.sbbit.jp/article/refers/48043'),
   spacejet: S('J-CASTニュース「三菱重工、国産ジェット旅客機開発が頓挫」(開発に累計1兆円)','https://www.j-cast.com/kaisha/2023/03/05456677.html?p=all'),
   kyushoku: S('時事通信「自治体の4割が給食無償化」(文科省試算 全体で年間約5,100億円)','https://sp.m.jiji.com/english/show/33553'),
+  bigmac: S('Impress Watch「マクドナルド、10~50円値上げ ビッグマックは単品500円に」(2026年2月)','https://www.watch.impress.co.jp/docs/news/2088070.html'),
+  century: S('ガリバー「センチュリー カタログ」（2025年12月〜モデル 新車価格2,300万円）','https://221616.com/catalog/toyota/century/201806_299912/'),
+  jclub: S('プレジデント「新興企業が熱視線『次に売られるJリーグチーム』」(メルカリが鹿島アントラーズ株61.6%を約16億円で取得、2019年)','https://president.jp/articles/-/31438'),
+  anime: S('M&A Online「テレビ朝日、シンエイ動画を子会社化」(株式90%の取得価額29億9,000万円、2008年)','https://maonline.jp/news/20081002a'),
+  hawaii: S('Coldwell Banker「Hale Hanohano…$65.75 Million Sale」(2025年。6,575万ドルを1ドル158円で換算)','https://www.coldwellbankerluxury.com/editorial/hale-hanohano-honolulu-s-house-of-honor-shatters-hawaii-real-estate-records-with-65-75-million-sale'),
+  fujimedia: S('株予報「フジ・メディア・ホールディングス」(時価総額6,631億円、2026年11月6日)','https://kabuyoho.jp/reportDisclose?bcode=4676'),
   budget: S('秋田魁新報「過去最大122兆円予算成立」(2026年4月)','https://www.sakigake.jp/news/article/20260407CO0102/')
 };
 // [id, 名前, 価格, 単位, 絵, 色, 出典キー]
-// [id, 名前, 価格, 単位, 絵, 色, 出典キー, 上限（買った数の合計）, 上限の理由, 種類]  種類: eat=使ったら戻らない / thing=売ると8割
+// [id, 名前, 価格, 単位, 絵, 色, 出典キー, 上限（持てる数）, 上限の理由, 種類（表示には使わない）]  「戻す」で全額戻る
 // [id, 名前, 価格, 単位, 絵, 色, 出典キー, 上限, 上限の理由, 売り方, 今年の流行]
 // 出典キー: '' = 目安、'-' = 金額が決まっているので表示なし
 const ITEMS = [
- ['snack','駄菓子屋のコーンスナック',15,'本','snack','#e8a21c','',365,'','eat',0],
- ['nenga','年賀はがき',85,'枚','card','#c8161d','',1000,'','eat',0],
- ['hyakkin','100円ショップの小物',100,'個','gift','#2c8a5a','',100,'','thing',0],
+ ['snack','駄菓子屋のコーンスナック',15,'本','snack','#e8a21c','',10000,'','eat',0],
+ ['hyakkin','100円ショップの小物',100,'個','gift','#2c8a5a','',10000,'','thing',0],
  ['movie','映画館のチケット',2000,'枚','film','#e0373d','',365,'','eat',0],
  ['green','東京から博多まで新幹線のグリーン車',32000,'回','train','#1f5fae','',100,'','eat',0],
- ['ring','スマートリング',60000,'個','ring','#d9a520','',10,'','thing',0],
  ['hakone','箱根の老舗旅館に2人で1泊',150000,'泊','inn','#7a3b2e','',365,'','eat',0],
- ['kei','軽自動車',1800000,'台','car','#f2c94c','',10,'','thing',0],
- ['watch','スイス製の高級腕時計',3000000,'本','watch','#d9a520','',10,'','thing',0],
+ ['watch','スイス製の高級腕時計',3000000,'本','watch','#d9a520','',100,'','thing',0],
  ['cruise','世界一周クルーズのスイート（2人）',10000000,'回','ship','#c8161d','',12,'','eat',0],
  ['ika','私立大学医学部の学費（6年分）',25000000,'人分','cap','#1d1d1f','',10,'','eat',0],
  ['cruiser','外洋クルーザー',300000000,'隻','yacht','#1f5fae','',10,'','thing',0],
@@ -427,18 +454,14 @@ const ITEMS = [
  ['kokuritsu','国立競技場',156900000000,'個','stadium','#2c8a5a','kokuritsu',1,'1つしかない','thing',0],
  ['rapidus','千歳の次世代半導体工場（1年分の投資）',500000000000,'年分','fab','#c8161d','rapidus',1,'','eat',0],
  ['furusatoall','日本中のふるさと納税（2025年度の1年分）',1331430000000,'年分','gift','#c8161d','furusato',1,'','eat',0],
- ['kuji1','年末ジャンボ宝くじ',300,'枚','ticket','#c8161d','-',100,'','eat',0],
- ['charm','目印チャーム（カプセルトイ1回）',300,'個','charm','#e05a8a','',100,'','thing',1],
- ['sticker','ぷっくり立体シール',440,'シート','sticker','#e05a8a','',100,'','thing',1],
+ ['kuji1','年末ジャンボ宝くじ',300,'枚','ticket','#c8161d','-',10000,'','eat',0],
+ ['charm','目印チャーム（カプセルトイ1回）',300,'個','charm','#e05a8a','',10000,'','thing',1],
+ ['sticker','ぷっくり立体シール',440,'シート','sticker','#e05a8a','',10000,'','thing',1],
  ['gyudon','牛丼の並盛',500,'杯','bowl','#f5f0e6','',365,'','eat',0],
  ['otoshidama','親戚の子どもへのお年玉',5000,'人分','envelope','#e05a8a','',30,'親戚の子どもは30人まで','eat',0],
- ['pickle','ピックルボールの入門セット',10000,'セット','paddle','#2c8a5a','',100,'','thing',1],
- ['toydigi','トイデジ（小型デジカメ）',10000,'台','camera','#7d6bd6','',100,'','thing',1],
  ['furusato1','ふるさと納税（1万円の寄付）',10000,'口','gift','#c8161d','',1000,'','eat',0],
  ['shugi','結婚式のご祝儀',30000,'回','envelope','#c8161d','',30,'呼ばれる結婚式は30回まで','eat',0],
  ['sushi','銀座の回らない寿司のおまかせ',40000,'人前','sushi','#e0574d','',365,'','eat',0],
- ['aiglass','AIスマートグラス',100000,'台','glasses','#1f5fae','',10,'','thing',0],
- ['fold','折りたたみスマホの最上位モデル',300000,'台','fold','#7d6bd6','',10,'','thing',0],
  ['rougo','老後の生活費（足りないと言われた2,000万円）',20000000,'人分','coins','#d9a520','',1,'あなたの老後は1回','eat',0],
  ['space','宇宙旅行（数分間の無重力）',90000000,'回','rocket','#c8161d','',10,'','eat',0],
  ['tokyo','東京23区の新築マンション',133000000,'戸','mansion','#8a9bb0','',100,'','thing',0],
@@ -455,8 +478,16 @@ const ITEMS = [
  ['linear','リニア中央新幹線（品川〜名古屋）',11000000000000,'本','linear','#1f5fae','linear',1,'1本しかない','thing',0],
  ['htb','長崎のオランダ風テーマパーク',66600000000,'個','resort','#c8161d','htb',1,'1つしかない','thing',0],
  ['hisamitsu','湿布で有名な老舗製薬会社',390000000000,'社','patch','#c8161d','hisamitsu',1,'1社しかない','thing',0],
- ['tripointe','アメリカの住宅メーカー大手',650000000000,'社','house','#1f5fae','tripointe',1,'1社しかない','thing',0],
  ['jsr','半導体材料の大手メーカー',1840000000000,'社','fab','#2c8a5a','jsr',1,'1社しかない','thing',0],
+ ['bigmac','ハンバーガーチェーンの看板バーガー',500,'個','burger','#d9952f','bigmac',365,'','eat',0],
+ ['century','国産の最高級セダン',23000000,'台','sedan','#1d1d1f','century',10,'','thing',0],
+ ['jclub','Jリーグの名門クラブ',1600000000,'クラブ','soccer','#c8161d','jclub',20,'J1は20クラブ','thing',0],
+ ['anime','国民的アニメの制作会社',2990000000,'社','anime','#f2c94c','anime',1,'1社しかない','thing',0],
+ ['hawaii','ハワイ・カハラの海沿いの豪邸',10390000000,'軒','villa','#c8161d','hawaii',1,'1軒しかない','thing',0],
+ ['tvst','お台場のテレビ局まるごと',663100000000,'局','tv','#1f5fae','fujimedia',1,'1つしかない','thing',0],
+ ['pickle','ピックルボールの入門セット',10000,'セット','paddle','#2c8a5a','',10000,'','thing',1],
+ ['toydigi','トイデジ（小型デジカメ）',10000,'台','camera','#7d6bd6','',10000,'','thing',1],
+ ['fold','折りたたみスマホの最上位モデル',300000,'台','fold','#7d6bd6','',100,'','thing',0],
  ['budget','日本の国家予算（2026年度の一般会計1年分）',122309200000000,'年分','diet','#c8161d','budget',1,'','eat',0]
 ].map(([id,name,price,unit,icon,c,src,cap,capNote,kind,trend])=>({id,name,price,unit,icon,c,src,cap,capNote,kind,trend})).sort((a,b)=>a.price-b.price);
 const pctOf = (x, T) => { const p = x / T * 100; return x === 0 ? '0%' : p >= 99.95 && x < T ? '99.9%' : p < 0.1 ? '0.1%未満' : (Math.round(p*10)/10) + '%'; };
@@ -475,8 +506,9 @@ const yen = n => big(n) + '円';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let state = {pre:'jp', games:{}};
+let friend = null;
 const KEY = 'tsukaikire-v6';
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({...state, vs: friend})); } catch(e) {} };
 const pre = () => PRESETS.find(p=>p.id===state.pre) || PRESETS[0];
 const TOTAL = () => pre().total;
 const gkey = () => state.pre;
@@ -497,7 +529,7 @@ $('#shelf').innerHTML = ITEMS.map(it => `
   <div class="own" id="own-${it.id}"></div>
   <div class="cap">${it.cap===1 && it.capNote ? it.capNote : `上限 ${big(it.cap)}${it.unit}${it.capNote?`（${it.capNote}）`:''}`}</div>
   <div class="ctl">
-    <button class="btn" type="button" data-act="sell" data-id="${it.id}">${it.kind==='eat'?'戻す':'売る'}</button>
+    <button class="btn" type="button" data-act="sell" data-id="${it.id}">戻す</button>
     <input type="number" inputmode="numeric" min="1" step="1" value="1" id="q-${it.id}" aria-label="${it.name}の個数">
     <button class="btn buy" type="button" data-act="buy" data-id="${it.id}">買う</button>
     <button class="btn mx" type="button" data-act="max" data-id="${it.id}" aria-label="${it.name}を買えるだけの数にする" title="買えるだけの数にする">最大</button>
@@ -525,9 +557,27 @@ const shareText = () => {
   if (!rows.length) return `${head}、あなたならどう使う？ #そのお金使い切れ`;
   const t1 = rows[0], top = `${t1.name.replace(/（.*?）/g,'')}を${big(o[t1.id])}${t1.unit}`;
   const left = T - spent(), tail = left === 0 ? '1円残らず使い切った。' : `使い残しは${pctOf(left, T)}。`;
-  return `${head}、私ならこう使う。全${rows.length}品、いちばん大きい買い物は${top}。${tail}あなたならどう使う？ #そのお金使い切れ`;
+  const vsT = vsOn() ? `届いたレシートの人は使い残し${pctOf(T - spentOf(friend.own), T)}。` : '';
+  return `${head}、私ならこう使う。全${rows.length}品、いちばん大きい買い物は${top}。${tail}${vsT}あなたならどう使う？ #そのお金使い切れ`;
 };
 
+const vsOn = () => !!(friend && friend.pre === state.pre);
+const renderVs = () => {
+  const box = $('#vs');
+  if (!friend) { box.hidden = true; return; }
+  const P = PRESETS.find(p=>p.id===friend.pre), f = summary(friend.own, P);
+  const topName = f.top ? f.top.name.replace(/（.*?）/g,'') : '';
+  box.hidden = false;
+  box.innerHTML = vsOn()
+    ? `<h3>届いたレシートと比べろ</h3><p>相手は <b>${pctOf(f.sp, f.T)}</b> 使って <b>${f.rows.length}品</b>。いちばん大きい買い物は<b>${esc(topName)}</b>。</p><div class="vsl"><button class="link" id="vsShow" type="button">相手のレシートを見る</button><button class="link" id="vsEnd" type="button">比べるのをやめる</button></div>`
+    : `<h3>届いたレシートは「${esc(P.label)}」の金額</h3><p>同じ金額にすると、相手と比べながら遊べる。</p><div class="row"><button class="btn buy" id="vsSwitch" type="button">同じ金額にする</button><button class="btn" id="vsEnd" type="button">比べるのをやめる</button></div>`;
+};
+const flyAt = (el, txt) => {
+  const r = el.getBoundingClientRect(), f = document.createElement('div');
+  f.className = 'fly'; f.textContent = txt; f.style.left = (r.left + r.width/2) + 'px'; f.style.top = (r.top - 8) + 'px';
+  document.body.appendChild(f); setTimeout(() => f.remove(), 950);
+  const num = $('#rem'); num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump');
+};
 const update = () => {
   const o = owned(), T = TOTAL(), s = spent(), rem = T - s, p = s/T*100;
   document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.pre===state.pre)));
@@ -538,7 +588,8 @@ const update = () => {
   $('#used').textContent = yen(s);
   $('#pct').textContent = pctText(p);
   $('#meter').style.width = (s>0 ? Math.max(p, 0.8) : 0) + '%';
-  $('#say').textContent = s === 0 ? '好きなものから買え' : rem === 0 ? '1円残らず使い切った' : `使い残し ${pctOf(rem, T)}`;
+  $('#say').textContent = (s === 0 ? '好きなものから買え' : rem === 0 ? '1円残らず使い切った' : `使い残し ${pctOf(rem, T)}`) + (vsOn() ? `（相手 ${pctOf(T - spentOf(friend.own), T)}）` : '');
+  renderVs();
   if (lastRem !== null && lastRem !== 0 && rem === 0) celebrate();
   lastRem = rem;
   renderMix();
@@ -551,7 +602,8 @@ const update = () => {
     : '';
   for (const it of ITEMS) {
     const n = o[it.id]||0, q = getQ(it.id), card = $('#it-'+it.id);
-    $('#own-'+it.id).innerHTML = n ? `持っている数 <b>${big(n)}${it.unit}</b>（${yen(n*it.price)}）${n>=it.cap?'　<b>上限</b>':''}` : (it.price > T ? 'この金額では買えない' : '');
+    const fv = vsOn() ? (friend.own[it.id]||0) : 0;
+    $('#own-'+it.id).innerHTML = (n ? `持っている数 <b>${big(n)}${it.unit}</b>（${yen(n*it.price)}）${n>=it.cap?'　<b>上限</b>':''}` : (it.price > T ? 'この金額では買えない' : '')) + (fv ? `${n ? '　' : ''}<span class="vsmark">相手は${big(fv)}${it.unit}</span>` : '');
     card.classList.toggle('has', n>0);
     card.querySelector('[data-act=buy]').disabled = !q || q*it.price > rem || n + q > it.cap;
     card.querySelector('[data-act=sell]').disabled = !q || q > n;
@@ -565,8 +617,8 @@ const update = () => {
   $('#done').hidden = rem !== 0;
   const t = shareText();
   $('#stext').textContent = t;
-  const pageUrl = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
-  $('#xlink').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t) + (pageUrl ? '&url=' + encodeURIComponent(pageUrl) : '');
+  const su = shareUrl();
+  $('#xlink').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t) + (su ? '&url=' + encodeURIComponent(su) : '');
   clearTimeout(preTimer); preTimer = setTimeout(() => { getBlob().catch(()=>{}); }, 700);
   save();
 };
@@ -578,14 +630,23 @@ $('#presets').addEventListener('click', e => {
 $('#shelf').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const it = ITEMS.find(x=>x.id===b.dataset.id), o = owned(), q = getQ(it.id), n = o[it.id]||0;
-  if (b.dataset.act === 'buy') { if (q*it.price <= TOTAL() - spent() && n + q <= it.cap) o[it.id] = n + q; }
+  if (b.dataset.act === 'buy') { if (q*it.price <= TOTAL() - spent() && n + q <= it.cap) { o[it.id] = n + q; flyAt(b, `−${yen(q*it.price)}`); } }
   else if (b.dataset.act === 'sell') { if (q <= n) { o[it.id] = n - q; if (!o[it.id]) delete o[it.id]; toast(`${yen(it.price*q)}戻った`); } }
   else { $('#q-'+it.id).value = Math.max(1, Math.min(it.cap - n, Math.floor((TOTAL() - spent())/it.price))); }
   update();
 });
 $('#shelf').addEventListener('input', update);
+$('#vs').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'vsEnd') { friend = null; update(); }
+  else if (b.id === 'vsSwitch') { state.pre = friend.pre; update(); }
+  else if (b.id === 'vsShow') {
+    try { const P = PRESETS.find(p=>p.id===friend.pre), cv = await makeImage(friend.own, P, null); openImgDlg(await new Promise(r => cv.toBlob(r, 'image/png'))); $('#imgT').innerHTML = '<b>届いたレシート</b>'; }
+    catch(err) { toast('画像を作れませんでした'); }
+  }
+});
 $('#copy').addEventListener('click', async () => {
-  try { const u = /github\.io$/.test(location.hostname) ? ' ' + location.origin + location.pathname : ''; await navigator.clipboard.writeText(shareText() + u); toast('コピーしました'); }
+  try { const u = shareUrl() ? ' ' + shareUrl() : ''; await navigator.clipboard.writeText(shareText() + u); toast('コピーしました'); }
   catch(e) { toast('コピーできませんでした。文章を選んでコピーしてください'); }
 });
 const dlg = $('#dlg');
@@ -662,11 +723,22 @@ const QR = (() => {
 })();
 let preBlob = null, preKey = '', preTimer;
 const getBlob = async () => {
-  const k = JSON.stringify([state.pre, owned(), pageUrl()]);
+  const k = JSON.stringify([state.pre, owned(), pageUrl(), friend]);
   if (preBlob && preKey === k) return preBlob;
   const cv = await makeImage(), b = await new Promise((ok, ng) => cv.toBlob(x => x ? ok(x) : ng(new Error('blob')), 'image/png'));
   preBlob = b; preKey = k; return b;
 };
+const encodeR = (o, p) => [p, ...ITEMS.filter(it=>o[it.id]).map(it=>`${it.id}~${o[it.id].toString(36)}`)].join('.');
+const decodeR = s => {
+  const parts = String(s||'').split('.'), p = parts.shift();
+  if (!PRESETS.some(x=>x.id===p)) return null;
+  const own = {};
+  for (const e of parts) { const [id, q] = e.split('~'), it = ITEMS.find(x=>x.id===id), n = parseInt(q, 36); if (it && n > 0) own[id] = Math.min(n, it.cap); }
+  const P = PRESETS.find(x=>x.id===p);
+  if (spentOf(own) > P.total || !Object.keys(own).length) return null;
+  return {pre: p, own};
+};
+const shareUrl = () => { const u = pageUrl(); if (!u) return ''; const o = owned(); return Object.keys(o).length ? `${u}?r=${encodeR(o, state.pre)}` : u; };
 const pageUrl = () => window.__pageUrl || (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : '');
 const iconImg = it => new Promise(res => {
   const sym = document.getElementById(it.icon); if (!sym) return res(null);
@@ -684,82 +756,136 @@ const wrapLines = (ctx, s, w, max) => {
   if (out.length > max) { out.length = max; out[max-1] = fit(ctx, out[max-1] + '……', w); }
   return out;
 };
-const makeImage = async () => {
+const spentOf = o => ITEMS.reduce((a,it)=>a + (o[it.id]||0)*it.price, 0);
+const SEG = ['#D9B86C','#3fae86','#e07a5f','#7fb3d5','#c9a0dc'];
+const summary = (o, P) => {
+  const T = P.total, sp = spentOf(o), rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
+  return {T, sp, left: T - sp, rows, top: rows[0]};
+};
+const makeImage = async (o = owned(), P = pre(), vs = friend) => {
   try { await Promise.all([document.fonts.load('40px "Dela Gothic One"'), document.fonts.load('700 28px "Zen Kaku Gothic New"')]); } catch(e) {}
-  const o = owned(), T = TOTAL(), sp = spent(), left = T - sp;
+  const {T, sp, left, rows} = summary(o, P);
   const D = '"Dela Gothic One","Hiragino Sans",sans-serif', B = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
-  const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
-  const W = 1080, PX = 70, PW = W - PX*2, IX = PX + 56, IW = PW - 112;
+  const W = 1080, M = 60, CW = W - M*2;
+  const GREEN = '#153F35', GOLD = '#D9B86C', IVORY = '#F4F1E8', INK = '#26332D', SUB = '#6e6a5e', ON = '#F4F1E8', ON2 = '#c9c3ac';
   const meas = document.createElement('canvas').getContext('2d');
-  meas.font = `700 31px ${B}`;
-  meas.font = `30px ${D}`;
-  const aw = it => Math.min(meas.measureText(yen(o[it.id]*it.price)).width, 420);
-  const lay = rows.map(it => { const a = aw(it); meas.font = `700 31px ${B}`; const r = {it, lines: wrapLines(meas, it.name, IW - a - 36, 3)}; meas.font = `30px ${D}`; return r; });
-  const HEAD = 424, rowH = l => 30 + l.lines.length*42 + 36, body = rows.length ? lay.reduce((a,l)=>a+rowH(l),0) : 120;
-  const url = pageUrl(), qm = url ? QR(url) : null, QS = 230;
-  const QB = qm ? 220 : 0, FOOT = qm ? 300 : 330, H = HEAD + body + FOOT + 120 + QB;
+  // receipt layout
+  const IX = M + 32, IW = CW - 64, TX = IX + 84;
+  const lay = rows.map(it => { meas.font = `28px ${D}`; const aw = Math.min(meas.measureText(yen(o[it.id]*it.price)).width, 400); meas.font = `700 29px ${B}`; return {it, lines: wrapLines(meas, it.name, IW - 84 - aw - 28, 3)}; });
+  const rowH = l => Math.max(96, 26 + l.lines.length*38 + 40);
+  const legendN = Math.min(rows.length, 4) + (rows.length > 4 ? 1 : 0);
+  const vsH = vs ? 170 : 0;
+  const HEAD = 450 + (rows.length ? 70 + legendN*44 : 0) + vsH + 40;
+  const CARD = 90 + (rows.length ? lay.reduce((a,l)=>a+rowH(l),0) : 110) + 170;
+  const url = pageUrl(), qm = url ? QR(url) : null, FOOT = qm ? 280 : 120;
+  const H = HEAD + 50 + CARD + 60 + FOOT;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'); c.textBaseline = 'alphabetic';
-  c.fillStyle = '#153F35'; c.fillRect(0, 0, W, H);
-  // paper with zigzag bottom
-  const top = 60, bot = H - 60 - QB;
-  c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(PX, top); c.lineTo(PX+PW, top); c.lineTo(PX+PW, bot);
-  for (let x = PX+PW, k = 0; x > PX; x -= 18, k++) c.lineTo(Math.max(PX, x-9), bot + (k%2 ? 0 : 14)), c.lineTo(Math.max(PX, x-18), bot);
-  c.closePath(); c.fill();
+  const R = (s, x, y) => { c.textAlign = 'right'; c.fillText(s, x, y); c.textAlign = 'left'; };
+  // header band
+  c.fillStyle = GREEN; c.fillRect(0, 0, W, HEAD);
+  c.fillStyle = IVORY; c.fillRect(0, HEAD, W, H - HEAD - FOOT);
+  c.fillStyle = GREEN; c.fillRect(0, H - FOOT, W, FOOT);
   try {
-    const g = document.getElementById('goose').cloneNode(true); g.setAttribute('xmlns','http://www.w3.org/2000/svg'); g.setAttribute('width','320'); g.setAttribute('height','260');
+    const g = document.getElementById('goose').cloneNode(true); g.setAttribute('xmlns','http://www.w3.org/2000/svg'); g.setAttribute('width','320'); g.setAttribute('height','280');
     const gi = await new Promise((ok, ng) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ng; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(g)); });
-    c.drawImage(gi, W - PX - 230, top + 14, 200, 162);
+    c.drawImage(gi, W - M - 230, 26, 230, 201);
   } catch(e) {}
-  const R = (txt, x, y) => { c.textAlign = 'right'; c.fillText(txt, x, y); c.textAlign = 'left'; };
-  const dash = y => { c.save(); c.strokeStyle = '#b9b3a2'; c.lineWidth = 3; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(IX, y); c.lineTo(IX+IW, y); c.stroke(); c.restore(); };
-  c.fillStyle = '#6e6a5e'; c.font = `26px ${D}`; c.fillText('そのお金、使い切れ', IX, top + 78);
-  c.fillStyle = '#153F35'; c.font = `66px ${D}`; c.fillText('私ならこう使う', IX, top + 172);
-  c.fillStyle = '#26332D'; c.font = `700 28px ${B}`;
-  c.fillText(fit(c, `${pre().label}の資産`, IW), IX, top + 236);
-  c.fillText(fit(c, `${yen(T)}をもらったら`, IW), IX, top + 276);
-  c.fillStyle = '#6e6a5e'; c.font = `700 24px ${B}`;
-  c.fillText(`全${rows.length}品`, IX, top + 330); R('金額', IX+IW, top + 330);
-  dash(top + 356);
-  let y = HEAD;
-  if (!rows.length) { c.fillStyle = '#6e6a5e'; c.font = `700 30px ${B}`; c.fillText('まだ何も買っていない', IX, y + 60); y += 120; }
-  for (const l of lay) {
-    const it = l.it, n = o[it.id];
-    y += 30;
-    c.fillStyle = '#26332D'; c.font = `700 31px ${B}`;
-    l.lines.forEach((ln, i) => c.fillText(ln, IX, y + 30 + i*42));
-    c.fillStyle = '#153F35'; c.font = `30px ${D}`; R(fit(c, yen(n*it.price), 420), IX+IW, y + 32);
-    c.fillStyle = '#6e6a5e'; c.font = `700 24px ${B}`;
-    c.fillText(`${big(n)}${it.unit} × ${yen(it.price)}`, IX, y + 30 + (l.lines.length-1)*42 + 38);
-    y += l.lines.length*42 + 36;
+  c.fillStyle = ON2; c.font = `26px ${D}`; c.fillText('そのお金、使い切れ', M, 86);
+  c.fillStyle = ON; c.font = `700 28px ${B}`; c.fillText(fit(c, `${P.label}の資産 ${yen(T)}をもらったら`, CW - 250), M, 140);
+  c.fillStyle = GOLD; c.font = `76px ${D}`; c.fillText('私ならこう使う', M, 236);
+  // stat tiles
+  const tiles = [['使った', pctOf(sp, T)], ['買った物', `${rows.length}品`], ['使い残し', pctOf(left, T)]];
+  const tw = (CW - 32) / 3;
+  tiles.forEach(([k, v], i) => {
+    const x = M + i*(tw + 16), y = 276;
+    c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.roundRect(x, y, tw, 140, 16); c.fill();
+    c.fillStyle = ON2; c.font = `700 24px ${B}`; c.fillText(k, x + 24, y + 42);
+    c.fillStyle = i === 0 ? GOLD : ON; c.font = `52px ${D}`; c.fillText(fit(c, v, tw - 48), x + 24, y + 112);
+  });
+  let y = 450;
+  if (rows.length) {
+    // spending fingerprint
+    c.fillStyle = ON2; c.font = `700 24px ${B}`; c.fillText('使い方の内訳（使ったお金のうち）', M, y);
+    y += 22;
+    const segs = rows.slice(0, 4).map((it, i) => ({name: it.name, v: o[it.id]*it.price, col: SEG[i]}));
+    if (rows.length > 4) segs.push({name: `ほか${rows.length - 4}品`, v: rows.slice(4).reduce((a,it)=>a+o[it.id]*it.price, 0), col: '#5b7a70'});
+    c.save(); c.beginPath(); c.roundRect(M, y, CW, 34, 10); c.clip();
+    let x = M; segs.forEach((s, i) => { const w = i === segs.length - 1 ? M + CW - x : Math.max(CW * s.v / sp, 6); c.fillStyle = s.col; c.fillRect(x, y, w + 1, 34); x += w; });
+    c.restore();
+    y += 34 + 50;
+    segs.forEach(s => {
+      c.fillStyle = s.col; c.beginPath(); c.roundRect(M, y - 20, 22, 22, 6); c.fill();
+      c.fillStyle = ON; c.font = `700 27px ${B}`; c.fillText(fit(c, s.name, CW - 180), M + 36, y);
+      c.fillStyle = GOLD; c.font = `26px ${D}`; R(pctOf(s.v, sp), M + CW, y);
+      y += 44;
+    });
   }
-  dash(y + 6);
-  y += 64;
-  c.fillStyle = '#26332D'; c.font = `34px ${D}`; c.fillText('合計', IX, y); R(fit(c, yen(sp), IW-140), IX+IW, y);
-  y += 54; c.font = `700 28px ${B}`; c.fillStyle = '#6e6a5e'; c.fillText('使い残し', IX, y); R(fit(c, yen(left), IW-160), IX+IW, y);
-  y += 34;
-  c.save(); c.beginPath(); c.roundRect(IX, y, IW, 22, 6); c.clip();
-  c.fillStyle = '#e2dccb'; c.fillRect(IX, y, IW, 22);
-  c.fillStyle = '#c9a24f'; c.fillRect(IX, y, sp > 0 ? Math.max(sp/T*IW, 4) : 0, 22); c.restore();
-  y += 56; c.fillStyle = '#6e6a5e'; c.font = `700 24px ${B}`;
-  c.fillText(`使った ${pctOf(sp,T)}　使い残し ${pctOf(left,T)}`, IX, y);
-  dash(y + 30);
-  y += 100; c.fillStyle = '#153F35'; c.font = `40px ${D}`; c.fillText('あなたならどう使う？', IX, y);
-  if (!qm) { y += 48; c.fillStyle = '#6e6a5e'; c.font = `700 24px ${B}`; c.fillText('#そのお金使い切れ', IX, y); }
-  else {
-    const QT = 170, qx = PX, qy = bot + 50, n = qm.length, pad = 12, cell = (QT - pad*2) / n;
+  if (vs) {
+    const f = summary(vs.own, P);
+    y += 10;
+    c.fillStyle = 'rgba(217,184,108,.14)'; c.beginPath(); c.roundRect(M, y, CW, 150, 16); c.fill();
+    const half = CW / 2;
+    [['私', pctOf(sp, T), rows.length], ['届いたレシート', pctOf(f.sp, f.T), f.rows.length]].forEach(([who, pc, n], i) => {
+      const x = M + 28 + i*half;
+      c.fillStyle = ON2; c.font = `700 24px ${B}`; c.fillText(who, x, y + 44);
+      c.fillStyle = i ? ON : GOLD; c.font = `48px ${D}`; c.fillText(pc, x, y + 108);
+      const pw = c.measureText(pc).width;
+      c.fillStyle = ON2; c.font = `700 24px ${B}`; c.fillText(`使った・${n}品`, x + pw + 14, y + 106);
+    });
+    c.fillStyle = 'rgba(244,241,232,.25)'; c.fillRect(M + half, y + 24, 2, 102);
+    y += 150;
+  }
+  // receipt card
+  const cy = HEAD + 50;
+  c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(M, cy, CW, CARD, 20); c.fill();
+  c.strokeStyle = '#e2dccb'; c.lineWidth = 2; c.stroke();
+  const dash = yy => { c.save(); c.strokeStyle = '#cfc8b6'; c.lineWidth = 3; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(IX, yy); c.lineTo(IX+IW, yy); c.stroke(); c.restore(); };
+  c.fillStyle = GREEN; c.font = `32px ${D}`; c.fillText('レシート', IX, cy + 56);
+  c.fillStyle = SUB; c.font = `700 24px ${B}`; R(`全${rows.length}品`, IX + IW, cy + 54);
+  dash(cy + 82);
+  let ry = cy + 90;
+  if (!rows.length) { c.fillStyle = SUB; c.font = `700 30px ${B}`; c.fillText('まだ何も買っていない', IX, ry + 66); ry += 110; }
+  const imgs = await Promise.all(rows.map(iconImg));
+  lay.forEach((l, i) => {
+    const it = l.it, n = o[it.id], h = rowH(l);
+    c.fillStyle = '#edf3ee'; c.beginPath(); c.roundRect(IX, ry + 18, 64, 64, 14); c.fill();
+    if (imgs[i]) c.drawImage(imgs[i], IX + 6, ry + 24, 52, 52);
+    c.fillStyle = INK; c.font = `700 29px ${B}`;
+    l.lines.forEach((ln, k) => c.fillText(ln, TX, ry + 46 + k*38));
+    c.fillStyle = SUB; c.font = `700 22px ${B}`;
+    c.fillText(`${big(n)}${it.unit} × ${yen(it.price)}`, TX, ry + 46 + (l.lines.length-1)*38 + 36);
+    c.fillStyle = GREEN; c.font = `28px ${D}`; R(fit(c, yen(n*it.price), 400), IX + IW, ry + 48);
+    ry += h;
+  });
+  dash(ry + 10);
+  ry += 66;
+  c.fillStyle = INK; c.font = `32px ${D}`; c.fillText('合計', IX, ry); R(fit(c, yen(sp), IW - 140), IX + IW, ry);
+  ry += 50; c.fillStyle = SUB; c.font = `700 26px ${B}`; c.fillText('使い残し', IX, ry); R(fit(c, yen(left), IW - 160), IX + IW, ry);
+  ry += 26;
+  c.save(); c.beginPath(); c.roundRect(IX, ry, IW, 18, 6); c.clip();
+  c.fillStyle = '#e2dccb'; c.fillRect(IX, ry, IW, 18);
+  c.fillStyle = '#c9a24f'; c.fillRect(IX, ry, sp > 0 ? Math.max(sp/T*IW, 4) : 0, 18); c.restore();
+  // footer
+  const fy = H - FOOT;
+  if (qm) {
+    const QT = 170, qx = M, qy = fy + 55, n = qm.length, pad = 12, cell = (QT - pad*2) / n;
     c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(qx, qy, QT, QT, 14); c.fill();
-    c.fillStyle = '#153F35';
+    c.fillStyle = GREEN;
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qm[r][k]) c.fillRect(Math.floor(qx + pad + k*cell), Math.floor(qy + pad + r*cell), Math.ceil(cell), Math.ceil(cell));
-    const tx = qx + QT + 36, tw = PX + PW - tx;
-    c.fillStyle = '#D9B86C'; c.font = `34px ${D}`; c.fillText(fit(c, url.replace(/^https?:\/\//, '').replace(/\/$/, ''), tw), tx, qy + 78);
-    c.fillStyle = '#c9c3ac'; c.font = `700 24px ${B}`; c.fillText('#そのお金使い切れ', tx, qy + 124);
+    const tx = qx + QT + 36, tw2 = M + CW - tx;
+    c.fillStyle = GOLD; c.font = `40px ${D}`; c.fillText('あなたならどう使う？', tx, qy + 62);
+    c.fillStyle = ON; c.font = `700 28px ${B}`; c.fillText(fit(c, url.replace(/^https?:\/\//, '').replace(/\/$/, ''), tw2), tx, qy + 112);
+    c.fillStyle = ON2; c.font = `700 24px ${B}`; c.fillText('#そのお金使い切れ', tx, qy + 152);
+  } else {
+    c.fillStyle = GOLD; c.font = `40px ${D}`; c.fillText('あなたならどう使う？', M, fy + 62);
+    c.fillStyle = ON2; c.font = `700 24px ${B}`; c.fillText('#そのお金使い切れ', M, fy + 100);
   }
   return cv;
 };
 const imgdlg = $('#imgdlg'); let imgBlob = null, imgUrl = null;
 const openImgDlg = blob => {
-  imgBlob = blob;
+  imgBlob = blob; $('#imgT').innerHTML = '<b>レシートの画像</b>';
   if (imgUrl) URL.revokeObjectURL(imgUrl);
   imgUrl = URL.createObjectURL(blob);
   $('#imgout').src = imgUrl; $('#imgSave').href = imgUrl;
@@ -773,7 +899,7 @@ $('#mkimg').addEventListener('click', async () => {
   b.disabled = false;
 });
 $('#xpost').addEventListener('click', async () => {
-  const text = shareText() + (pageUrl() ? ' ' + pageUrl() : '');
+  const text = shareText() + (shareUrl() ? ' ' + shareUrl() : '');
   let blob; try { blob = await getBlob(); } catch(e) { toast('画像を作れませんでした'); return; }
   const file = new File([blob], 'tsukaikire.png', {type:'image/png'});
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files:[file]})) {
@@ -788,7 +914,7 @@ $('#xpost').addEventListener('click', async () => {
   } catch(e) { openImgDlg(blob); toast('画像を保存して、Xの投稿に添えてください', 5000); }
 });
 $('#imgShare').addEventListener('click', async () => {
-  try { await navigator.share({files:[new File([imgBlob], 'tsukaikire.png', {type:'image/png'})], text: shareText() + (pageUrl() ? ' ' + pageUrl() : '')}); }
+  try { await navigator.share({files:[new File([imgBlob], 'tsukaikire.png', {type:'image/png'})], text: shareText() + (shareUrl() ? ' ' + shareUrl() : '')}); }
   catch(e) { if (e && e.name !== 'AbortError') toast('共有できませんでした。画像を保存してください'); }
 });
 $('#imgClose').addEventListener('click', () => { imgdlg.hidden = true; });
@@ -802,6 +928,11 @@ const start = data => {
     if (!g || typeof g.o !== 'object') { delete state.games[gk]; continue; }
     for (const k of Object.keys(g.o)) { const it = ITEMS.find(x=>x.id===k); if (!it || !(g.o[k] > 0)) delete g.o[k]; else g.o[k] = Math.min(Math.floor(g.o[k]), it.cap); }
   }
+  if (d && d.vs) friend = decodeR(encodeR(d.vs.own || {}, d.vs.pre));
+  try {
+    const r = new URLSearchParams(location.search).get('r');
+    if (r) { const f = decodeR(r); if (f) { friend = f; state.pre = f.pre; } history.replaceState(null, '', location.pathname + location.hash); }
+  } catch(e) {}
   if (spent() > TOTAL()) state.games[gkey()] = {o:{}};
   update();
 };
