@@ -612,7 +612,7 @@ const shareText = () => {
   );
   // 共有URL（URL 23文字＋前の空白1文字）を加えても280文字を超えないよう、
   // 本文は最大256文字（Xの日本語ウェイト換算）に収める。
-  for ( (let count = list.length; count >= 0; count--) {
+  for (let count = list.length; count >= 0; count--) {
     const lines = list.slice(0, count);
     const body = lines.length
       ? `私の買い物リスト👇\n${lines.join('\n')}\n\n${prompt}`
