@@ -595,22 +595,33 @@ const renderMix = () => {
 };
 const LEFT = {color:'#cbbcb6'};
 
-const EXTRA_TAGS = ['#私ならこう使う', '#長者番付', '#お金の使い道', '#もしもお金持ちになったら', '#ブラウザゲーム'];
+const SHARE_TAGS = ['#そのお金使い切れ', '#ブラウザゲーム', '#無料ゲーム'];
 const shareText = () => {
   const o = owned(), T = TOTAL();
-  const rows = ITEMS.filter(it=>o[it.id]).sort((a,b)=>o[b.id]*b.price - o[a.id]*a.price);
-  const head = `${pre().share}${yen(T)}をもらったら`;
-  if (!rows.length) return `${head}、あなたならどう使う？ #そのお金使い切れ`;
-  const t1 = rows[0], top = `${t1.name.replace(/（.*?）/g,'')}を${big(o[t1.id])}${t1.unit}`;
-  const left = T - spent(), tail = left === 0 ? '1円残らず使い切った。' : `使い残しは${pctOf(left, T)}。`;
-  const vsT = vsOn() ? `届いたレシートの人は使い残し${pctOf(T - spentOf(friend.own), T)}。` : '';
-  const xw = s => [...s].reduce((n, ch) => { const c = ch.codePointAt(0); return n + ((c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247)) ? 1 : 2); }, 0);
-  const full = `${head}、私ならこう使う。全${rows.length}品、いちばん大きい買い物は${top}。${tail}${vsT}あなたならどう使う？ #そのお金使い切れ`;
-  // Xは日本語1文字を2、URLを23として280まで。URLと空白の24を引いた256に収める
-  let s = xw(full) <= 256 ? full : `${head}、私ならこう使う。全${rows.length}品。${tail}${vsT}あなたならどう使う？ #そのお金使い切れ`;
-  // 余った文字数に、入るだけハッシュタグを足す（優先順）
-  for (const tag of EXTRA_TAGS) if (xw(s + ' ' + tag) <= 256) s += ' ' + tag;
-  return s;
+  const rows = ITEMS.filter(it => o[it.id])
+    .sort((a, b) => b.price * o[b.id] - a.price * o[a.id]);
+  const xw = value => [...value].reduce((n, ch) => {
+    const c = ch.codePointAt(0);
+    return n + ((c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247)) ? 1 : 2);
+  }, 0);
+  const tags = SHARE_TAGS.join(' ');
+  const prompt = 'あなたなら何に使う？\nあなたの使い方も見てみたい！';
+  const intro = `${yen(T)}あったら、私はこう使う！`;
+  const list = rows.slice(0, 3).map(it =>
+    `・${it.name.replace(/（.*?）/g, '')} ${big(o[it.id])}${it.unit}`
+  );
+  // 共有URL（URL 23文字＋前の空白1文字）を加えても280文字を超えないよう、
+  // 本文は最大256文字（Xの日本語ウェイト換算）に収める。
+  for (let count = list.length; count >= 0; count--) {
+    const lines = list.slice(0, count);
+    const body = lines.length
+      ? `私の買い物リスト👇\n${lines.join('\n')}\n\n${prompt}`
+      : prompt;
+    const text = `${intro}\n\n${body}\n\n${tags}`;
+    if (xw(text) <= 256) return text;
+  }
+  // 通常は到達しないが、商品名が極端に長い場合もタグと問いかけを優先する。
+  return `${prompt}\n\n${tags}`;
 };
 
 const vsOn = () => !!(friend && friend.pre === state.pre);
