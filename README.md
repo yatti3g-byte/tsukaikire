@@ -14,6 +14,8 @@
 2. Settings → Pages で、Source を「Deploy from a branch」、Branch を `main` / `(root)` にする。
 3. 数分後に `https://<ユーザー名>.github.io/<リポジトリ名>/` で開けます。
 
+`og.jpg` は、XやLINEなどでリンクを貼ったときに出る画像（1200×630）です。`index.html` と同じ場所に置いてください。
+
 GitHub Pages で開いたときだけ、Xへの投稿とコピーの文章にページのURLが付き、レシート画像にURLとQRコードが入ります。
 
 投稿のURLには、その人の買い物が `?r=` として入ります。開いた人は同じ金額で、相手のレシートと比べながら遊べます（サーバーには何も送りません）。
