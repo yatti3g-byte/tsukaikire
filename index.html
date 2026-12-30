@@ -190,6 +190,8 @@ footer a{color:var(--sub)}
 .dlg .box{background:var(--card);border-radius:14px;padding:22px;max-width:380px}
 .dlg .box p{margin:0 0 6px}
 .imgbox{max-width:min(720px,100%)!important}
+.imghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.imgx{flex:none;width:44px;height:44px;margin:-10px -10px -6px 0;border:0;border-radius:10px;background:transparent;color:inherit;font-size:18px;cursor:pointer}
 .imgbox img{display:block;width:100%;height:auto;border-radius:8px;margin:8px 0}
 .hint{font-size:13px;color:var(--sub)}
 .xhint{margin:10px 0 0!important;line-height:1.6}
@@ -428,16 +430,140 @@ h2{font-size:22px}
 
 <div class="dlg" id="imgdlg" hidden>
 <div class="box imgbox" role="dialog" aria-modal="true" aria-labelledby="imgT">
-<p id="imgT"><b>レシートの画像</b></p>
+<div class="imghead"><p id="imgT"><b>レシートの画像</b></p><button class="imgx" id="imgClose" type="button" aria-label="閉じる">✕</button></div>
 <div class="imgscroll"><img id="imgout" alt="買った物をすべて並べたレシートの画像"></div>
 <p class="hint">スマホは画像を長押しで保存できます。保存した画像を、Xの投稿に添えてください。</p>
-<div class="row"><button class="btn buy" id="imgShare" type="button" hidden>画像を共有</button><a class="btn" id="imgSave" download="tsukaikire.png">画像を保存</a><button class="btn" id="imgClose" type="button">閉じる</button></div>
+<div class="row"><button class="btn buy" id="imgShare" type="button" hidden>画像を共有</button><a class="btn" id="imgSave" download="tsukaikire.png">画像を保存</a></div>
 </div>
 </div>
 
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+/* ポップアップの閉じ方（DugoutTools の shared/popup.v1.js と同じ動き。このページだけで動くように、中に入れている）
+ *   PopupClose.watch(要素, { isOpen, close, outside })
+ * - 戻る（Android の戻るボタン・iPhone のスワイプなど）と Esc は、いちばん上のポップアップだけを閉じる。もう一度戻ると前のページへ
+ * - 見る・選ぶ画面は、外側（暗い所）を押しても閉じる。入力・確認の画面は outside: false で閉じない
+ * - 開くと履歴を1つ足し（アドレスは変えない）、✕ などで閉じたら戻す。閉じたら、開く前に押したボタンへフォーカスを戻す */
+(function () {
+  'use strict';
+  var items = [], stack = [], depth = 0, moving = 0, timer = 0, leaving = 0, scrollMode = 'auto', lastOutside = null;
+  var KEY = 'popupDepth', on = !!(window.history && history.pushState);
+
+  function stateDepth() { var s = history.state; return s && typeof s === 'object' && s[KEY] > 0 ? s[KEY] : 0; }
+  function push() {
+    var s = history.state && typeof history.state === 'object' ? Object.assign({}, history.state) : {};
+    // 足す前の場所にも 0 の印を付ける（印のない場所へ動いたら、戻るではなく、ページの中のリンク #… で進んだとわかる）
+    try {
+      if (!(KEY in s)) { s[KEY] = 0; history.replaceState(s, ''); }
+      // 履歴を戻したときに、ブラウザがスクロールの位置を開く前に戻さないようにする（閉じるときにアプリが動かした位置を保つ）
+      if (!depth) { scrollMode = history.scrollRestoration; history.scrollRestoration = 'manual'; }
+      s[KEY] = depth + 1; history.pushState(s, ''); depth++; return true;
+    } catch (e) { on = false; return false; }
+  }
+  // 履歴に足した数を、開いているポップアップの数にそろえる
+  function settle() {
+    if (!on || moving || leaving) return;
+    while (depth < stack.length) if (!push()) return;
+    // 閉じてすぐ別のポップアップを開くことがあるので、少し待ってから戻す
+    if (depth > stack.length && !timer) timer = setTimeout(function () {
+      timer = 0;
+      if (moving || leaving || depth <= stack.length) return;
+      var n = depth - stack.length;
+      // 戻る処理の知らせ（popstate）が来ないときのために、時間でも元に戻す
+      moving = setTimeout(function () { moving = 0; depth = stateDepth(); settle(); }, 1000);
+      history.go(-n);
+    }, 0);
+  }
+  function inside(el, node) { return !!node && (el === node || el.contains(node)); }
+  function opened(it, heir) {
+    stack.push(it);
+    // ポップアップを閉じて、すぐ別のポップアップを開いたときは、もとのボタンを引きつぐ
+    it.opener = heir && inside(heir.el, lastOutside) ? heir.opener : lastOutside;
+    if (!inside(it.el, document.activeElement)) {
+      var box = it.el.matches('[role="dialog"]') ? it.el : it.el.querySelector('[role="dialog"]') || it.el;
+      if (!box.hasAttribute('tabindex')) { box.tabIndex = -1; box.style.outline = 'none'; }
+      try { box.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  function closed(it) {
+    if (stack.indexOf(it) < 0) return;
+    stack.splice(stack.indexOf(it), 1);
+    var a = document.activeElement, o = it.opener;
+    // アプリが先に別の所へフォーカスを移していたら、さわらない
+    if ((!a || a === document.body || inside(it.el, a)) && o && o.isConnected) { try { o.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function sync() {
+    var gone = null;
+    items.forEach(function (it) { if (stack.indexOf(it) >= 0 && !it.isOpen()) { closed(it); gone = it; } });
+    items.forEach(function (it) { if (it.isOpen() && stack.indexOf(it) < 0) opened(it, gone); });
+    settle();
+  }
+  function top() { return stack[stack.length - 1]; }
+
+  function watch(el, opt) {
+    if (!el || !opt || typeof opt.close !== 'function') return;
+    var it = { el: el, close: opt.close, outside: opt.outside === undefined ? true : opt.outside, opener: null,
+      isOpen: opt.isOpen || function () { return !el.hidden && !el.classList.contains('hidden'); } };
+    items.push(it);
+    new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class', 'hidden', 'open'] });
+    el.addEventListener('click', function (e) {
+      if (e.target !== el || !it.isOpen()) return;
+      if (typeof it.outside === 'function' ? it.outside() : it.outside) { it.close(); sync(); }
+    });
+    sync();
+  }
+
+  function remember(e) {
+    var t = e.target && e.target.closest && e.target.closest('button,a,summary,input,select,textarea,[tabindex],[role="button"]');
+    if (t && !stack.some(function (it) { return inside(it.el, t); })) lastOutside = t;
+    // ポップアップの上に別のポップアップを開くとき
+    else if (t && stack.length) lastOutside = t;
+  }
+  document.addEventListener('click', remember, true);
+  document.addEventListener('focusin', function (e) { if (!stack.length) remember(e); }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.isComposing) return;
+    sync();
+    var it = top(); if (!it) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    it.close(); sync();
+  }, true);
+
+  window.addEventListener('popstate', function () {
+    depth = stateDepth();
+    if (!depth && KEY in (history.state || {})) history.scrollRestoration = scrollMode;
+    if (moving) { clearTimeout(moving); moving = 0; settle(); return; } // この部品が戻した分
+    // 開いたまま #… のリンクで進んだとき：閉じずに、アプリの hashchange の処理（別のカードを開くなど）に任せる
+    if (stack.length && location.hash && !(history.state && typeof history.state === 'object' && KEY in history.state)) { setTimeout(sync, 50); return; }
+    while (stack.length > depth) {
+      var it = top();
+      it.close();
+      if (it.isOpen()) break; // 閉じなかった（アプリが止めた）ときは、下の sync で履歴を足し直す
+      closed(it);
+    }
+    sync();
+  });
+
+  // 閉じるのと同時に別のページへ移る・読み込み直すとき：ここで履歴を戻すと、その移動を取り消してしまうので戻さない。
+  // 残った分は、このページにもどったとき（load・pageshow）に戻す。移動しなかったとき（ダウンロードなど）は、少し待って戻す
+  function stay() { clearTimeout(leaving); leaving = 0; settle(); }
+  function leave() { clearTimeout(leaving); leaving = setTimeout(stay, 3000); }
+  window.addEventListener('beforeunload', leave);
+  if (window.navigation && navigation.addEventListener) navigation.addEventListener('navigate', function (e) {
+    if (e.navigationType !== 'traverse' && !e.hashChange && !e.destination.sameDocument && e.downloadRequest == null) leave();
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { depth = stateDepth(); stay(); } });
+
+  // 開いたまま読み込み直したとき：ポップアップはもう無いので、足した分を戻す
+  if (on) depth = stateDepth();
+  if (depth) window.addEventListener('load', function () { settle(); });
+
+  window.PopupClose = { watch: watch, sync: sync };
+})();
+</script>
 <script>
 {
 const PRESETS = [
@@ -735,7 +861,7 @@ $('#dlgYes').addEventListener('click', () => {
   for (const it of ITEMS) $('#q-'+it.id).value = 1;
   update(); window.scrollTo({top:0}); toast('全部やり直した');
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') dlg.hidden = true; });
+PopupClose.watch(dlg, {close: () => { dlg.hidden = true; }, outside: false});
 
 const celebrate = () => {
   const box = $('#confetti'); box.innerHTML = '';
@@ -967,7 +1093,6 @@ const openImgDlg = blob => {
   $('#imgout').src = imgUrl; $('#imgSave').href = imgUrl;
   const f = new File([blob], 'tsukaikire.png', {type:'image/png'});
   $('#imgShare').hidden = !(navigator.canShare && navigator.canShare({files:[f]}));
-  if (imgdlg.hidden) { try { history.pushState({tsukaikireImg: 1}, ''); } catch(e) {} }
   imgdlg.hidden = false; $('#imgClose').focus();
 };
 $('#mkimg').addEventListener('click', async () => {
@@ -994,10 +1119,9 @@ $('#imgShare').addEventListener('click', async () => {
   try { await navigator.share({files:[new File([imgBlob], 'tsukaikire.png', {type:'image/png'})], text: shareText() + (shareUrl() ? ' ' + shareUrl() : '')}); }
   catch(e) { if (e && e.name !== 'AbortError') toast('共有できませんでした。画像を保存してください'); }
 });
-const closeImg = () => { if (imgdlg.hidden) return; if (history.state && history.state.tsukaikireImg) history.back(); else imgdlg.hidden = true; };
-window.addEventListener('popstate', () => { imgdlg.hidden = true; });
+const closeImg = () => { imgdlg.hidden = true; };
+PopupClose.watch(imgdlg, {close: closeImg});
 $('#imgClose').addEventListener('click', closeImg);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeImg(); });
 
 const start = data => {
   let d = data && data.games ? data : null;
